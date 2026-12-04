@@ -274,6 +274,44 @@ a.info-row:hover{border-color:#4be3ce66;transform:translateX(6px);color:var(--te
 .pager strong{font:600 20px/1.2 var(--display)}
 .pager .next{text-align:right}
 
+/* detail v3.2 sections */
+.subnav{position:sticky;top:78px;z-index:30;background:#050f1ae6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-block:1px solid var(--line)}
+.subnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a{flex:none;font:500 13px/1 var(--mono);letter-spacing:.04em;color:var(--muted);padding:10px 14px;border-radius:999px;transition:all .2s}
+.subnav a:hover,.subnav a.active{color:var(--accent);background:#4be3ce14}
+[id^="d-"]{scroll-margin-top:150px}
+.overview{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.ov-text{font:500 clamp(20px,2vw,26px)/1.5 var(--display);letter-spacing:-.01em;color:var(--text);margin:22px 0 0}
+.consider{padding:32px;border-radius:var(--r);border:1px solid var(--line-2);background:radial-gradient(360px 220px at 100% 0%,#4be3ce14,transparent 60%),#0a1a27}
+.consider h3{margin-bottom:18px}
+.consider dl{margin:0 0 18px;display:grid}
+.consider dl>div{padding:14px 0;border-top:1px solid var(--line)}
+.consider dt{font-weight:600;display:flex;gap:12px;align-items:baseline}
+.consider dt b{font:600 11px/1 var(--mono);color:var(--accent);letter-spacing:.1em}
+.consider dd{margin:6px 0 0 30px;color:var(--muted);font-size:14.5px}
+.usecase .uc-n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:600 15px/1 var(--mono);color:var(--accent);border:1px solid #4be3ce55;background:#4be3ce12;margin-bottom:26px}
+.usecase h3{font-size:19px}
+.usecase p{margin:0}
+.deliv{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checks li{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:#0a1a2799;font-weight:500}
+.checks li::before{content:"";flex:none;width:24px;height:24px;border-radius:8px;background:#4be3ce22 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234be3ce' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat}
+.deliv-card{position:sticky;top:170px;padding:34px;border-radius:22px;border:1px solid #4be3ce44;background:radial-gradient(400px 260px at 100% 0%,#4be3ce22,transparent 60%),#0a1a27;display:grid;gap:16px;justify-items:start}
+.deliv-card h3{font-size:26px}
+.deliv-card p{color:var(--muted);margin:0}
+.faq{display:grid;gap:12px;max-width:900px}
+.faq details{border:1px solid var(--line);border-radius:16px;background:#0a1a27;transition:border-color .2s}
+.faq details[open]{border-color:#4be3ce55}
+.faq summary{list-style:none;cursor:pointer;padding:22px 26px;font:600 18px/1.35 var(--display);display:flex;justify-content:space-between;gap:20px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);position:relative;transition:transform .3s var(--ease),border-color .2s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--accent);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s var(--ease)}
+.faq details[open] summary i{border-color:var(--accent)}
+.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq details p{margin:0;padding:0 26px 24px;color:var(--muted);max-width:760px}
+
 /* ---------- Footer ---------- */
 .site-footer{border-top:1px solid var(--line);padding:80px 0 40px;background:#040c15}
 .foot-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px}
@@ -325,7 +363,9 @@ a.info-row:hover{border-color:#4be3ce66;transform:translateX(6px);color:var(--te
   .nav.open{transform:none;opacity:1;pointer-events:auto}
   .nav a{padding:14px 16px;font-size:16px;border-radius:12px}
   .nav .btn{margin:10px 0 0;justify-content:center}
-  .hero .wrap,.d-hero .wrap,.stack,.planner,.contact,.cta,.sec-head{grid-template-columns:1fr}
+  .hero .wrap,.d-hero .wrap,.stack,.planner,.contact,.cta,.sec-head,.overview,.deliv{grid-template-columns:1fr}
+  .deliv-card{position:static}
+  .subnav{top:78px}
   .rig{height:380px}
   .d-art{justify-self:center;max-width:320px}
   .planner .inputs{border-right:0;border-bottom:1px solid var(--line)}

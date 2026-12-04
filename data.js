@@ -35,6 +35,78 @@ var WINCOM_PAGES = [
    "Training",
    "Inference",
    "Multi-GPU fabric"
+  ],
+  "overview": "Accelerated computing is no longer a single server decision. Model size, precision, interconnect bandwidth, storage throughput and the facility's power and cooling envelope all constrain one another. WincomAI helps teams translate workload goals — tokens per second, time-to-train, concurrent users — into balanced GPU cluster architectures that can be procured, hosted and operated with confidence.",
+  "considerations": [
+   [
+    "Workload profile",
+    "Training, fine-tuning and inference stress compute, memory and network differently; size each separately."
+   ],
+   [
+    "Accelerator memory",
+    "Model parameters, context length and batch size determine the minimum GPU memory per node."
+   ],
+   [
+    "Interconnect",
+    "Multi-node training needs high-bandwidth, low-latency east-west fabric; inference often does not."
+   ],
+   [
+    "Rack power",
+    "Dense GPU servers commonly push racks from roughly 30 kW to beyond 100 kW, which drives cooling choices."
+   ],
+   [
+    "Storage throughput",
+    "Data loaders and checkpointing must keep accelerators busy; plan parallel or high-throughput object storage."
+   ]
+  ],
+  "usecases": [
+   [
+    "Foundation & domain model training",
+    "Multi-node clusters planned for sustained, distributed training runs with frequent checkpointing."
+   ],
+   [
+    "Production inference",
+    "Right-sized inference pools optimised for latency, throughput and cost per request."
+   ],
+   [
+    "Fine-tuning & RAG",
+    "Smaller, flexible clusters for adapting open models to enterprise data and retrieval pipelines."
+   ],
+   [
+    "Accelerated analytics & simulation",
+    "GPU-accelerated data processing, rendering and scientific workloads alongside AI."
+   ]
+  ],
+  "phases": [
+   "Profile models, datasets, utilisation targets and growth expectations.",
+   "Compare accelerator, node and fabric options with power and cost trade-offs.",
+   "Benchmark representative workloads and confirm acceptance criteria.",
+   "Phase procurement, staging, burn-in and handover to operations."
+  ],
+  "deliverables": [
+   "Workload sizing model and assumptions register",
+   "Cluster reference architecture (compute, fabric, storage)",
+   "Power, cooling and rack-layout requirements",
+   "Benchmark and acceptance test plan",
+   "Phased procurement and deployment roadmap"
+  ],
+  "faqs": [
+   [
+    "How many GPUs do we actually need?",
+    "It depends on model size, data volume, target training time or request throughput, and expected utilisation. We build a sizing model from those inputs rather than starting from a hardware catalogue."
+   ],
+   [
+    "Should we separate training and inference?",
+    "Often yes. Training favours tightly coupled clusters with fast interconnect; inference favours scalable pools tuned for latency and cost. Shared clusters can work with good scheduling."
+   ],
+   [
+    "Can existing data center space host GPU servers?",
+    "Sometimes, but GPU racks typically need far more power and cooling than legacy IT. We assess electrical and thermal headroom before recommending retrofit or new capacity."
+   ],
+   [
+    "Do you sell specific GPU brands?",
+    "Our planning guidance is vendor-neutral and based on your workload. Product selection follows requirements, availability and total cost."
+   ]
   ]
  },
  {
@@ -72,6 +144,78 @@ var WINCOM_PAGES = [
    "Electrical",
    "Mechanical",
    "Commissioning"
+  ],
+  "overview": "AI-ready facilities are engineered from the outside in: utility capacity and electrical topology set what is possible, cooling design sets how densely it can be used, and commissioning proves it works. WincomAI supports owners and developers through requirements, design review and readiness planning for facilities built around high-density compute.",
+  "considerations": [
+   [
+    "Utility capacity",
+    "Available grid capacity and interconnection timelines often set the project schedule."
+   ],
+   [
+    "Electrical topology",
+    "Redundancy level (for example N, N+1, 2N) balances resilience against capital cost."
+   ],
+   [
+    "Cooling strategy",
+    "Air, rear-door heat exchangers and direct-to-chip liquid suit different rack densities."
+   ],
+   [
+    "Structural & space",
+    "Floor loading, ceiling heights and liquid distribution routing affect hall layout."
+   ],
+   [
+    "Commissioning",
+    "Integrated systems testing should be planned from design, not added at the end."
+   ]
+  ],
+  "usecases": [
+   [
+    "New AI-ready build",
+    "Requirements and design review for purpose-built high-density halls."
+   ],
+   [
+    "Retrofit & densification",
+    "Assessing existing facilities for higher-density zones and liquid cooling."
+   ],
+   [
+    "Due diligence",
+    "Technical review of facilities or sites for investors and acquirers."
+   ],
+   [
+    "Operational readiness",
+    "Commissioning, documentation and handover planning for operations teams."
+   ]
+  ],
+  "phases": [
+   "Capture density targets, resilience goals, site constraints and schedule.",
+   "Review electrical, mechanical and white-space design options.",
+   "Validate through design reviews, risk registers and commissioning plans.",
+   "Support phased construction, integrated testing and operational handover."
+  ],
+  "deliverables": [
+   "Basis-of-design requirements",
+   "Electrical and mechanical design review findings",
+   "Density and cooling zoning plan",
+   "Commissioning and integrated systems test plan",
+   "Operational readiness checklist"
+  ],
+  "faqs": [
+   [
+    "Do you design facilities end to end?",
+    "We provide requirements, technical review and planning support and work alongside licensed architects and engineers of record for stamped design and construction."
+   ],
+   [
+    "What resilience level do AI workloads need?",
+    "Training clusters can sometimes tolerate lower redundancy than customer-facing inference or enterprise systems. We match resilience to workload criticality."
+   ],
+   [
+    "Can a facility support both air and liquid cooling?",
+    "Yes. Hybrid halls with liquid-cooled high-density zones and air-cooled general IT are a common approach."
+   ],
+   [
+    "How early should commissioning be planned?",
+    "At design stage. Commissioning requirements shape equipment specifications, access and test points."
+   ]
   ]
  },
  {
@@ -109,6 +253,78 @@ var WINCOM_PAGES = [
    "Simulation",
    "Low-latency interconnect",
    "Parallel storage"
+  ],
+  "overview": "HPC environments succeed when compute, interconnect, storage and scheduling are designed as one system. Simulation, modelling and data-intensive research place tight demands on latency and parallel I/O. WincomAI helps plan clusters that match application behaviour, user communities and long-term growth.",
+  "considerations": [
+   [
+    "Application scaling",
+    "How codes scale across nodes determines the value of faster interconnect."
+   ],
+   [
+    "CPU / GPU mix",
+    "Many sites run mixed partitions for legacy CPU codes and GPU-accelerated workloads."
+   ],
+   [
+    "Parallel file system",
+    "Metadata performance and bandwidth matter as much as raw capacity."
+   ],
+   [
+    "Scheduling & queues",
+    "Fair-share policies, reservations and priorities shape user experience."
+   ],
+   [
+    "Data lifecycle",
+    "Scratch, project and archive tiers need clear retention rules."
+   ]
+  ],
+  "usecases": [
+   [
+    "Engineering simulation",
+    "CFD, FEA and multiphysics workloads with demanding parallel performance."
+   ],
+   [
+    "Life sciences & genomics",
+    "High-throughput pipelines combining CPU, GPU and large datasets."
+   ],
+   [
+    "Climate & geoscience",
+    "Large-scale modelling with significant storage and I/O needs."
+   ],
+   [
+    "AI + HPC convergence",
+    "Shared platforms supporting both traditional HPC and AI training."
+   ]
+  ],
+  "phases": [
+   "Survey applications, user groups and current bottlenecks.",
+   "Design partitions, interconnect, storage tiers and scheduling policy.",
+   "Benchmark key applications and validate scaling behaviour.",
+   "Plan migration, onboarding and staged capacity growth."
+  ],
+  "deliverables": [
+   "Application and user requirements survey",
+   "Cluster architecture with partition design",
+   "Storage tiering and data lifecycle plan",
+   "Benchmark suite and results template",
+   "Migration and onboarding plan"
+  ],
+  "faqs": [
+   [
+    "Is GPU acceleration right for our codes?",
+    "Only if the applications support it or can be ported. We review application readiness before recommending GPU partitions."
+   ],
+   [
+    "Which job scheduler should we use?",
+    "Choice depends on existing skills, workload mix and integrations. Common open-source and commercial options are evaluated against your policies."
+   ],
+   [
+    "How do we size the parallel file system?",
+    "From peak concurrent I/O, file counts and checkpoint behaviour — not just total capacity."
+   ],
+   [
+    "Can HPC run in the cloud instead?",
+    "Bursting or hybrid models suit variable demand; steady, high-utilisation workloads often favour dedicated capacity."
+   ]
   ]
  },
  {
@@ -146,6 +362,78 @@ var WINCOM_PAGES = [
    "PUE",
    "Direct-to-chip",
    "Thermal design"
+  ],
+  "overview": "Energy is now the defining constraint on AI infrastructure. Every watt delivered to a GPU must be supplied, conditioned and removed as heat. WincomAI helps organisations compare cooling approaches, model efficiency and plan power strategies that support high-density compute while managing cost and environmental impact.",
+  "considerations": [
+   [
+    "Power usage effectiveness",
+    "PUE compares total facility energy to IT energy; lower means less overhead."
+   ],
+   [
+    "Rack density",
+    "Above roughly 30–40 kW per rack, liquid cooling is typically evaluated."
+   ],
+   [
+    "Climate & water",
+    "Local climate and water availability influence economisation and heat-rejection design."
+   ],
+   [
+    "Heat reuse",
+    "Higher liquid temperatures can make district heating or process reuse feasible."
+   ],
+   [
+    "Energy sourcing",
+    "Grid mix, renewable procurement and on-site generation affect cost and emissions."
+   ]
+  ],
+  "usecases": [
+   [
+    "Liquid cooling adoption",
+    "Evaluating direct-to-chip or immersion for new or retrofitted halls."
+   ],
+   [
+    "Efficiency improvement",
+    "Identifying overhead reductions in existing facilities."
+   ],
+   [
+    "Sustainability reporting",
+    "Establishing energy and efficiency metrics for disclosures and goals."
+   ],
+   [
+    "Power strategy",
+    "Comparing grid, renewable and on-site options for new capacity."
+   ]
+  ],
+  "phases": [
+   "Baseline current or projected loads, climate and energy costs.",
+   "Model cooling options, PUE scenarios and energy sourcing strategies.",
+   "Validate with thermal analysis, vendor input and risk review.",
+   "Phase implementation with monitoring and efficiency targets."
+  ],
+  "deliverables": [
+   "Energy and PUE baseline or projection",
+   "Cooling options comparison",
+   "Thermal zoning and density plan",
+   "Energy sourcing assessment",
+   "Efficiency KPI and monitoring framework"
+  ],
+  "faqs": [
+   [
+    "When does liquid cooling make sense?",
+    "Generally when rack densities exceed what air can remove efficiently — often around 30–40 kW per rack — or when efficiency and heat-reuse goals justify it."
+   ],
+   [
+    "What PUE is realistic?",
+    "It varies with climate, design and utilisation. Modern efficient facilities often target the low 1.1–1.3 range; legacy facilities are frequently higher."
+   ],
+   [
+    "Does liquid cooling eliminate air cooling?",
+    "Rarely. Most liquid-cooled racks still reject some heat to air, and supporting equipment remains air-cooled."
+   ],
+   [
+    "Can you estimate energy cost?",
+    "Yes — the capacity planner on our home page gives a first-order estimate, and an engagement refines it with real tariffs and load profiles."
+   ]
   ]
  },
  {
@@ -183,6 +471,78 @@ var WINCOM_PAGES = [
    "Segmentation",
    "Physical security",
    "Resilience"
+  ],
+  "overview": "Security for AI infrastructure spans physical sites, networks, identities, data and the models themselves. A single weak layer can expose valuable data and intellectual property. WincomAI plans layered controls aligned to your risk profile and the frameworks your organisation must meet.",
+  "considerations": [
+   [
+    "Physical security",
+    "Perimeter, access control and monitoring appropriate to asset value and tenancy."
+   ],
+   [
+    "Network segmentation",
+    "Isolating management, storage, tenant and fabric networks limits blast radius."
+   ],
+   [
+    "Identity & access",
+    "Least privilege, strong authentication and privileged-access controls."
+   ],
+   [
+    "Data protection",
+    "Encryption in transit and at rest, key management and data classification."
+   ],
+   [
+    "Resilience",
+    "Backup, recovery and continuity objectives tested against realistic scenarios."
+   ]
+  ],
+  "usecases": [
+   [
+    "Sensitive AI workloads",
+    "Protecting proprietary models, training data and inference endpoints."
+   ],
+   [
+    "Multi-tenant platforms",
+    "Isolation between customers or business units sharing infrastructure."
+   ],
+   [
+    "Regulated industries",
+    "Mapping controls to sector and government frameworks."
+   ],
+   [
+    "Security assessment",
+    "Reviewing existing environments for gaps and prioritised remediation."
+   ]
+  ],
+  "phases": [
+   "Identify assets, threats, obligations and risk tolerance.",
+   "Design layered physical, network, identity and data controls.",
+   "Validate through control mapping, reviews and testing.",
+   "Implement in phases with monitoring and continuous improvement."
+  ],
+  "deliverables": [
+   "Threat and risk assessment",
+   "Security architecture and segmentation design",
+   "Control mapping to applicable frameworks",
+   "Resilience and recovery plan",
+   "Prioritised remediation roadmap"
+  ],
+  "faqs": [
+   [
+    "Which frameworks do you align to?",
+    "Commonly referenced frameworks include NIST SP 800-53, ISO/IEC 27001 and sector-specific requirements. Alignment is mapped to your obligations; certification is performed by accredited bodies."
+   ],
+   [
+    "How are AI models protected specifically?",
+    "Through access controls on model weights and endpoints, segmentation, logging, and safeguards against data leakage and misuse."
+   ],
+   [
+    "Is on-premises more secure than cloud?",
+    "Not inherently. Security depends on controls and operations. The right choice depends on data sensitivity, obligations and in-house capability."
+   ],
+   [
+    "Can you assess an existing environment?",
+    "Yes. An assessment produces findings ranked by risk and a practical remediation sequence."
+   ]
   ]
  },
  {
@@ -220,6 +580,78 @@ var WINCOM_PAGES = [
    "Modular blocks",
    "Forecasting",
    "Phased growth"
+  ],
+  "overview": "AI demand rarely grows in a straight line. Building everything up front strands capital; building too little stalls programmes. WincomAI helps plan modular capacity — power, cooling, compute and network — that can expand in predictable blocks as demand is proven.",
+  "considerations": [
+   [
+    "Demand forecast",
+    "Scenarios (base, high, low) are more useful than a single forecast."
+   ],
+   [
+    "Expansion block size",
+    "Standard blocks of power and racks simplify procurement and design."
+   ],
+   [
+    "Lead times",
+    "Utility upgrades and major equipment can take far longer than servers."
+   ],
+   [
+    "Pre-installed infrastructure",
+    "Some backbone (conduits, pipework, fabric spine) is cheaper to install early."
+   ],
+   [
+    "Utilisation triggers",
+    "Clear thresholds decide when the next block is committed."
+   ]
+  ],
+  "usecases": [
+   [
+    "Growing AI programmes",
+    "Enterprises moving from pilots to production at uncertain pace."
+   ],
+   [
+    "Service providers",
+    "GPU cloud or colocation providers adding customer capacity."
+   ],
+   [
+    "Campus expansion",
+    "Phased development of multi-hall or multi-building sites."
+   ],
+   [
+    "Capacity audits",
+    "Understanding stranded or headroom capacity in existing estates."
+   ]
+  ],
+  "phases": [
+   "Model demand scenarios and current headroom.",
+   "Define modular blocks and day-one versus future infrastructure.",
+   "Validate lead times, triggers and financial sensitivity.",
+   "Execute block by block with utilisation reviews."
+  ],
+  "deliverables": [
+   "Demand scenario model",
+   "Modular block design",
+   "Lead-time and dependency schedule",
+   "Expansion trigger framework",
+   "Capacity dashboard requirements"
+  ],
+  "faqs": [
+   [
+    "How large should each expansion block be?",
+    "Large enough to be efficient to build, small enough to fill in a reasonable time. Block size is set from demand scenarios and equipment increments."
+   ],
+   [
+    "What should be built on day one?",
+    "Items that are disruptive or expensive to add later — such as utility connections, main pipework routes and fabric spine — are often worth installing early."
+   ],
+   [
+    "How do we avoid stranded capacity?",
+    "By balancing power, cooling and space in each block and monitoring utilisation against triggers."
+   ],
+   [
+    "Can this work across multiple sites?",
+    "Yes. The same block approach can standardise expansion across a portfolio."
+   ]
   ]
  },
  {
@@ -257,6 +689,78 @@ var WINCOM_PAGES = [
    "RAG",
    "Fine-tuning",
    "Model governance"
+  ],
+  "overview": "Enterprise AI succeeds when infrastructure, data and governance are planned together. Many organisations have promising pilots but struggle to run them reliably and securely at scale. WincomAI helps define the platform — compute, data access, model operations and controls — that moves AI from experiments into dependable business services.",
+  "considerations": [
+   [
+    "Use-case portfolio",
+    "Prioritise by value, feasibility and data readiness."
+   ],
+   [
+    "Deployment model",
+    "On-premises, private cloud, public cloud or hybrid, per workload."
+   ],
+   [
+    "Data access",
+    "Secure, governed connections to enterprise data for training and retrieval."
+   ],
+   [
+    "Model operations",
+    "Versioning, evaluation, monitoring and rollback for models in production."
+   ],
+   [
+    "Governance",
+    "Policies for acceptable use, privacy, risk and accountability."
+   ]
+  ],
+  "usecases": [
+   [
+    "Knowledge assistants",
+    "Retrieval-augmented assistants over internal documents and systems."
+   ],
+   [
+    "Process automation",
+    "AI-assisted document processing, classification and workflow."
+   ],
+   [
+    "Customer experience",
+    "Contact-centre and self-service assistants with human oversight."
+   ],
+   [
+    "Analytics & forecasting",
+    "Machine learning models embedded in planning and operations."
+   ]
+  ],
+  "phases": [
+   "Prioritise use cases and assess data and platform readiness.",
+   "Design the AI platform, data access and governance model.",
+   "Validate with a production-grade pilot and evaluation criteria.",
+   "Scale to additional use cases with shared platform services."
+  ],
+  "deliverables": [
+   "Prioritised use-case portfolio",
+   "AI platform reference architecture",
+   "Data access and governance model",
+   "Pilot evaluation framework",
+   "Scale-out roadmap and operating model"
+  ],
+  "faqs": [
+   [
+    "Should we use hosted APIs or our own models?",
+    "Both have a place. Hosted APIs speed adoption; self-hosted models give more control over data, cost at scale and customisation."
+   ],
+   [
+    "How do we keep sensitive data safe?",
+    "Through data classification, access controls, private deployment options and governance over what data models can see."
+   ],
+   [
+    "How long does a pilot take?",
+    "It depends on scope and data readiness; a focused pilot with clear evaluation criteria is typically measured in weeks rather than months."
+   ],
+   [
+    "Who owns AI governance?",
+    "Usually a cross-functional group spanning IT, security, legal and the business. We help define roles and decision rights."
+   ]
   ]
  },
  {
@@ -294,6 +798,78 @@ var WINCOM_PAGES = [
    "Dedicated clusters",
    "Private cloud",
    "Metering"
+  ],
+  "overview": "Not every organisation wants to own GPU hardware, and not every workload belongs in a public cloud. Dedicated and private GPU cloud models sit in between, offering reserved performance with managed operations. WincomAI helps define the service model, consumption terms and operating responsibilities that fit your workloads.",
+  "considerations": [
+   [
+    "Dedicated vs shared",
+    "Dedicated clusters give predictable performance; shared pools improve utilisation."
+   ],
+   [
+    "Commitment term",
+    "Reserved capacity trades flexibility for price and availability."
+   ],
+   [
+    "Responsibility split",
+    "Clarify who manages hardware, OS, orchestration, security and support."
+   ],
+   [
+    "Metering & billing",
+    "Usage visibility per team or customer supports chargeback and planning."
+   ],
+   [
+    "Data locality",
+    "Where data and models reside affects latency, cost and compliance."
+   ]
+  ],
+  "usecases": [
+   [
+    "Reserved training capacity",
+    "Guaranteed clusters for defined training programmes."
+   ],
+   [
+    "Private inference cloud",
+    "Managed inference capacity kept within a controlled environment."
+   ],
+   [
+    "Burst capacity",
+    "Supplementing on-premises clusters during peak demand."
+   ],
+   [
+    "Internal GPU platform",
+    "Offering GPU-as-a-service to business units with chargeback."
+   ]
+  ],
+  "phases": [
+   "Define workloads, consumption patterns and responsibility preferences.",
+   "Design the service model, isolation and metering approach.",
+   "Validate performance, SLAs and commercial terms.",
+   "Onboard workloads and establish service reviews."
+  ],
+  "deliverables": [
+   "Service model and responsibility matrix",
+   "Capacity and commitment options",
+   "Isolation and access design",
+   "Metering and chargeback model",
+   "Onboarding plan and service review cadence"
+  ],
+  "faqs": [
+   [
+    "How is this different from public cloud GPU instances?",
+    "Dedicated or private models reserve capacity for you, often with more control over configuration, location and data handling."
+   ],
+   [
+    "What commitments are typical?",
+    "Terms vary by provider and capacity; longer commitments generally improve price and availability."
+   ],
+   [
+    "Can we start small?",
+    "Yes. Many engagements begin with a defined block of capacity and expand based on utilisation."
+   ],
+   [
+    "Who handles operations?",
+    "That is defined explicitly in the responsibility matrix — from fully managed to customer-operated."
+   ]
   ]
  },
  {
@@ -331,6 +907,78 @@ var WINCOM_PAGES = [
    "Data residency",
    "Key custody",
    "Local hosting"
+  ],
+  "overview": "Sovereign AI keeps sensitive data, models and operations under national or organisational jurisdiction. For governments, regulated industries and strategic enterprises, where AI runs and who can access it are as important as performance. WincomAI helps plan in-country infrastructure, key custody and operating models that meet residency and control requirements.",
+  "considerations": [
+   [
+    "Data residency",
+    "Which data must remain in-country, and under which laws."
+   ],
+   [
+    "Operational control",
+    "Who can administer systems, and from which jurisdictions."
+   ],
+   [
+    "Key custody",
+    "Customer-held or in-country encryption keys for sensitive workloads."
+   ],
+   [
+    "Supply chain",
+    "Provenance and support arrangements for hardware and software."
+   ],
+   [
+    "Local ecosystem",
+    "Partnerships with local operators, universities and industry."
+   ]
+  ],
+  "usecases": [
+   [
+    "National AI programmes",
+    "In-country compute for government and public research."
+   ],
+   [
+    "Regulated industries",
+    "Financial services, healthcare and energy data kept within jurisdiction."
+   ],
+   [
+    "Language & culture models",
+    "Local-language models trained and hosted in-region."
+   ],
+   [
+    "Critical infrastructure",
+    "AI for utilities and defence-adjacent sectors with strict control."
+   ]
+  ],
+  "phases": [
+   "Map legal, regulatory and policy requirements for data and operations.",
+   "Design in-country infrastructure, key custody and access model.",
+   "Validate controls with stakeholders and regulators.",
+   "Stand up operations with local partners and audit processes."
+  ],
+  "deliverables": [
+   "Residency and control requirements map",
+   "In-country infrastructure architecture",
+   "Key management and access model",
+   "Operating and partnership model",
+   "Audit and assurance plan"
+  ],
+  "faqs": [
+   [
+    "Is sovereign AI just about data location?",
+    "No. It also covers who operates the systems, who holds encryption keys, and which jurisdictions can compel access."
+   ],
+   [
+    "Which regulations apply?",
+    "That depends on the country and sector — for example, the UAE has federal and free-zone data protection regimes. Requirements are mapped with your legal advisers."
+   ],
+   [
+    "Can sovereign AI use global models?",
+    "Often, if models are hosted and operated within the required boundaries and licensing permits it."
+   ],
+   [
+    "Does WincomAI operate in the UAE?",
+    "WincomAI has a regional presence in Dubai to support Middle East engagements."
+   ]
   ]
  },
  {
@@ -368,6 +1016,78 @@ var WINCOM_PAGES = [
    "Universities",
    "Shared scheduling",
    "Reproducibility"
+  ],
+  "overview": "Research computing serves many users with very different needs on shared, finite resources. Universities and labs need platforms that are fair, reproducible, secure and sustainable to fund. WincomAI helps institutions plan shared HPC and AI environments that support both traditional research computing and modern AI.",
+  "considerations": [
+   [
+    "User community",
+    "Number of groups, skill levels and typical job sizes."
+   ],
+   [
+    "Allocation policy",
+    "Fair-share, condo models or project allocations."
+   ],
+   [
+    "Funding model",
+    "Grants, central funding and cost recovery for sustainability."
+   ],
+   [
+    "Reproducibility",
+    "Containers, environment management and data provenance."
+   ],
+   [
+    "Research data",
+    "Storage, sharing and compliance for sensitive research data."
+   ]
+  ],
+  "usecases": [
+   [
+    "University research computing",
+    "Shared clusters serving many departments."
+   ],
+   [
+    "National & consortium facilities",
+    "Multi-institution platforms with allocation processes."
+   ],
+   [
+    "Lab AI platforms",
+    "GPU resources for machine learning research groups."
+   ],
+   [
+    "Secure research environments",
+    "Controlled platforms for sensitive or restricted data."
+   ]
+  ],
+  "phases": [
+   "Engage research groups to capture workloads and priorities.",
+   "Design shared architecture, allocation and funding model.",
+   "Validate with pilot users and benchmark key codes.",
+   "Launch with onboarding, training and usage reporting."
+  ],
+  "deliverables": [
+   "Research community requirements report",
+   "Shared platform architecture",
+   "Allocation and governance policy",
+   "Sustainability and cost-recovery model",
+   "Onboarding and training plan"
+  ],
+  "faqs": [
+   [
+    "How do we balance AI and traditional HPC users?",
+    "Separate partitions or queues with clear policies, and shared storage, usually work well."
+   ],
+   [
+    "Can grant-funded hardware join a shared cluster?",
+    "Yes — condo models let groups buy in while gaining access to the wider platform."
+   ],
+   [
+    "How is reproducibility supported?",
+    "Through containers, versioned software environments and documented data pipelines."
+   ],
+   [
+    "What about sensitive research data?",
+    "Dedicated secure enclaves with stricter access controls can sit alongside open research partitions."
+   ]
   ]
  },
  {
@@ -405,6 +1125,78 @@ var WINCOM_PAGES = [
    "Site feasibility",
    "Utility capacity",
    "Capital partners"
+  ],
+  "overview": "Large-scale data center campuses are long-horizon programmes shaped by land, power, permitting, capital and demand. Decisions made at feasibility stage lock in decades of capability. WincomAI supports developers and investors with technical feasibility, phasing and partner coordination for large AI-ready campuses.",
+  "considerations": [
+   [
+    "Power availability",
+    "Grid capacity, substation needs and interconnection timelines."
+   ],
+   [
+    "Land & zoning",
+    "Parcel size, permitted use, setbacks and community considerations."
+   ],
+   [
+    "Connectivity",
+    "Fiber routes, diversity and proximity to network hubs."
+   ],
+   [
+    "Water & environment",
+    "Cooling water, environmental reviews and sustainability goals."
+   ],
+   [
+    "Phasing & capital",
+    "Building and financing in phases aligned to tenant demand."
+   ]
+  ],
+  "usecases": [
+   [
+    "Greenfield campus",
+    "Feasibility and master planning for new multi-building sites."
+   ],
+   [
+    "Powered-land development",
+    "Securing and preparing sites for future data center use."
+   ],
+   [
+    "Investor due diligence",
+    "Technical review of campus opportunities."
+   ],
+   [
+    "Build-to-suit",
+    "Planning dedicated capacity for an anchor tenant."
+   ]
+  ],
+  "phases": [
+   "Screen sites for power, land, fiber, water and permitting.",
+   "Develop master plan, phasing and technical concept.",
+   "Validate with utility studies, risk analysis and partner input.",
+   "Coordinate phased delivery with capital and construction partners."
+  ],
+  "deliverables": [
+   "Site screening and feasibility assessment",
+   "Campus master plan concept",
+   "Utility and connectivity strategy",
+   "Phasing and capital schedule",
+   "Risk register and partner plan"
+  ],
+  "faqs": [
+   [
+    "What is the biggest constraint on new campuses?",
+    "In many markets it is utility power — both available capacity and the time required for interconnection."
+   ],
+   [
+    "How long does campus development take?",
+    "Typically years, driven by power, permitting and construction; phasing allows earlier capacity."
+   ],
+   [
+    "Do you invest in or own campuses?",
+    "We provide technical and planning support and work with capital partners; ownership structures are project-specific."
+   ],
+   [
+    "Can you help evaluate a site we already hold?",
+    "Yes. A feasibility review identifies constraints, opportunities and next steps."
+   ]
   ]
  },
  {
@@ -442,6 +1234,78 @@ var WINCOM_PAGES = [
    "Mission workloads",
    "Continuity",
    "Acquisition"
+  ],
+  "overview": "Government and public institutions need AI and digital infrastructure that is secure, accountable, resilient and procured transparently. Mission requirements, compliance obligations and budget cycles all shape what is achievable. WincomAI helps public-sector teams plan infrastructure for mission workloads within those constraints.",
+  "considerations": [
+   [
+    "Security requirements",
+    "Applicable frameworks and data classifications for the mission."
+   ],
+   [
+    "Acquisition path",
+    "Contract vehicles, timelines and evaluation criteria."
+   ],
+   [
+    "Continuity",
+    "Availability, disaster recovery and continuity of operations needs."
+   ],
+   [
+    "Interoperability",
+    "Integration with existing agency systems and data."
+   ],
+   [
+    "Accountability",
+    "Transparency, auditability and responsible AI policies."
+   ]
+  ],
+  "usecases": [
+   [
+    "Mission AI workloads",
+    "Analytics and AI capabilities supporting agency missions."
+   ],
+   [
+    "Modernisation",
+    "Moving legacy systems toward modern, scalable infrastructure."
+   ],
+   [
+    "Secure enclaves",
+    "Isolated environments for sensitive data and workloads."
+   ],
+   [
+    "Continuity planning",
+    "Resilient infrastructure and recovery capabilities."
+   ]
+  ],
+  "phases": [
+   "Define mission needs, data classification and obligations.",
+   "Design compliant architecture and acquisition-ready requirements.",
+   "Validate with security reviews and stakeholder sign-off.",
+   "Support phased implementation and operations."
+  ],
+  "deliverables": [
+   "Mission requirements and constraints summary",
+   "Compliant reference architecture",
+   "Control mapping to applicable frameworks",
+   "Acquisition-ready requirements input",
+   "Implementation and continuity plan"
+  ],
+  "faqs": [
+   [
+    "Which compliance frameworks apply?",
+    "Common examples include FedRAMP, FISMA/NIST SP 800-53 and CMMC, depending on the agency and data. Requirements are confirmed per programme."
+   ],
+   [
+    "Can you support procurement?",
+    "We can help develop technical requirements and responses; contracting follows the applicable acquisition rules."
+   ],
+   [
+    "Do you work with state and local government?",
+    "Yes, as well as education and other public institutions."
+   ],
+   [
+    "How is responsible AI addressed?",
+    "Through governance, transparency, human oversight and testing aligned to applicable policy."
+   ]
   ]
  },
  {
@@ -480,7 +1344,79 @@ var WINCOM_PAGES = [
    "Washington, D.C. metro",
    "North America"
   ],
-  "short": "Fairfax, VA"
+  "short": "Fairfax, VA",
+  "overview": "WincomAI's headquarters in Fairfax, Virginia places the team in one of the world's most significant data center regions and close to Washington, D.C. That proximity supports engagements with federal agencies, enterprises and infrastructure partners across North America.",
+  "considerations": [
+   [
+    "Regional market",
+    "Northern Virginia hosts a very large concentration of data center capacity."
+   ],
+   [
+    "Power & land",
+    "Demand has made utility capacity and suitable sites key constraints."
+   ],
+   [
+    "Connectivity",
+    "Dense fiber and interconnection ecosystem in the region."
+   ],
+   [
+    "Public-sector proximity",
+    "Close to federal agencies and their partners."
+   ],
+   [
+    "Talent",
+    "Deep regional pool of infrastructure and technology professionals."
+   ]
+  ],
+  "usecases": [
+   [
+    "Federal engagements",
+    "Supporting agencies and primes in the Washington, D.C. area."
+   ],
+   [
+    "Enterprise AI programmes",
+    "North American organisations planning AI infrastructure."
+   ],
+   [
+    "Site and partner introductions",
+    "Working with regional developers and operators."
+   ],
+   [
+    "In-person workshops",
+    "Discovery and design sessions at or near client sites."
+   ]
+  ],
+  "phases": [
+   "Initial consultation with the Fairfax team.",
+   "Workshops to define requirements and options.",
+   "Validation with partners and stakeholders.",
+   "Ongoing delivery and support across North America."
+  ],
+  "deliverables": [
+   "Engagement kickoff and discovery workshop",
+   "Requirements and options summary",
+   "Partner and site introductions where appropriate",
+   "Planning roadmap",
+   "Ongoing advisory support"
+  ],
+  "faqs": [
+   [
+    "Where is the Fairfax office?",
+    "WincomAI is headquartered in Fairfax, Virginia. Contact us to arrange a meeting."
+   ],
+   [
+    "Do you only work in Virginia?",
+    "No — the Fairfax team supports clients across North America."
+   ],
+   [
+    "Can we meet in person?",
+    "Yes. Workshops can be held in the Washington, D.C. area or at your site."
+   ],
+   [
+    "How do we start?",
+    "Use the contact form or call +1 (888) 487-7801 to schedule an initial consultation."
+   ]
+  ]
  },
  {
   "n": 14,
@@ -518,7 +1454,79 @@ var WINCOM_PAGES = [
    "Regional hosting",
    "Partnerships"
   ],
-  "short": "Dubai, UAE"
+  "short": "Dubai, UAE",
+  "overview": "WincomAI's Dubai presence supports organisations across the UAE and wider Middle East, where national AI strategies and digital transformation are driving demand for advanced infrastructure. The regional team helps clients plan AI and data center capacity that respects local requirements and builds strong local partnerships.",
+  "considerations": [
+   [
+    "National strategies",
+    "Regional AI and digital agendas shape priorities and funding."
+   ],
+   [
+    "Data regulation",
+    "Federal and free-zone data protection regimes may apply."
+   ],
+   [
+    "Climate",
+    "High ambient temperatures make cooling efficiency especially important."
+   ],
+   [
+    "Partnerships",
+    "Local partners, operators and government stakeholders are key."
+   ],
+   [
+    "Regional reach",
+    "Dubai serves as a hub for wider Middle East engagements."
+   ]
+  ],
+  "usecases": [
+   [
+    "Sovereign & government AI",
+    "In-region infrastructure for public-sector programmes."
+   ],
+   [
+    "Enterprise AI",
+    "Regional enterprises adopting AI at scale."
+   ],
+   [
+    "Data center development",
+    "Planning capacity suited to the regional climate."
+   ],
+   [
+    "Partnerships",
+    "Connecting technology, energy and capital partners."
+   ]
+  ],
+  "phases": [
+   "Initial consultation with the Dubai team.",
+   "Map regional requirements, partners and options.",
+   "Validate with local stakeholders and advisers.",
+   "Support delivery and ongoing regional engagement."
+  ],
+  "deliverables": [
+   "Regional discovery workshop",
+   "Requirements and regulatory considerations summary",
+   "Climate-appropriate infrastructure options",
+   "Partner engagement plan",
+   "Planning roadmap"
+  ],
+  "faqs": [
+   [
+    "Which countries does the Dubai team cover?",
+    "The UAE and the wider Middle East region. Contact us to discuss a specific country."
+   ],
+   [
+    "How does climate affect infrastructure design?",
+    "High ambient temperatures reduce free-cooling opportunities and make efficient, often liquid-based, cooling more important."
+   ],
+   [
+    "Can you support sovereign AI in the region?",
+    "Yes — see our Sovereign AI capability for how residency and control requirements are planned."
+   ],
+   [
+    "How do we contact the Dubai team?",
+    "Use the contact form and select your region, or call +1 (888) 487-7801."
+   ]
+  ]
  }
 ];
 if (typeof module !== 'undefined') module.exports = WINCOM_PAGES;

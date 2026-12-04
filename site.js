@@ -17,7 +17,7 @@
     tel: '+18884877801',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '3.1.1'
+    version: '3.2.0'
   };
 
   var GROUPS = {
@@ -285,23 +285,55 @@
       '<div class="d-art reveal" aria-hidden="true"><div class="orb"></div><div class="orb o2"></div><div class="core">' + icon(p.slug) + '</div><span class="n">' + (p.n < 10 ? '0' : '') + p.n + '</span></div>' +
       '</div></section>' +
 
-      '<section class="sec band"><div class="wrap">' +
-      sectionHead('A', p.group === 'about' ? 'Regional engagement' : 'Engineering approach', 'From requirements <span class="grad">to architecture.</span>', 'The questions we work through together before any capacity is committed.') +
+      '<nav class="subnav" aria-label="On this page"><div class="wrap">' +
+      [['d-overview', 'Overview'], ['d-focus', 'Focus areas'], ['d-usecases', 'Use cases'], ['d-roadmap', 'Roadmap'], ['d-deliverables', 'Deliverables'], ['d-faq', 'FAQ']].map(function (x) { return '<a href="#' + x[0] + '" data-sub="' + x[0] + '">' + x[1] + '</a>'; }).join('') +
+      '</div></nav>' +
+
+      '<section class="sec" id="d-overview"><div class="wrap"><div class="overview">' +
+      '<div class="reveal"><span class="eyebrow">A / Overview</span><p class="ov-text">' + esc(p.overview) + '</p>' +
+      '<div class="actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px"><a class="btn-ghost" href="#d-deliverables">What you receive</a><a class="btn-ghost" href="#d-faq">Common questions</a></div></div>' +
+      '<div class="consider reveal" style="--rd:.08s"><h3>Planning considerations</h3><dl>' +
+      p.considerations.map(function (c, i) { return '<div><dt><b>0' + (i + 1) + '</b>' + esc(c[0]) + '</dt><dd>' + esc(c[1]) + '</dd></div>'; }).join('') +
+      '</dl><p class="micro">Typical considerations for planning; final values depend on project assessment.</p></div>' +
+      '</div></div></section>' +
+
+      '<section class="sec band" id="d-focus"><div class="wrap">' +
+      sectionHead('B', p.group === 'about' ? 'Regional engagement' : 'Engineering approach', 'From requirements <span class="grad">to architecture.</span>', 'The questions we work through together before any capacity is committed.') +
       '<div class="grid g2">' + p.focus.map(function (f, i) {
         return '<article class="card focus-card reveal" style="--rd:' + (i * 0.06) + 's"><span class="k">0' + (i + 1) + ' / FOCUS</span><h3>' + esc(f.t) + '</h3><p>' + esc(f.d) + '</p></article>';
       }).join('') + '</div></div></section>' +
 
-      '<section class="sec"><div class="wrap">' +
-      sectionHead('B', 'Project roadmap', 'Plan. Design. <span class="grad">Validate. Scale.</span>', 'Illustrative planning approach. Final scope, availability and specifications are subject to project assessment.') +
-      '<div class="steps">' + STEPS.map(function (s, i) { return '<div class="step reveal" style="--rd:' + (i * 0.08) + 's"><h3>' + s.t + '</h3><p>' + s.d + '</p></div>'; }).join('') + '</div></div></section>' +
+      '<section class="sec" id="d-usecases"><div class="wrap">' +
+      sectionHead('C', 'Use cases', 'Where this <span class="grad">delivers value.</span>', 'Typical situations where organisations engage WincomAI for ' + esc((p.short || p.title).toLowerCase()) + '.') +
+      '<div class="grid g4">' + p.usecases.map(function (u, i) {
+        return '<article class="card usecase reveal" style="--rd:' + (i * 0.06) + 's"><span class="uc-n">' + String.fromCharCode(65 + i) + '</span><h3>' + esc(u[0]) + '</h3><p>' + esc(u[1]) + '</p></article>';
+      }).join('') + '</div></div></section>' +
 
-      '<section class="sec band"><div class="wrap">' +
-      sectionHead('C', 'Related', 'Explore <span class="grad">related capabilities.</span>', '') +
+      '<section class="sec band" id="d-roadmap"><div class="wrap">' +
+      sectionHead('D', 'Project roadmap', 'Plan. Design. <span class="grad">Validate. Scale.</span>', 'How an engagement typically progresses. Final scope, availability and specifications are subject to project assessment.') +
+      '<div class="steps">' + STEPS.map(function (s, i) { return '<div class="step reveal" style="--rd:' + (i * 0.08) + 's"><h3>' + s.t + '</h3><p>' + esc(p.phases[i]) + '</p></div>'; }).join('') + '</div></div></section>' +
+
+      '<section class="sec" id="d-deliverables"><div class="wrap"><div class="deliv">' +
+      '<div class="reveal"><span class="eyebrow">E / Deliverables</span><h2 style="margin:18px 0 28px">What you <span class="grad">receive.</span></h2><ul class="checks">' +
+      p.deliverables.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul></div>' +
+      '<aside class="deliv-card reveal" style="--rd:.08s"><span class="eyebrow">Start here</span><h3>Scope your ' + esc((p.short || p.title)) + ' project</h3><p>Share your workloads, timeline and constraints. We’ll respond with the right questions and a proposed planning path.</p>' +
+      '<a class="btn" href="' + href({ section: 'contact', interest: p.slug }) + '">Request a consultation ' + icon('arrow') + '</a>' +
+      '<a class="btn-ghost" href="' + href({ section: 'planner' }) + '">Estimate power &amp; racks</a></aside>' +
+      '</div></div></section>' +
+
+      '<section class="sec band" id="d-faq"><div class="wrap">' +
+      sectionHead('F', 'FAQ', 'Common <span class="grad">questions.</span>', '') +
+      '<div class="faq reveal">' + p.faqs.map(function (f, i) {
+        return '<details' + (i === 0 ? ' open' : '') + '><summary>' + esc(f[0]) + '<i aria-hidden="true"></i></summary><p>' + esc(f[1]) + '</p></details>';
+      }).join('') + '</div></div></section>' +
+
+      '<section class="sec"><div class="wrap">' +
+      sectionHead('G', 'Related', 'Explore <span class="grad">related capabilities.</span>', '') +
       '<div class="grid g3">' + p.related.map(function (s, i) { return capCard(BY_SLUG[s], i, false); }).join('') + '</div>' +
       '<div class="pager"><a href="' + href({ page: prev.slug }) + '"><small>← Previous</small><strong>' + esc(prev.title) + '</strong></a><a class="next" href="' + href({ page: next.slug }) + '"><small>Next →</small><strong>' + esc(next.title) + '</strong></a></div>' +
       '</div></section>' +
 
-      '<section class="sec"><div class="wrap"><div class="cta reveal"><div><span class="eyebrow">Next step</span><h2 style="margin-top:16px">Ready to scope <span class="grad">' + esc(p.short || p.title) + '?</span></h2><p>Share your workload, timeline and constraints. We’ll come back with the right questions and a planning path.</p></div>' +
+      '<section class="sec" style="padding-top:0"><div class="wrap"><div class="cta reveal"><div><span class="eyebrow">Next step</span><h2 style="margin-top:16px">Ready to scope <span class="grad">' + esc(p.short || p.title) + '?</span></h2><p>Share your workload, timeline and constraints. We’ll come back with the right questions and a planning path.</p></div>' +
       '<div class="actions"><a class="btn" href="' + href({ section: 'contact', interest: p.slug }) + '">Contact WincomAI ' + icon('arrow') + '</a>' + telLink('btn-ghost', 'Call ' + esc(SITE.phone)) + '</div></div></div></section>';
   }
 
@@ -318,7 +350,7 @@
   function meta(page) {
     var p = BY_SLUG[page];
     if (page === 'home') return { title: 'WincomAI Datacenter | Powering Intelligence at Scale', desc: 'WincomAI Datacenter — GPU-accelerated AI infrastructure, high-performance computing and data center engineering in Fairfax, Virginia and Dubai, UAE.', path: '/' };
-    if (p) return { title: p.title + ' | WincomAI Datacenter', desc: p.lead.indexOf('·') > -1 ? p.title + ' — ' + p.lead + '. WincomAI Datacenter.' : p.lead, path: '/' + p.slug + '.html' };
+    if (p) { var first = p.overview.split(/(?<=\.)\s/)[0]; return { title: p.title + ' | WincomAI Datacenter', desc: first.length > 158 ? first.slice(0, 155).replace(/\s\S*$/, '') + '…' : first, path: '/' + p.slug + '.html' }; }
     return { title: 'Page not found | WincomAI Datacenter', desc: 'Page not found.', path: '/404.html' };
   }
 
@@ -392,6 +424,14 @@
       links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-sec') === grp); });
     }
 
+    var subs = document.querySelectorAll('.subnav a');
+    if (subs.length && 'IntersectionObserver' in window) {
+      var sio = new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) { if (en.isIntersecting) subs.forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-sub') === en.target.id); }); });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      subs.forEach(function (a) { var t = $(a.getAttribute('data-sub')); if (t) sio.observe(t); });
+      cleanups.push(function () { sio.disconnect(); });
+    }
     if (page === 'home') { initCanvas(); initCounters(); initLayers(); initPlanner(); initForm(); }
   }
 
