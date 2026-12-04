@@ -17,7 +17,7 @@
     tel: '+18884877801',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.1.0'
+    version: '4.2.0'
   };
 
   var GROUPS = {
@@ -165,9 +165,15 @@
 
   /* ---------------- Home ---------------- */
   function deliveryDetail(p) { var d=p.delivery; return '<section class="sec delivery-detail"><div class="wrap"><span class="eyebrow">Project delivery scope</span><h2>'+esc(d.title)+'</h2><div class="grid g2"><div class="card"><h3>Scope of services</h3><p>'+esc(d.scope)+'</p></div><div class="card"><h3>Delivery evidence</h3><p>'+esc(d.evidence)+'</p></div></div><p class="micro">Services and delivery responsibilities are agreed for each engagement.</p></div></section>'; }
+  function projectPhoto(key, eager) {
+    var photos={cooling:['Aerial view of closed-loop liquid cooling equipment and pipework',1456,1034],facility:['Aerial view of a data center building with rooftop mechanical equipment',2048,843],construction:['Large data center campus under construction with site works and storage tanks',1278,716]};
+    var p=photos[key]; return '<img class="project-photo" src="'+(isGas()?SITE.domain+'/':'')+'visuals/'+key+'-photo.webp" alt="'+esc(p[0])+'" width="'+p[1]+'" height="'+p[2]+'" loading="'+(eager?'eager':'lazy')+'"'+(eager?' fetchpriority="high"':'')+' decoding="async">';
+  }
+  function photoCaption(){return 'Representative industry photograph · supplied reference; not a WincomAI project claim';}
+  function pagePhoto(slug){return {'energy-cooling':'cooling','data-center-engineering':'facility','hyperscale-development':'construction','scalable-capacity':'construction'}[slug];}
   function deliveryShowcase() {
     var stages=[['01','Site & utility development','campus','Land screening, zoning, utility capacity, fiber routes, environmental constraints and phased campus planning.','Site feasibility, utility requirements and development schedule.','hyperscale-development'],['02','Facility design & construction','hall','Civil, structural, electrical and mechanical coordination; equipment packages, construction sequencing and quality oversight.','Basis of design, procurement scope and commissioning plan.','data-center-engineering'],['03','Power & thermal systems','cooling','Electrical distribution, UPS and backup power requirements; direct-to-chip liquid cooling, heat rejection and monitoring.','Power schedules, cooling requirements and integrated test criteria.','energy-cooling'],['04','GPU infrastructure integration','compute','Accelerator selection, rack integration, high-speed network fabric, storage, orchestration and workload validation.','Cluster architecture, equipment specifications and acceptance benchmarks.','gpu-accelerated-computing']];
-    return '<section class="sec delivery-showcase" id="showcase"><div class="wrap">'+sectionHead('01','Project delivery','From site selection to <span class="grad">operational readiness.</span>','A coordinated delivery framework for AI data center developments, from initial feasibility through facility and compute integration.')+'<div class="delivery-grid">'+stages.map(function(x){return '<article class="delivery-card"><figure><img src="'+(isGas()?SITE.domain+'/':'')+'visuals/'+x[2]+'.svg" alt="Engineering illustration of '+esc(x[1])+'" width="1200" height="680" loading="lazy"><figcaption>Engineering illustration</figcaption></figure><div class="delivery-copy"><span class="eyebrow">'+x[0]+' / DELIVERY WORKSTREAM</span><h3>'+esc(x[1])+'</h3><p>'+esc(x[3])+'</p><p class="delivery-evidence"><strong>Delivery outputs</strong><br>'+esc(x[4])+'</p><a class="more" href="'+href({page:x[5]})+'">Explore services '+icon('right')+'</a></div></article>';}).join('')+'</div><div class="delivery-note"><h3>Commissioning & operational handover</h3><p>Define equipment inspections, integrated systems testing, workload acceptance, as-built documentation, training and operational readiness before handover. Construction and regulated engineering services are subject to agreed scope and qualified delivery partners.</p><a class="btn" href="'+href({section:'contact',interest:'hyperscale-development'})+'">Discuss a development project '+icon('arrow')+'</a></div><p class="micro">The showcase describes service workstreams, not a portfolio of completed facilities.</p></div></section>';
+    return '<section class="sec delivery-showcase" id="showcase"><div class="wrap">'+sectionHead('01','Project delivery','From site selection to <span class="grad">operational readiness.</span>','A coordinated delivery framework for AI data center developments, from initial feasibility through facility and compute integration.')+'<div class="delivery-grid">'+stages.map(function(x){return  '<article class="delivery-card"><figure>'+ (x[2]==='compute'?'<img src="'+(isGas()?SITE.domain+'/':'')+'visuals/compute.svg" alt="GPU integration engineering illustration" width="1200" height="680" loading="lazy"><figcaption>Engineering illustration</figcaption>':projectPhoto({campus:'construction',hall:'facility',cooling:'cooling'}[x[2]])+'<figcaption>'+photoCaption()+'</figcaption>')+'</figure><div class="delivery-copy"><span class="eyebrow">'+x[0]+' / DELIVERY WORKSTREAM</span><h3>'+esc(x[1])+'</h3><p>'+esc(x[3])+'</p><p class="delivery-evidence"><strong>Delivery outputs</strong><br>'+esc(x[4])+'</p><a class="more" href="'+href({page:x[5]})+'">Explore services '+icon('right')+'</a></div></article>';}).join('')+'</div><div class="delivery-note"><h3>Commissioning & operational handover</h3><p>Define equipment inspections, integrated systems testing, workload acceptance, as-built documentation, training and operational readiness before handover. Construction and regulated engineering services are subject to agreed scope and qualified delivery partners.</p><a class="btn" href="'+href({section:'contact',interest:'hyperscale-development'})+'">Discuss a development project '+icon('arrow')+'</a></div><p class="micro">The showcase describes service workstreams, not a portfolio of completed facilities.</p></div></section>';
   }
   function home() {
     var infra = PAGES.filter(function (p) { return p.group === 'infrastructure'; });
@@ -189,9 +195,7 @@
       '<p class="lead reveal" style="--rd:.16s">Data center development, engineering and infrastructure integration for GPU-intensive AI, high-performance computing and enterprise workloads. From site and utility evaluation to commissioning and operational handover.</p>' +
       '<div class="actions reveal" style="--rd:.24s"><a class="btn" href="' + href({ section: 'contact' }) + '">Discuss your project ' + icon('arrow') + '</a><a class="btn-ghost" href="' + href({ section: 'showcase' }) + '">Explore delivery capabilities</a></div>' +
       '<div class="hero-meta reveal" style="--rd:.32s"><span class="chip"><i></i>FAIRFAX, VIRGINIA</span><span class="chip"><i></i>DUBAI, UAE</span></div></div>' +
-      '<div class="rig reveal" style="--rd:.2s" aria-label="GPU server rack illustration" role="img"><div class="halo"></div><div class="ring"></div><div class="ring r2"></div><div class="racks">' + slots + '</div>' +
-      '<div class="rig-card c1">ACCELERATED COMPUTE<b>GPU cluster</b><div class="bar"><i></i></div></div>' +
-      '<div class="rig-card c2">THERMAL PROFILE<b>Liquid-ready</b><div class="bar"><i style="animation-delay:-2s"></i></div></div></div>' +
+            '<figure class="hero-photo reveal">'+projectPhoto('facility',true)+'<figcaption>'+photoCaption()+'</figcaption></figure>' +
       '</div></section>' + deliveryShowcase() +
 
       '<div class="marquee" aria-hidden="true"><div class="track">' + WORKLOADS.concat(WORKLOADS).map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div></div>' +
@@ -301,7 +305,7 @@
       '<p class="lead reveal" style="--rd:.12s">' + esc(p.lead) + '</p>' +
       '<div class="tags reveal" style="--rd:.16s">' + p.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
       '<div class="actions reveal" style="--rd:.2s"><a class="btn" href="' + href({ section: 'contact', interest: p.slug }) + '">Discuss your requirements ' + icon('arrow') + '</a><a class="btn-ghost" href="' + href({ section: 'planner' }) + '">Open capacity planner</a></div></div>' +
-      '<figure class="d-art reveal">' + artwork(p) + '<figcaption>Engineering illustration / ' + esc(p.title) + '</figcaption></figure>' +
+      '<figure class="d-art reveal">' + (pagePhoto(slug)?projectPhoto(pagePhoto(slug),true)+'<figcaption>'+photoCaption()+'</figcaption>':artwork(p)+'<figcaption>Engineering illustration / '+esc(p.title)+'</figcaption>') + '</figure>' +
       '</div></section>' +
 
       deliveryDetail(p) + '<nav class="subnav" aria-label="On this page"><div class="wrap">' +
