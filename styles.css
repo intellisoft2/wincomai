@@ -194,7 +194,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .cooling svg{width:22px;height:22px;flex:none;color:var(--accent);margin-top:2px}
 .cooling b{display:block;font-size:15px}
 .cooling span{color:var(--muted);font-size:14px}
-input[type=number],input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;color:var(--text);background:#06131e;border:1px solid var(--line-2);border-radius:12px;padding:13px 15px;transition:border-color .2s,box-shadow .2s}
+input:not([type]),input[type=number],input[type=text],input[type=email],input[type=tel],input[type=url],input[type=search],input[type=date],select,textarea{width:100%;font:inherit;color:var(--text);background:#06131e;border:1px solid var(--line-2);border-radius:12px;padding:13px 15px;transition:border-color .2s,box-shadow .2s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px #4be3ce1f}
 select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239db4c5' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px;padding-right:42px}
 textarea{resize:vertical;min-height:130px}
@@ -420,3 +420,37 @@ a.card:hover .card-art svg{transform:scale(1.035)}
 
 /* 4.2: documentary photography, preserve source framing and credits */
 .hero-photo{margin:0;overflow:hidden;border:1px solid #315568;border-radius:20px;background:#0a1c2a;box-shadow:0 25px 70px #0005}.hero-photo img,.d-art .project-photo{display:block;width:100%;height:auto;border-radius:12px}.hero-photo figcaption{padding:12px 16px;color:#b5cbd8;font-size:12px}.delivery-card img.project-photo{object-fit:contain;aspect-ratio:16/10;background:#071522}.delivery-card figure:has(.project-photo) figcaption{position:static;border-radius:0;padding:10px 16px}.d-art .project-photo{border:1px solid #315568}.d-art:has(.project-photo){max-width:100%}@media(max-width:700px){.hero-photo{margin-top:20px}}
+
+/* ===== v4.2.2 — form field consistency ===== */
+input:not([type]),input[type=number],input[type=text],input[type=email],input[type=tel],input[type=url],input[type=search],input[type=date],select{min-height:52px;line-height:1.4;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239db4c5' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px;padding-right:42px}
+select option,select optgroup{background:#06131e;color:var(--text)}
+textarea{min-height:130px;line-height:1.55}
+::placeholder{color:var(--dim);opacity:1}
+input:hover:not(:focus),select:hover:not(:focus),textarea:hover:not(:focus){border-color:#35607a}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#ff6b6b;box-shadow:0 0 0 4px #ff6b6b1a}
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-text-fill-color:var(--text);caret-color:var(--text);-webkit-box-shadow:0 0 0 1000px #06131e inset;transition:background-color 9999s ease-out 0s;border-color:var(--line-2)}
+.form label{min-height:20px}
+.check input[type=checkbox]{-webkit-appearance:none;appearance:none;width:20px;height:20px;min-height:0;margin:2px 0 0;padding:0;border-radius:6px;border:1px solid var(--line-2);background:#06131e;display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.check input[type=checkbox]::after{content:"";width:10px;height:6px;border:2px solid #03121b;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px) scale(0);transition:transform .15s var(--ease)}
+.check input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.check input[type=checkbox]:checked::after{transform:rotate(-45deg) translate(1px,-1px) scale(1)}
+.check input[type=checkbox]:hover{border-color:#35607a}
+.check input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.check input[type=checkbox][aria-invalid="true"]{border-color:#ff6b6b}
+
+/* ===== v4.2.2 — hover stability =====
+   Hover effects used to move the element itself (translate), so a pointer near an edge fell off,
+   un-hovered, the element moved back under it, and it re-hovered: visible blinking.
+   The hit box now stays still; only the inner content and the glow move. */
+.btn:hover,.btn-ghost:hover,a.card:hover,a.info-row:hover,.pager a:hover,.studio-card:hover,.studio-card:focus-visible{transform:none}
+.layer:hover:not([aria-selected="true"]){transform:none}
+.btn:hover{box-shadow:0 14px 38px -10px #4be3cee6;filter:brightness(1.06)}
+.btn-ghost:hover{box-shadow:0 10px 30px -14px #4be3ce88}
+.nav .btn:hover{box-shadow:0 8px 26px -8px #4be3ceee}
+a.card>*,.pager a>*,a.info-row>*,.studio-card>*,.layer>*{transition:transform .35s var(--ease)}
+a.card:hover>*,.studio-card:hover>*{transform:translateY(-3px)}
+.pager a:hover>*{transform:translateY(-2px)}
+a.info-row:hover>*,.layer:hover:not([aria-selected="true"])>*{transform:translateX(5px)}
+a.card:hover,.studio-card:hover,.pager a:hover{box-shadow:var(--glow)}
+@media (prefers-reduced-motion:reduce){a.card:hover>*,.studio-card:hover>*,.pager a:hover>*,a.info-row:hover>*,.layer:hover>*{transform:none}}
