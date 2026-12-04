@@ -17,7 +17,8 @@
     tel: '+18884877801',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.3.0'
+    version: '4.4.0',
+    build: '2026-12-04'
   };
 
   var GROUPS = {
@@ -129,7 +130,7 @@
       '<div><h4>Company</h4><ul>' + list('about') +
       '<li><a href="' + href({ section: 'showcase' }) + '">Delivery capabilities</a></li><li><a href="' + href({ section: 'planner' }) + '">Capacity planner</a></li>' +
       '<li><a href="' + href({ section: 'contact' }) + '">Contact</a></li></ul></div>' +
-      '</div><div class="foot-bottom"><span class="micro">© <span data-year>2026</span> WincomAI Datacenter. All rights reserved.</span>' +
+      '</div><div class="foot-bottom"><span class="micro foot-legal"><span>© <span data-year>2026</span> WincomAI Datacenter. All rights reserved.</span><span class="build-stamp">Build v' + esc(SITE.version) + ' · ' + esc(SITE.build) + '</span></span>' +
       '<span class="micro">NVIDIA is a trademark of its respective owner; no affiliation is implied. Technical content is planning guidance, not confirmed deployed capacity.</span></div></div></footer>' +
       '<a class="to-top" id="toTop" href="#top" aria-label="Back to top">' + icon('up') + '</a>';
   }
@@ -165,15 +166,41 @@
 
   /* ---------------- Home ---------------- */
   function deliveryDetail(p) { var d=p.delivery; return '<section class="sec delivery-detail"><div class="wrap"><span class="eyebrow">Project delivery scope</span><h2>'+esc(d.title)+'</h2><div class="grid g2"><div class="card"><h3>Scope of services</h3><p>'+esc(d.scope)+'</p></div><div class="card"><h3>Delivery evidence</h3><p>'+esc(d.evidence)+'</p></div></div><p class="micro">Services and delivery responsibilities are agreed for each engagement.</p></div></section>'; }
-  function projectPhoto(key, eager) {
-    var photos={cooling:['Aerial view of closed-loop liquid cooling equipment and pipework',1456,1034],facility:['Aerial view of a data center building with rooftop mechanical equipment',2048,843],construction:['Large data center campus under construction with site works and storage tanks',1278,716]};
-    var p=photos[key]; return '<img class="project-photo" src="'+(isGas()?SITE.domain+'/':'')+'visuals/'+key+'-photo.webp" alt="'+esc(p[0])+'" width="'+p[1]+'" height="'+p[2]+'" loading="'+(eager?'eager':'lazy')+'"'+(eager?' fetchpriority="high"':'')+' decoding="async">';
+  /* ---- Photos ----------------------------------------------------------------------------
+   * cooling / facility / construction: user-supplied photos in visuals/.
+   * px-*: Pexels stock photos listed in src/photos.json. GitHub Pages serves the copies deploy.sh
+   * cached into photos/; the Apps Script site serves the copies cachePhotos() stored on Google Drive
+   * (WINCOM_ENV.photos), falling back to the public website copy. Missing photos fall back to artwork. */
+  var PHOTOS_BUILT = root.WINCOM_PHOTOS_BUILT || ["px-racks-cables","px-corridor","px-racks-hall","px-patch-panel","px-fiber-panel","px-fiber-switch","px-substation","px-transformers"];
+  var PHOTO_META = root.WINCOM_PHOTO_META || {"px-racks-cables":{"alt":"Data center server room with network racks and cabling","caption":"Server racks and structured cabling","page":"https://www.pexels.com/photo/server-racks-on-data-center-5480781/","credit":""},"px-corridor":{"alt":"Data center corridor lined with server racks","caption":"Data center aisle with server racks","page":"https://www.pexels.com/photo/server-racks-on-data-center-4508751/","credit":""},"px-racks-hall":{"alt":"Data center hall with multiple rows of server racks","caption":"Rows of compute racks in a data hall","page":"https://www.pexels.com/photo/server-racks-on-data-center-5408005/","credit":""},"px-patch-panel":{"alt":"Network cables plugged into a patch panel","caption":"Network patch panel and cabling","page":"https://www.pexels.com/photo/cable-plugged-on-a-patch-panel-2425567/","credit":"Brett Sayles"},"px-fiber-panel":{"alt":"Fiber optic cables organized in a data center patch panel","caption":"Fiber optic patching","page":"https://www.pexels.com/photo/patch-cables-plugged-in-patch-panel-5326748/","credit":""},"px-fiber-switch":{"alt":"Optical fiber cables connected to switch ports in a server room","caption":"Optical fiber connections at a network switch","page":"https://www.pexels.com/photo/cables-connected-to-fiber-optic-switch-in-building-4497197/","credit":""},"px-substation":{"alt":"High-voltage electrical substation with steel structures and power lines","caption":"High-voltage utility substation","page":"https://www.pexels.com/photo/power-distribution-substation-18468536/","credit":""},"px-transformers":{"alt":"Electrical transformers at an outdoor power station","caption":"Power transformers at a utility station","page":"https://www.pexels.com/photo/colorful-high-voltage-power-transformer-7867328/","credit":""}};
+  var SITE_PHOTOS = {cooling:['Aerial view of closed-loop liquid cooling equipment and pipework',1456,1034,'Closed-loop liquid cooling infrastructure'],facility:['Aerial view of a data center building with rooftop mechanical equipment',2048,843,'Data center facility and rooftop mechanical systems'],construction:['Large data center campus under construction with site works and storage tanks',1278,716,'Large-scale data center campus construction']};
+  function drivePhotos() { return (isGas() && env().photos) || {}; }
+  function photoAvailable(key) {
+    if (!key) return false;
+    if (SITE_PHOTOS[key]) return true;
+    return PHOTOS_BUILT.indexOf(key) > -1 || !!drivePhotos()[key];
   }
-  function photoCaption(key){return {cooling:'Closed-loop liquid cooling infrastructure',facility:'Data center facility and rooftop mechanical systems',construction:'Large-scale data center campus construction'}[key];}
-  function pagePhoto(slug){return {'energy-cooling':'cooling','data-center-engineering':'facility','hyperscale-development':'construction','scalable-capacity':'construction'}[slug];}
+  function photoWebPath(key) { return SITE_PHOTOS[key] ? 'visuals/' + key + '-photo.webp' : 'photos/' + key + '.jpg'; }
+  function projectPhoto(key, eager) {
+    var site = SITE_PHOTOS[key], m = PHOTO_META[key] || {}, drive = drivePhotos()[key];
+    var web = (isGas() ? SITE.domain + '/' : '') + photoWebPath(key);
+    var src = drive ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(drive) + '&sz=w1600' : web;
+    var alt = site ? site[0] : m.alt, w = site ? site[1] : 1600, h = site ? site[2] : 1067;
+    return '<img class="project-photo" src="' + esc(src) + '"' + (drive ? ' data-fallback="' + esc(web) + '" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute(\'data-fallback\')}"' : '') +
+      ' alt="' + esc(alt || '') + '" width="' + w + '" height="' + h + '" loading="' + (eager ? 'eager' : 'lazy') + '"' + (eager ? ' fetchpriority="high"' : '') + ' decoding="async" referrerpolicy="no-referrer">';
+  }
+  function photoCaption(key) {
+    if (SITE_PHOTOS[key]) return esc(SITE_PHOTOS[key][3]);
+    var m = PHOTO_META[key] || {};
+    return esc(m.caption || '') + ' · Representative photo' + (m.credit ? ' by ' + esc(m.credit) : '') + ', <a href="' + esc(m.page || 'https://www.pexels.com') + '" target="_blank" rel="noopener">Pexels</a>';
+  }
+  function pagePhoto(slug) {
+    var k = {'energy-cooling':'cooling','data-center-engineering':'facility','hyperscale-development':'construction','scalable-capacity':'px-transformers','gpu-accelerated-computing':'px-racks-cables','high-performance-computing':'px-racks-hall','research-hpc':'px-corridor','secure-infrastructure':'px-patch-panel','enterprise-ai':'px-fiber-switch','ai-cloud-gpu-services':'px-fiber-panel','public-sector':'px-substation'}[slug];
+    return photoAvailable(k) ? k : undefined;
+  }
   function deliveryShowcase() {
     var stages=[['01','Site & utility development','campus','Land screening, zoning, utility capacity, fiber routes, environmental constraints and phased campus planning.','Site feasibility, utility requirements and development schedule.','hyperscale-development'],['02','Facility design & construction','hall','Civil, structural, electrical and mechanical coordination; equipment packages, construction sequencing and quality oversight.','Basis of design, procurement scope and commissioning plan.','data-center-engineering'],['03','Power & thermal systems','cooling','Electrical distribution, UPS and backup power requirements; direct-to-chip liquid cooling, heat rejection and monitoring.','Power schedules, cooling requirements and integrated test criteria.','energy-cooling'],['04','GPU infrastructure integration','compute','Accelerator selection, rack integration, high-speed network fabric, storage, orchestration and workload validation.','Cluster architecture, equipment specifications and acceptance benchmarks.','gpu-accelerated-computing']];
-    return '<section class="sec delivery-showcase" id="showcase"><div class="wrap">'+sectionHead('01','Project delivery','From site selection to <span class="grad">operational readiness.</span>','A coordinated delivery framework for AI data center developments, from initial feasibility through facility and compute integration.')+'<div class="delivery-grid">'+stages.map(function(x){return  '<article class="delivery-card"><figure>'+ (x[2]==='compute'?'<img src="'+(isGas()?SITE.domain+'/':'')+'visuals/compute.svg" alt="GPU integration engineering illustration" width="1200" height="680" loading="lazy"><figcaption>Engineering illustration</figcaption>':projectPhoto({campus:'construction',hall:'facility',cooling:'cooling'}[x[2]])+'<figcaption>'+photoCaption({campus:'construction',hall:'facility',cooling:'cooling'}[x[2]])+'</figcaption>')+'</figure><div class="delivery-copy"><span class="eyebrow">'+x[0]+' / DELIVERY WORKSTREAM</span><h3>'+esc(x[1])+'</h3><p>'+esc(x[3])+'</p><p class="delivery-evidence"><strong>Delivery outputs</strong><br>'+esc(x[4])+'</p><a class="more" href="'+href({page:x[5]})+'">Explore services '+icon('right')+'</a></div></article>';}).join('')+'</div><div class="delivery-note"><h3>Commissioning & operational handover</h3><p>Define equipment inspections, integrated systems testing, workload acceptance, as-built documentation, training and operational readiness before handover. Construction and regulated engineering services are subject to agreed scope and qualified delivery partners.</p><a class="btn" href="'+href({section:'contact',interest:'hyperscale-development'})+'">Discuss a development project '+icon('arrow')+'</a></div><p class="micro">The showcase describes service workstreams, not a portfolio of completed facilities.</p></div></section>';
+    return '<section class="sec delivery-showcase" id="showcase"><div class="wrap">'+sectionHead('01','Project delivery','From site selection to <span class="grad">operational readiness.</span>','A coordinated delivery framework for AI data center developments, from initial feasibility through facility and compute integration.')+'<div class="delivery-grid">'+stages.map(function(x){return  '<article class="delivery-card"><figure>'+ (x[2]==='compute'?(photoAvailable('px-racks-hall')?projectPhoto('px-racks-hall')+'<figcaption>'+photoCaption('px-racks-hall')+'</figcaption>':'<img src="'+(isGas()?SITE.domain+'/':'')+'visuals/compute.svg" alt="GPU integration engineering illustration" width="1200" height="680" loading="lazy"><figcaption>Engineering illustration</figcaption>'):projectPhoto({campus:'construction',hall:'facility',cooling:'cooling'}[x[2]])+'<figcaption>'+photoCaption({campus:'construction',hall:'facility',cooling:'cooling'}[x[2]])+'</figcaption>')+'</figure><div class="delivery-copy"><span class="eyebrow">'+x[0]+' / DELIVERY WORKSTREAM</span><h3>'+esc(x[1])+'</h3><p>'+esc(x[3])+'</p><p class="delivery-evidence"><strong>Delivery outputs</strong><br>'+esc(x[4])+'</p><a class="more" href="'+href({page:x[5]})+'">Explore services '+icon('right')+'</a></div></article>';}).join('')+'</div><div class="delivery-note"><h3>Commissioning & operational handover</h3><p>Define equipment inspections, integrated systems testing, workload acceptance, as-built documentation, training and operational readiness before handover. Construction and regulated engineering services are subject to agreed scope and qualified delivery partners.</p><a class="btn" href="'+href({section:'contact',interest:'hyperscale-development'})+'">Discuss a development project '+icon('arrow')+'</a></div><p class="micro">The showcase describes service workstreams, not a portfolio of completed facilities.</p></div></section>';
   }
   function home() {
     var infra = PAGES.filter(function (p) { return p.group === 'infrastructure'; });

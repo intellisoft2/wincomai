@@ -463,3 +463,6 @@ a.card:hover,.studio-card:hover,.pager a:hover{box-shadow:var(--glow)}
 
 /* v4.3.0 */
 .art-note{margin:22px 0 0;text-align:right}
+.foot-legal{display:flex;flex-direction:column;gap:6px}
+.build-stamp{font:500 11px/1.4 var(--mono);letter-spacing:.06em;color:var(--dim);opacity:.85}
+.d-art figcaption a,.delivery-card figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
