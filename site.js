@@ -17,7 +17,7 @@
     tel: '+18884877801',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.7.0',
+    version: '4.8.0',
     build: '2026-12-04'
   };
 
