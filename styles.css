@@ -481,3 +481,6 @@ a.card:hover .card-photo img{transform:scale(1.04)}
 .gallery-item figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 @media (max-width:900px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}}
 @media (max-width:560px){.gallery-grid{grid-template-columns:1fr;grid-auto-rows:220px}.gallery-item.wide{grid-column:auto;grid-row:auto}}
+
+/* 4.6: stable photo gallery and keyboard focus */
+.gallery-item:focus-within{outline:2px solid #4be3ce;outline-offset:3px}.gallery-item img{object-position:center}.gallery-grid:has(.gallery-item:nth-child(3):last-child){grid-auto-rows:240px}.gallery-grid:has(.gallery-item:nth-child(3):last-child) .wide{grid-row:span 2}.delivery-card figure{min-width:0}.delivery-card img.project-photo{object-fit:cover}.studio-result{overflow-wrap:anywhere} @media(max-width:560px){.gallery-grid:has(.gallery-item:nth-child(3):last-child) .wide{grid-row:auto}}
