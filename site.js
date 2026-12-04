@@ -17,7 +17,7 @@
     tel: '+18884877801',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '3.2.0'
+    version: '3.3.0'
   };
 
   var GROUPS = {
@@ -121,7 +121,7 @@
       }).join('');
     }
     return '<footer class="site-footer"><div class="wrap"><div class="foot-grid">' +
-      '<div><a class="brand" href="' + href({ page: 'home' }) + '">' + LOGO + '<span>WINCOM<b>AI</b><small>DATACENTER</small></span></a>' +
+      '<div><a class="brand" href="' + href({ page: 'home' }) + '">' + LOGO.replace(/\blg\b/g, 'lg-footer') + '<span>WINCOM<b>AI</b><small>DATACENTER</small></span></a>' +
       '<p>Engineering the foundation of artificial intelligence — from silicon to facility.</p>' +
       '<div class="tags">' + telLink('tag', esc(SITE.phone)) + ext(SITE.linkedin, 'LinkedIn', 'tag') + '</div></div>' +
       '<div><h4>Infrastructure</h4><ul>' + list('infrastructure') + '</ul></div>' +
@@ -138,15 +138,28 @@
     return '<div class="sec-head reveal"><div><span class="eyebrow">' + no + ' / ' + label + '</span><h2>' + title + '</h2></div>' + (intro ? '<p>' + intro + '</p>' : '') + '</div>';
   }
 
-  function capCard(p, i, feature) {
-    var viz = '';
-    if (feature) {
-      for (var k = 0; k < 48; k++) viz += '<i style="--d:' + ((k * 0.13) % 3).toFixed(2) + 's"></i>';
-      viz = '<div class="viz" aria-hidden="true">' + viz + '</div>';
+  // Original inline vector artwork: self-contained in both hosting targets.
+  function artwork(p, compact) {
+    var n = p.n || 0, colors = ['#4be3ce','#64b8ff','#a69aff','#f4ba75'], c = colors[n % 4], shapes = '', i, j;
+    var labels = ['AI infrastructure','Accelerator fabric','Facility systems','Parallel compute','Thermal loop','Security zones','Modular capacity','Enterprise AI','Private cloud','Data sovereignty','Research compute','Campus development','Mission systems','North America','Middle East'];
+    if ([0,2,6,11].indexOf(n) >= 0) {
+      for(i=0;i<5;i++){var x=105+i*87,y=78+i*9; shapes+='<g transform="translate('+x+' '+y+')"><path d="M0 0 L18 -13 H79 L62 0 V184 L79 171 V-13" fill="#16374b" stroke="'+c+'" stroke-opacity=".55"/><rect width="62" height="184" rx="4" fill="#0b1c2b" stroke="'+c+'" stroke-opacity=".7"/>'; for(j=0;j<9;j++)shapes+='<rect x="7" y="'+(10+j*18)+'" width="48" height="12" rx="2" fill="#23465a"/><circle cx="13" cy="'+(16+j*18)+'" r="2" fill="'+c+'"/><path d="M22 '+(16+j*18)+'h25" stroke="#7191a5"/>';shapes+='</g>';}
+    } else if(n===13 || n===14){
+      for(i=0;i<12;i++){var h=40+((i*43+n*17)%130);shapes+='<path d="M'+(60+i*43)+' 265 v-'+h+' h32 v'+h+'" fill="#17384b" stroke="'+c+'" stroke-opacity=".6"/>';for(j=0;j<h/14-1;j++)shapes+='<path d="M'+(67+i*43)+' '+(254-j*14)+'h18" stroke="'+c+'" opacity=".45"/>';}
+      shapes+='<circle cx="320" cy="90" r="48" fill="none" stroke="'+c+'" stroke-dasharray="4 8"/><path d="M320 62c-20 0-30 20-20 35l20 30 20-30c10-15 0-35-20-35z" fill="'+c+'"/><circle cx="320" cy="83" r="8" fill="#081825"/>';
+    } else if(n===4){
+      for(i=0;i<4;i++)shapes+='<rect x="'+(95+i*115)+'" y="95" width="90" height="145" rx="12" fill="#102b40" stroke="'+c+'"/><path d="M'+(140+i*115)+' 95 V65 H320 V38 M'+(140+i*115)+' 240 V270 H320 V300" fill="none" stroke="'+c+'" stroke-width="4"/><circle cx="'+(140+i*115)+'" cy="168" r="25" fill="none" stroke="'+c+'" stroke-width="5"/>';
+    } else {
+      for(i=0;i<8;i++){var a=i*Math.PI/4,x=320+205*Math.cos(a),y=160+104*Math.sin(a);shapes+='<path d="M320 160 L'+x+' '+y+'" stroke="'+c+'" stroke-opacity=".55" stroke-dasharray="5 5"/><rect x="'+(x-29)+'" y="'+(y-22)+'" width="58" height="44" rx="8" fill="#143246" stroke="'+c+'"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>';}
+      shapes+='<rect x="250" y="90" width="140" height="140" rx="22" fill="#0c2335" stroke="'+c+'" stroke-width="2"/><g transform="translate(282 122) scale(3.15)" color="'+c+'">'+icon(p.slug || 'gpu-accelerated-computing').replace('<svg','<svg width="24" height="24"')+'</g>';
     }
+    return '<svg class="infra-art" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conceptual '+esc(labels[n])+' illustration"><rect width="640" height="340" rx="14" fill="#091a29"/><path d="M0 290H640 M0 310H640 M0 330H640" stroke="#234257"/><ellipse cx="320" cy="170" rx="280" ry="138" fill="none" stroke="'+c+'" stroke-opacity=".18"/>'+shapes+'<text x="24" y="28" fill="'+c+'" font-size="12" letter-spacing="2" font-family="monospace">WINCOMAI / '+esc(labels[n].toUpperCase())+'</text><text x="24" y="326" fill="#a9c4d4" font-size="10" font-family="monospace">CONCEPTUAL ILLUSTRATION • NOT A FACILITY PHOTO</text></svg>';
+  }
+
+  function capCard(p, i, feature) {
     return '<a class="card reveal' + (feature ? ' feature' : '') + '" style="--rd:' + (i * 0.06).toFixed(2) + 's" href="' + href({ page: p.slug }) + '">' +
       '<div class="top"><span class="icon">' + icon(p.slug) + '</span><span class="num">' + (p.n < 10 ? '0' : '') + p.n + '</span></div>' +
-      viz + '<h3>' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p>' +
+      '<div class="card-art">' + artwork(p, true) + '</div><h3>' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p>' +
       '<span class="more">Explore ' + icon('right') + '</span></a>';
   }
 
@@ -211,7 +224,7 @@
       sectionHead('06', 'About WincomAI', 'Global vision. <span class="grad">Local expertise.</span>', 'Founded in ' + SITE.founded + ', WincomAI Datacenter focuses on AI, data center and infrastructure solutions — helping organizations harness accelerated computing through scalable, secure and energy-conscious infrastructure.') +
       '<div class="grid g2">' + regions.map(function (p, i) {
         var pos = p.slug === 'dubai-uae' ? '--px:68%;--py:42%' : '--px:30%;--py:38%';
-        return '<a class="card region reveal" style="--rd:' + (i * 0.08) + 's;' + pos + '" href="' + href({ page: p.slug }) + '"><div class="map"></div><span class="eyebrow">' + esc(p.region || '') + '</span><h3 style="margin:14px 0 8px">' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p><span class="more">View region ' + icon('right') + '</span></a>';
+        return '<a class="card region reveal" style="--rd:' + (i * 0.08) + 's;' + pos + '" href="' + href({ page: p.slug }) + '"><div class="card-art">' + artwork(p) + '</div><span class="eyebrow">' + esc(p.region || '') + '</span><h3 style="margin:14px 0 8px">' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p><span class="more">View region ' + icon('right') + '</span></a>';
       }).join('') + '</div></div></section>' +
 
       '<section class="sec" id="partners"><div class="wrap"><div class="cta reveal"><div><span class="eyebrow">07 / Collaboration</span><h2 style="margin-top:16px">Build the future <span class="grad">with us.</span></h2><p>We welcome conversations with technology providers, energy partners, infrastructure developers, research institutions and strategic investors.</p></div>' +
@@ -282,11 +295,11 @@
       '<p class="lead reveal" style="--rd:.12s">' + esc(p.lead) + '</p>' +
       '<div class="tags reveal" style="--rd:.16s">' + p.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
       '<div class="actions reveal" style="--rd:.2s"><a class="btn" href="' + href({ section: 'contact', interest: p.slug }) + '">Discuss your requirements ' + icon('arrow') + '</a><a class="btn-ghost" href="' + href({ section: 'planner' }) + '">Open capacity planner</a></div></div>' +
-      '<div class="d-art reveal" aria-hidden="true"><div class="orb"></div><div class="orb o2"></div><div class="core">' + icon(p.slug) + '</div><span class="n">' + (p.n < 10 ? '0' : '') + p.n + '</span></div>' +
+      '<figure class="d-art reveal">' + artwork(p) + '<figcaption>Engineering concept / ' + esc(p.title) + '</figcaption></figure>' +
       '</div></section>' +
 
       '<nav class="subnav" aria-label="On this page"><div class="wrap">' +
-      [['d-overview', 'Overview'], ['d-focus', 'Focus areas'], ['d-usecases', 'Use cases'], ['d-roadmap', 'Roadmap'], ['d-deliverables', 'Deliverables'], ['d-faq', 'FAQ']].map(function (x) { return '<a href="#' + x[0] + '" data-sub="' + x[0] + '">' + x[1] + '</a>'; }).join('') +
+      [['d-overview', 'Overview'], ['d-focus', 'Focus areas'], ['d-usecases', 'Use cases'], ['d-design', 'Design decisions'], ['d-roadmap', 'Roadmap'], ['d-deliverables', 'Deliverables'], ['d-faq', 'FAQ']].map(function (x) { return '<a href="#' + x[0] + '" data-sub="' + x[0] + '">' + x[1] + '</a>'; }).join('') +
       '</div></nav>' +
 
       '<section class="sec" id="d-overview"><div class="wrap"><div class="overview">' +
@@ -309,12 +322,16 @@
         return '<article class="card usecase reveal" style="--rd:' + (i * 0.06) + 's"><span class="uc-n">' + String.fromCharCode(65 + i) + '</span><h3>' + esc(u[0]) + '</h3><p>' + esc(u[1]) + '</p></article>';
       }).join('') + '</div></div></section>' +
 
+      '<section class="sec" id="d-design"><div class="wrap">' +
+      sectionHead('D', 'Design decisions', 'Make the trade-offs <span class="grad">explicit.</span>', 'Illustrative evaluation criteria to agree before procurement or deployment.') +
+      '<div class="decision-grid">' + p.decisions.map(function(d,i){return '<article class="decision"><span class="eyebrow">0'+(i+1)+' / DECISION</span><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p><strong>Validation evidence</strong><p>'+esc(d[2])+'</p></article>';}).join('')+'</div></div></section>' +
+
       '<section class="sec band" id="d-roadmap"><div class="wrap">' +
-      sectionHead('D', 'Project roadmap', 'Plan. Design. <span class="grad">Validate. Scale.</span>', 'How an engagement typically progresses. Final scope, availability and specifications are subject to project assessment.') +
+      sectionHead('E', 'Project roadmap', 'Plan. Design. <span class="grad">Validate. Scale.</span>', 'How an engagement typically progresses. Final scope, availability and specifications are subject to project assessment.') +
       '<div class="steps">' + STEPS.map(function (s, i) { return '<div class="step reveal" style="--rd:' + (i * 0.08) + 's"><h3>' + s.t + '</h3><p>' + esc(p.phases[i]) + '</p></div>'; }).join('') + '</div></div></section>' +
 
       '<section class="sec" id="d-deliverables"><div class="wrap"><div class="deliv">' +
-      '<div class="reveal"><span class="eyebrow">E / Deliverables</span><h2 style="margin:18px 0 28px">What you <span class="grad">receive.</span></h2><ul class="checks">' +
+      '<div class="reveal"><span class="eyebrow">F / Deliverables</span><h2 style="margin:18px 0 28px">What you <span class="grad">receive.</span></h2><ul class="checks">' +
       p.deliverables.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul></div>' +
       '<aside class="deliv-card reveal" style="--rd:.08s"><span class="eyebrow">Start here</span><h3>Scope your ' + esc((p.short || p.title)) + ' project</h3><p>Share your workloads, timeline and constraints. We’ll respond with the right questions and a proposed planning path.</p>' +
       '<a class="btn" href="' + href({ section: 'contact', interest: p.slug }) + '">Request a consultation ' + icon('arrow') + '</a>' +
@@ -322,13 +339,13 @@
       '</div></div></section>' +
 
       '<section class="sec band" id="d-faq"><div class="wrap">' +
-      sectionHead('F', 'FAQ', 'Common <span class="grad">questions.</span>', '') +
+      sectionHead('G', 'FAQ', 'Common <span class="grad">questions.</span>', '') +
       '<div class="faq reveal">' + p.faqs.map(function (f, i) {
         return '<details' + (i === 0 ? ' open' : '') + '><summary>' + esc(f[0]) + '<i aria-hidden="true"></i></summary><p>' + esc(f[1]) + '</p></details>';
       }).join('') + '</div></div></section>' +
 
       '<section class="sec"><div class="wrap">' +
-      sectionHead('G', 'Related', 'Explore <span class="grad">related capabilities.</span>', '') +
+      sectionHead('H', 'Related', 'Explore <span class="grad">related capabilities.</span>', '') +
       '<div class="grid g3">' + p.related.map(function (s, i) { return capCard(BY_SLUG[s], i, false); }).join('') + '</div>' +
       '<div class="pager"><a href="' + href({ page: prev.slug }) + '"><small>← Previous</small><strong>' + esc(prev.title) + '</strong></a><a class="next" href="' + href({ page: next.slug }) + '"><small>Next →</small><strong>' + esc(next.title) + '</strong></a></div>' +
       '</div></section>' +
@@ -457,10 +474,11 @@
   function initLayers() {
     var panel = $('layerPanel'), tabs = document.querySelectorAll('.layer');
     tabs.forEach(function (b, i) {
+      b.tabIndex = b.getAttribute('aria-selected') === 'true' ? 0 : -1; if(b.tabIndex === 0) panel.setAttribute('aria-labelledby', b.id);
       on(b, 'click', function () {
         tabs.forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
         b.setAttribute('aria-selected', 'true');
-        panel.innerHTML = layerPanel(+b.getAttribute('data-layer'));
+        panel.innerHTML = layerPanel(+b.getAttribute('data-layer')); panel.setAttribute('aria-labelledby', b.id); tabs.forEach(function(x){x.tabIndex = x === b ? 0 : -1;});
       });
       on(b, 'keydown', function (e) {
         var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
@@ -530,17 +548,17 @@
       document.querySelectorAll('[data-gpu]').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-gpu') === +gpu.value); });
       var g = +gpu.value, ok = gpu.value !== '' && Number.isInteger(g) && g >= 1 && g <= 1000000;
       gpu.setAttribute('aria-invalid', !ok);
-      if (!ok) { $('oPower').textContent = 'Enter 1 – 1,000,000 GPUs'; $('useEstimate').disabled = true; estimate = ''; return; }
+      if (!ok) { $('oPower').textContent = 'Enter 1 – 1,000,000 GPUs'; $('useEstimate').disabled = true; ['oIt','oOv','oEnergy','oCost','oRacks','oPerRack','oCoolT','oCoolD'].forEach(function(id){ $(id).textContent = '—'; }); $('barIt').style.width = '0%'; $('barOv').style.width = '0%'; estimate = ''; return; }
       var w = +$('watts').value, o = +$('overhead').value, pue = +$('pue').value, dens = +$('density').value, price = +$('price').value;
       var it = g * w / 1000 * (1 + o / 100), fac = it * pue, ov = fac - it, mwh = fac * 8760 / 1000, cost = fac * 8760 * price;
-      var racks = Math.max(1, Math.ceil(it / dens)), perRack = Math.max(1, Math.floor(g / racks));
+      var racks = Math.max(1, Math.ceil(it / dens)), perRack = g / racks;
       var P = power(fac), Pi = power(it), Po = power(ov);
       $('oPower').innerHTML = P[0] + '<small>' + P[1] + '</small>';
       $('oIt').textContent = Pi.join(' '); $('oOv').textContent = Po.join(' ');
       $('barIt').style.width = (it / fac * 100) + '%'; $('barOv').style.width = (ov / fac * 100) + '%';
       $('oEnergy').textContent = mwh >= 1000 ? fmt(mwh / 1000, 2) + ' GWh' : fmt(mwh, 0) + ' MWh';
       $('oCost').textContent = cost >= 1e6 ? '$' + fmt(cost / 1e6, 2) + 'M' : '$' + fmt(cost, 0);
-      $('oRacks').textContent = fmt(racks, 0); $('oPerRack').textContent = '~' + fmt(perRack, 0);
+      $('oRacks').textContent = fmt(racks, 0); $('oPerRack').textContent = '~' + fmt(perRack, 1);
       var cool = dens <= 15 ? ['Air cooling', 'Conventional hot/cold-aisle air cooling is typically considered at this density.'] :
         dens <= 40 ? ['Air + containment / rear-door heat exchangers', 'Containment and rear-door heat exchangers are commonly evaluated in this range.'] :
         dens <= 80 ? ['Direct-to-chip liquid cooling', 'High-density GPU racks in this range usually call for liquid cooling evaluation.'] :
