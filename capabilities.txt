@@ -131,4 +131,12 @@ AMD MI355X
 CDNA 4 accelerator reference: 288 GB HBM3e, OAM form factor.
 Accelerator selection, node configuration, fabric design, storage integration and workload acceptance.
 
+NVIDIA Rubin
+Rubin accelerator reference: 288 GB HBM4, NVL72 form factor.
+Accelerator selection, node configuration, fabric design, storage integration and workload acceptance.
+
+AMD MI455X
+CDNA 5 accelerator reference: 432 GB HBM4, OAM form factor.
+Accelerator selection, node configuration, fabric design, storage integration and workload acceptance.
+
 Services subject to agreed scope and qualified delivery partners.
