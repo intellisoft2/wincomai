@@ -454,3 +454,9 @@ a.card:hover>*,.studio-card:hover>*{transform:translateY(-3px)}
 a.info-row:hover>*,.layer:hover:not([aria-selected="true"])>*{transform:translateX(5px)}
 a.card:hover,.studio-card:hover,.pager a:hover{box-shadow:var(--glow)}
 @media (prefers-reduced-motion:reduce){a.card:hover>*,.studio-card:hover>*,.pager a:hover>*,a.info-row:hover>*,.layer:hover>*{transform:none}}
+
+/* ===== v4.2.3 — header CTA keeps its colours =====
+   `.nav a:hover` (specificity 0,2,1) also matched the "Let's connect" button and replaced its
+   gradient with a near-transparent tint on hover. Pin the button's own look for every state. */
+.nav a.btn,.nav a.btn:hover,.nav a.btn:focus-visible,.nav a.btn.active{background:linear-gradient(135deg,var(--accent),#2fd0e6);color:#03121b!important;transition:box-shadow .25s,filter .25s}
+.nav a.btn:hover{filter:brightness(1.08);box-shadow:0 8px 26px -8px #4be3ceee}
