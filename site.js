@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.12.0',
+    version: '4.13.0',
     build: '2026-12-04'
   };
 
@@ -353,6 +353,23 @@
     'MI455X': 'AMD lists 432 GB HBM4 at up to 23.3 TB/s. AMD has not published GPU power; 1,800 W is a planning assumption (Helios racks are reported above 245 kW).'
   };
   function gpuSlug(g){return 'gpu-'+g[1].toLowerCase()+'-'+g[0].toLowerCase().replace(/[^a-z0-9]+/g,'-');}
+  function twinModel(x){
+    function n(k,min,max,integer){var v=Number(x[k]);if(x[k]===''||x[k]==null||!Number.isFinite(v)||v<min||v>max||(integer&&!Number.isInteger(v)))throw Error('Check '+k+' ('+min+'–'+max+').');return v;}
+    var racks=n('racks',1,96,true),cols=n('cols',1,12,true),kw=n('kw',1,300),pue=n('pue',1,3),liquid=n('liquid',0,100)/100,delta=n('delta',1,30),ups=n('ups',10,5000),cdu=n('cdu',10,5000),rate=n('rate',0,2),load=n('load',0,100)/100,cost=n('cost',0,10000000),gpu=n('gpu',1,144,true),price=n('price',0,100),bill=n('bill',0,100)/100,opex=n('opex',0,100000000);
+    var it=racks*kw, facility=it*pue, heat=it*liquid, energy=facility*8760*load, revenue=racks*gpu*8760*bill*price;
+    return {racks:racks,cols:cols,rows:Math.ceil(racks/cols),it:it,facility:facility,liquidHeat:heat,airHeat:it-heat,flow:heat*60/(4.186*delta),upsUnits:Math.ceil(it/ups),cduUnits:Math.ceil(heat/cdu),energy:energy,energyCost:energy*rate,capex:racks*cost,gpus:racks*gpu,revenue:revenue,margin:revenue-energy*rate-opex};
+  }
+  function twinHtml(){return '<section class="sec band" id="factory-twin"><div class="wrap"><span class="eyebrow">INFRASTRUCTURE DESIGN / 4.13</span><h2>AI factory digital twin planning studio</h2><p>Build a schematic rack layout, explore electrical and thermal capacity, and prepare an indicative equipment schedule. No live telemetry or CAD certification.</p><div class="card"><form id="twin-form"><div class="gpu49-fields">'+[['racks','Compute racks',32],['cols','Positions per row',8],['kw','IT kW per rack',40],['pue','Planning PUE',1.25],['liquid','Liquid heat capture (%)',80],['delta','Water temperature rise (°C)',10],['ups','UPS module usable kW',500],['cdu','CDU usable thermal kW',500],['rate','Electricity $/kWh',0.12],['load','Average facility load (%)',75],['cost','Compute rack equipment allowance ($)',250000],['gpu','GPUs per rack',32],['price','Hosting $/GPU-hour',2],['bill','Billable GPU utilization (%)',60],['opex','Other annual operating costs ($)',1000000]].map(function(a){return '<label>'+a[1]+'<input required type="number" step="any" name="'+a[0]+'" value="'+a[2]+'"></label>';}).join('')+'</div><div class="actions"><button class="btn" type="submit">Update factory</button><button type="button" class="btn-ghost" id="twin-save">Save design locally</button><button type="button" class="btn-ghost" id="twin-load">Restore design</button><button type="button" class="btn-ghost" id="twin-export">Export design JSON</button><button type="button" class="btn-ghost" id="twin-csv">Export equipment CSV</button><button type="button" class="btn-ghost" id="twin-print">Print assessment / PDF</button></div></form><p id="twin-status" role="status"></p><div id="twin-result" aria-live="polite"></div><p class="micro">Water flow assumes water at 4.186 kJ/kg·K and 1 kg/L. UPS and CDU counts are capacity-only, without redundancy, derating or distribution losses. Hosting margin excludes financing, taxes and depreciation. Equipment allowance excludes facility construction. <a href="https://www.energy.gov/cmei/femp/articles/best-practices-guide-energy-efficient-data-center-design" target="_blank" rel="noopener">DOE design guidance</a>.</p></div></div></section>';}
+  function initTwin(){var f=$('twin-form');if(!f)return;var result=$('twin-result'),status=$('twin-status'),order=[],selected=-1,model=null,inputs={};
+    function draw(){var r=model,fmt=function(v){return Number(v).toLocaleString('en-US',{maximumFractionDigits:2});};result.innerHTML='<h3>Factory capacity assessment</h3><dl class="gpu49-results">'+[['IT load (kW)',r.it],['Facility load (kW)',r.facility],['Liquid heat (kW)',r.liquidHeat],['Air heat (kW)',r.airHeat],['Water flow (L/min)',r.flow],['UPS modules',r.upsUnits],['CDUs',r.cduUnits],['Annual energy (kWh)',r.energy],['Annual energy cost ($)',r.energyCost],['Compute allowance ($)',r.capex],['GPU count',r.gpus],['Annual hosting revenue ($)',r.revenue],['Operating contribution ($)',r.margin]].map(function(a){return '<div><dt>'+a[0]+'</dt><dd>'+fmt(a[1])+'</dd></div>';}).join('')+'</dl><h4>Interactive isometric rack arrangement</h4><p>Drag a rack onto another to swap positions, or select two racks using keyboard or touch.</p><div class="twin-hall" style="grid-template-columns:repeat('+r.cols+',minmax(0,1fr))">'+order.map(function(id,i){return '<button type="button" draggable="true" data-twin="'+i+'" aria-pressed="'+(selected===i)+'" class="twin-rack">R'+id+'</button>';}).join('')+'</div><h4>Capacity paths</h4><div class="twin-path"><span>Facility '+fmt(r.facility)+' kW</span><span>UPS '+r.upsUnits+' modules</span><span>IT '+fmt(r.it)+' kW</span></div><div class="twin-path"><span>IT heat</span><span>CDU '+r.cduUnits+' units / '+fmt(r.liquidHeat)+' kW</span><span>Air '+fmt(r.airHeat)+' kW</span></div>';}
+    function calc(){try{inputs={};new FormData(f).forEach(function(v,k){inputs[k]=v;});model=twinModel(inputs);if(order.length!==model.racks)order=Array.from({length:model.racks},function(_,i){return i+1;});selected=-1;status.textContent='Design updated.';draw();return true;}catch(e){model=null;result.textContent='';status.textContent=e.message;return false;}}
+    function swap(a,b){if(!model||!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||a>=order.length||b>=order.length)return;var t=order[a];order[a]=order[b];order[b]=t;selected=-1;draw();}
+    on(result,'click',function(e){var b=e.target.closest('[data-twin]');if(!b)return;var i=Number(b.dataset.twin);if(selected<0){selected=i;draw();var next=result.querySelector('[data-twin="'+i+'"]');if(next)next.focus();}else{swap(selected,i);var next=result.querySelector('[data-twin="'+i+'"]');if(next)next.focus();}});
+    on(result,'dragstart',function(e){var b=e.target.closest('[data-twin]');if(b)e.dataTransfer.setData('text/plain',b.dataset.twin);});on(result,'dragover',function(e){if(e.target.closest('[data-twin]'))e.preventDefault();});on(result,'drop',function(e){var b=e.target.closest('[data-twin]');if(b){e.preventDefault();var a=e.dataTransfer.getData('text/plain');if(/^\d+$/.test(a))swap(Number(a),Number(b.dataset.twin));}});
+    function snapshot(){return {version:1,inputs:inputs,order:order,assessment:model,status:'Preliminary planning only'};}
+    function download(name,data,type){var u=URL.createObjectURL(new Blob([data],{type:type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);}
+    on(f,'submit',function(e){e.preventDefault();calc();});on(f,'input',function(){model=null;result.textContent='Update factory to recalculate.';});on($('twin-save'),'click',function(){if(calc())try{localStorage.setItem('wincom-twin-v1',JSON.stringify(snapshot()));status.textContent='Saved on this browser.';}catch(e){status.textContent='Local storage unavailable.';}});on($('twin-load'),'click',function(){try{var s=JSON.parse(localStorage.getItem('wincom-twin-v1')||'null');if(!s||s.version!==1)throw Error('No saved design.');var m=twinModel(s.inputs);if(!Array.isArray(s.order)||s.order.length!==m.racks||new Set(s.order).size!==m.racks||s.order.some(function(i){return !Number.isInteger(i)||i<1||i>m.racks;}))throw Error('Invalid saved layout.');Object.keys(s.inputs).forEach(function(k){if(f.elements.namedItem(k))f.elements.namedItem(k).value=s.inputs[k];});order=s.order;calc();status.textContent='Design restored.';}catch(e){status.textContent=e.message;}});on($('twin-export'),'click',function(){if(calc())download('wincom-factory-twin.json',JSON.stringify(snapshot(),null,2),'application/json');});on($('twin-csv'),'click',function(){if(calc())download('wincom-equipment.csv','Item,Quantity,Unit\nCompute racks,'+model.racks+',each\nAccelerators,'+model.gpus+',each\nUPS modules,'+model.upsUnits+',each\nCDUs,'+model.cduUnits+',each\nCompute allowance,'+model.capex+',USD\n','text/csv');});on($('twin-print'),'click',function(){if(calc()){document.body.classList.add('twin-print');try{window.print();}finally{document.body.classList.remove('twin-print');}}});calc();}
+
   function gpu410Model(x){
     function n(k,min,max){var v=Number(x[k]);if(x[k]===''||x[k]==null||!Number.isInteger(v)||v<min||v>max)throw Error('Check '+k+' ('+min+'–'+max+').');return v;}
     var endpoints=n('endpoints',1,100000), ports=n('ports',4,256), down=n('down',1,255), rails=n('rails',1,4), racks=n('racks',1,100000), row=n('row',1,40), spare=n('spare',0,100), speed=n('speed',1,1600);
@@ -404,7 +421,7 @@
       '<figure class="d-art reveal">' + (pagePhoto(slug)?projectPhoto(pagePhoto(slug),true)+'<figcaption>'+photoCaption(pagePhoto(slug))+'</figcaption>':artwork(p)+'<figcaption>Engineering illustration / '+esc(p.title)+'</figcaption>') + '</figure>' +
       '</div></section>' +
 
-      (slug === 'gpu-technology-center' ? gpu49Html()+gpu410Html() : '') + deliveryDetail(p) + '<nav class="subnav" aria-label="On this page"><div class="wrap">' +
+      (slug === 'gpu-technology-center' ? gpu49Html()+gpu410Html()+twinHtml() : '') + deliveryDetail(p) + '<nav class="subnav" aria-label="On this page"><div class="wrap">' +
       [['d-overview', 'Overview'], ['d-focus', 'Focus areas'], ['d-usecases', 'Use cases'], ['d-design', 'Design decisions'], ['d-roadmap', 'Roadmap'], ['d-deliverables', 'Deliverables'], ['d-faq', 'FAQ']].map(function (x) { return '<a href="#' + x[0] + '" data-sub="' + x[0] + '">' + x[1] + '</a>'; }).join('') +
       '</div></nav>' +
 
@@ -556,7 +573,7 @@
       subs.forEach(function (a) { var t = $(a.getAttribute('data-sub')); if (t) sio.observe(t); });
       cleanups.push(function () { sio.disconnect(); });
     }
-    if (page === 'gpu-technology-center') {initGpu49();initGpu410();}
+    if (page === 'gpu-technology-center') {initGpu49();initGpu410();initTwin();}
     if (page === 'home') { initCanvas(); initCounters(); initLayers(); initPlanner(); initForm(); initEngineering(); }
   }
 
@@ -887,7 +904,7 @@
     }
   }
 
-  var api = { gpu410Model:gpu410Model, gpuSlug:gpuSlug, gpu49Model:gpu49Model, GPU49:GPU49, cleanLifecycle: cleanLifecycle, portfolioModel: portfolioModel, projectModel: projectModel, advancedModels: advancedModels, tcoModel: tcoModel, architectureModel: architectureModel, SITE: SITE, PAGES: PAGES, header: header, footer: footer, renderMain: renderMain, meta: meta, LOGO: LOGO, esc: esc };
+  var api = { twinModel:twinModel, gpu410Model:gpu410Model, gpuSlug:gpuSlug, gpu49Model:gpu49Model, GPU49:GPU49, cleanLifecycle: cleanLifecycle, portfolioModel: portfolioModel, projectModel: projectModel, advancedModels: advancedModels, tcoModel: tcoModel, architectureModel: architectureModel, SITE: SITE, PAGES: PAGES, header: header, footer: footer, renderMain: renderMain, meta: meta, LOGO: LOGO, esc: esc };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.WincomSite = api;
