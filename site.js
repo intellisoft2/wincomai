@@ -1,0 +1,646 @@
+/* WincomAI Datacenter — v3.0 renderer + interactions.
+ * One file powers both deployments:
+ *   - Apps Script web app  (WINCOM_ENV.mode === 'gas')    → client-side router, google.script.run backend
+ *   - GitHub Pages         (WINCOM_ENV.mode === 'static') → pre-rendered pages, fetch() to Apps Script endpoint
+ * Render functions are pure string builders so the Node build can pre-render static HTML.
+ */
+(function (root) {
+  'use strict';
+  var PAGES = root.WINCOM_PAGES || (typeof require === 'function' ? require('./data.js') : []);
+  var BY_SLUG = {};
+  PAGES.forEach(function (p) { BY_SLUG[p.slug] = p; });
+
+  var SITE = {
+    name: 'WincomAI Datacenter',
+    domain: 'https://wincom.intellisoft-tech.com',
+    phone: '+1 (888) 487-7801',
+    tel: '+18884877801',
+    linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
+    founded: 1998,
+    version: '3.1.1'
+  };
+
+  var GROUPS = {
+    infrastructure: { label: 'Infrastructure', no: '01' },
+    solutions: { label: 'Solutions', no: '02' },
+    about: { label: 'Regions', no: '05' }
+  };
+
+  var LAYERS = [
+    { n: '05', t: 'AI applications', s: 'Training · Inference · Analytics', d: 'Where business value is realised: model development, retrieval-augmented generation, inference services and analytics pipelines sized against real workloads.', pts: ['Workload profiling and sizing inputs', 'Model serving and evaluation planning', 'Pilot-to-production roadmaps'] },
+    { n: '04', t: 'Compute orchestration', s: 'Scheduling · Monitoring · Resources', d: 'The control plane that turns hardware into a shared, governed service — queues, quotas, isolation and observability.', pts: ['Job scheduling and fair-share policy', 'Tenant isolation and usage metering', 'Telemetry, alerting and capacity reporting'] },
+    { n: '03', t: 'Accelerated compute', s: 'GPU clusters · CPU · Storage', d: 'Balanced node design: accelerator choice, host CPU, memory and storage throughput matched to training and inference profiles.', pts: ['Accelerator selection by precision and memory', 'Node and cluster topology', 'Parallel and object storage throughput'] },
+    { n: '02', t: 'Network fabric', s: 'High-bandwidth · Segmentation', d: 'Low-latency interconnects for multi-GPU communication, plus segmented management and tenant networks.', pts: ['East-west fabric for collective operations', 'Segmentation and management-plane protection', 'Carrier and fiber connectivity planning'] },
+    { n: '01', t: 'Physical infrastructure', s: 'Power · Cooling · Facilities', d: 'The foundation: utility capacity, electrical distribution, thermal design and facility resilience for high-density racks.', pts: ['Utility, UPS and backup power architecture', 'Air, rear-door and direct-to-chip liquid cooling', 'Commissioning and operational handover'] }
+  ];
+
+  var STEPS = [
+    { t: 'Discover', d: 'Define workloads, constraints, timelines and success criteria with your stakeholders.' },
+    { t: 'Design', d: 'Evaluate architecture, facility and deployment options against those requirements.' },
+    { t: 'Validate', d: 'Review feasibility, benchmarks, risks and acceptance criteria before commitment.' },
+    { t: 'Scale', d: 'Plan phased deployment, procurement dependencies and operational readiness.' }
+  ];
+
+  var WORKLOADS = ['AI TRAINING', 'LLM INFERENCE', 'GPU COMPUTING', 'HPC SIMULATION', 'DATA ANALYTICS', 'RAG PIPELINES', 'SOVEREIGN AI', 'LIQUID COOLING'];
+
+  /* ---------------- Icons (24×24 stroke) ---------------- */
+  var I = {
+    'gpu-accelerated-computing': '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+    'data-center-engineering': '<rect x="3" y="3" width="18" height="6" rx="1.5"/><rect x="3" y="15" width="18" height="6" rx="1.5"/><path d="M7 6h.01M7 18h.01M11 6h6M11 18h6M12 9v6"/>',
+    'high-performance-computing': '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+    'energy-cooling': '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    'secure-infrastructure': '<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+    'scalable-capacity': '<rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><path d="M13 13h8v8h-8zM3 3h8v8"/>',
+    'enterprise-ai': '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/>',
+    'ai-cloud-gpu-services': '<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/><path d="M10 14h4"/>',
+    'sovereign-ai': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    'research-hpc': '<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',
+    'hyperscale-development': '<path d="M12 2 2 7l10 5 10-5z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/>',
+    'public-sector': '<path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/>',
+    'fairfax-virginia': '<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+    'dubai-uae': '<path d="M12 2v20M8 22h8M12 6l3 4h-6zM10 10h4l1 12H9z"/>',
+    arrow: '<path d="M7 17 17 7M8 7h9v9"/>',
+    right: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    left: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+    linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>',
+    pin: '<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+    snow: '<path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9"/>'
+  };
+  function icon(name, cls) {
+    return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[name] || I.arrow) + '</svg>';
+  }
+  var LOGO = '<svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4be3ce"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="240" height="240" rx="44" fill="#071522"/><path d="M120 18 208 69v102l-88 51-88-51V69Z" fill="#0f2a3a" stroke="url(#lg)" stroke-width="3"/><path d="M53 76h22l19 63 16-47h20l16 47 19-63h22l-31 97h-21l-15-47-15 47H84Z" fill="url(#lg)"/><path d="M77 53h26l17-17 17 17h26M120 179v23" fill="none" stroke="#4be3ce" stroke-width="3"/><circle cx="77" cy="53" r="4" fill="#4be3ce"/><circle cx="163" cy="53" r="4" fill="#4be3ce"/></svg>';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function env() { return root.WINCOM_ENV || { mode: 'static' }; }
+  function isGas() { return env().mode === 'gas'; }
+
+  /* Link builder: {page:'home'|slug, section, interest} → href for the active deployment. */
+  function href(o) {
+    o = o || {};
+    var page = o.page || 'home';
+    if (isGas()) {
+      var h = '#/' + (page === 'home' ? 'home' : page);
+      if (o.section) h += '/' + o.section;
+      if (o.interest) h += '?interest=' + encodeURIComponent(o.interest);
+      return h;
+    }
+    if (page !== 'home') return page + '.html';
+    return 'index.html' + (o.interest ? '?interest=' + encodeURIComponent(o.interest) : '') + (o.section ? '#' + o.section : '');
+  }
+  function ext(url, label, cls, inner) {
+    return '<a class="' + (cls || '') + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + (inner || esc(label)) + '</a>';
+  }
+  function telLink(cls, inner) {
+    return '<a class="' + (cls || '') + '" href="tel:' + SITE.tel + '"' + (isGas() ? ' target="_top"' : '') + '>' + inner + '</a>';
+  }
+
+  /* ---------------- Shared chrome ---------------- */
+  function header() {
+    var items = [['infrastructure', 'Infrastructure'], ['solutions', 'Solutions'], ['technology', 'Technology'], ['planner', 'Planner'], ['about', 'About']];
+    return '<a class="skip" href="#main">Skip to content</a>' +
+      '<header class="site-header" id="top"><div class="wrap">' +
+      '<a class="brand" href="' + href({ page: 'home' }) + '" aria-label="WincomAI Datacenter home">' + LOGO + '<span>WINCOM<b>AI</b><small>DATACENTER</small></span></a>' +
+      '<button class="menu-btn" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>' +
+      '<nav class="nav" id="nav" aria-label="Primary">' +
+      items.map(function (it) { return '<a data-sec="' + it[0] + '" href="' + href({ section: it[0] }) + '">' + it[1] + '</a>'; }).join('') +
+      '<a class="btn" href="' + href({ section: 'contact' }) + '">Let’s connect ' + icon('arrow') + '</a>' +
+      '</nav></div><div class="progress" id="progress"></div></header>';
+  }
+
+  function footer() {
+    function list(group) {
+      return PAGES.filter(function (p) { return p.group === group; }).map(function (p) {
+        return '<li><a href="' + href({ page: p.slug }) + '">' + esc(p.short || p.title) + '</a></li>';
+      }).join('');
+    }
+    return '<footer class="site-footer"><div class="wrap"><div class="foot-grid">' +
+      '<div><a class="brand" href="' + href({ page: 'home' }) + '">' + LOGO + '<span>WINCOM<b>AI</b><small>DATACENTER</small></span></a>' +
+      '<p>Engineering the foundation of artificial intelligence — from silicon to facility.</p>' +
+      '<div class="tags">' + telLink('tag', esc(SITE.phone)) + ext(SITE.linkedin, 'LinkedIn', 'tag') + '</div></div>' +
+      '<div><h4>Infrastructure</h4><ul>' + list('infrastructure') + '</ul></div>' +
+      '<div><h4>Solutions</h4><ul>' + list('solutions') + '</ul></div>' +
+      '<div><h4>Company</h4><ul>' + list('about') +
+      '<li><a href="' + href({ section: 'planner' }) + '">Capacity planner</a></li>' +
+      '<li><a href="' + href({ section: 'contact' }) + '">Contact</a></li></ul></div>' +
+      '</div><div class="foot-bottom"><span class="micro">© <span data-year>2026</span> WincomAI Datacenter. All rights reserved.</span>' +
+      '<span class="micro">NVIDIA is a trademark of its respective owner; no affiliation is implied. Technical content is planning guidance, not confirmed deployed capacity.</span></div></div></footer>' +
+      '<a class="to-top" id="toTop" href="#top" aria-label="Back to top">' + icon('up') + '</a>';
+  }
+
+  function sectionHead(no, label, title, intro) {
+    return '<div class="sec-head reveal"><div><span class="eyebrow">' + no + ' / ' + label + '</span><h2>' + title + '</h2></div>' + (intro ? '<p>' + intro + '</p>' : '') + '</div>';
+  }
+
+  function capCard(p, i, feature) {
+    var viz = '';
+    if (feature) {
+      for (var k = 0; k < 48; k++) viz += '<i style="--d:' + ((k * 0.13) % 3).toFixed(2) + 's"></i>';
+      viz = '<div class="viz" aria-hidden="true">' + viz + '</div>';
+    }
+    return '<a class="card reveal' + (feature ? ' feature' : '') + '" style="--rd:' + (i * 0.06).toFixed(2) + 's" href="' + href({ page: p.slug }) + '">' +
+      '<div class="top"><span class="icon">' + icon(p.slug) + '</span><span class="num">' + (p.n < 10 ? '0' : '') + p.n + '</span></div>' +
+      viz + '<h3>' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p>' +
+      '<span class="more">Explore ' + icon('right') + '</span></a>';
+  }
+
+  /* ---------------- Home ---------------- */
+  function home() {
+    var infra = PAGES.filter(function (p) { return p.group === 'infrastructure'; });
+    var sol = PAGES.filter(function (p) { return p.group === 'solutions'; });
+    var regions = PAGES.filter(function (p) { return p.group === 'about'; });
+    var slots = '';
+    for (var r = 0; r < 6; r++) {
+      var s = '';
+      for (var j = 0; j < 12; j++) s += '<div class="slot' + ((r * 7 + j * 3) % 11 === 0 ? ' hot' : '') + '" style="--d:' + ((r + j) * 0.17).toFixed(2) + 's"></div>';
+      slots += '<div class="rack">' + s + '</div>';
+    }
+    var interestOpts = '<option value="">Select an area…</option>' +
+      ['AI infrastructure', 'GPU capacity', 'Data center development', 'Partnership / investment'].map(function (o) { return '<option>' + o + '</option>'; }).join('') +
+      '<optgroup label="Capabilities">' + PAGES.map(function (p) { return '<option value="' + esc(p.title) + '" data-slug="' + p.slug + '">' + esc(p.title) + '</option>'; }).join('') + '</optgroup><option>Other</option>';
+
+    return '<section class="hero" id="home"><canvas id="net" aria-hidden="true"></canvas><div class="wrap">' +
+      '<div><span class="eyebrow reveal"><span class="dot"></span>The infrastructure of intelligence</span>' +
+      '<h1 class="reveal" style="--rd:.08s"><span class="line">Powering intelligence</span><span class="line grad">at scale.</span></h1>' +
+      '<p class="lead reveal" style="--rd:.16s">Engineering the foundation of artificial intelligence. GPU-accelerated data center infrastructure designed around the demands of tomorrow’s compute-intensive world.</p>' +
+      '<div class="actions reveal" style="--rd:.24s"><a class="btn" href="' + href({ section: 'contact' }) + '">Discuss your project ' + icon('arrow') + '</a><a class="btn-ghost" href="' + href({ section: 'planner' }) + '">Estimate your footprint</a></div>' +
+      '<div class="hero-meta reveal" style="--rd:.32s"><span class="chip"><i></i>FAIRFAX, VIRGINIA</span><span class="chip"><i></i>DUBAI, UAE</span></div></div>' +
+      '<div class="rig reveal" style="--rd:.2s" aria-label="Conceptual illustration of GPU server racks" role="img"><div class="halo"></div><div class="ring"></div><div class="ring r2"></div><div class="racks">' + slots + '</div>' +
+      '<div class="rig-card c1">ACCELERATED COMPUTE<b>GPU cluster</b><div class="bar"><i></i></div></div>' +
+      '<div class="rig-card c2">THERMAL PROFILE<b>Liquid-ready</b><div class="bar"><i style="animation-delay:-2s"></i></div></div></div>' +
+      '</div></section>' +
+
+      '<div class="marquee" aria-hidden="true"><div class="track">' + WORKLOADS.concat(WORKLOADS).map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div></div>' +
+
+      '<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="stats reveal">' +
+      '<div class="stat"><b data-count="14">14</b><span>Capability tracks</span></div>' +
+      '<div class="stat"><b data-count="2">2</b><span>Regional hubs</span></div>' +
+      '<div class="stat"><b data-count="5">5</b><span>Layer reference stack</span></div>' +
+      '<div class="stat"><b data-count="' + SITE.founded + '" data-plain="1">' + SITE.founded + '</b><span>Founded</span></div>' +
+      '</div></div></section>' +
+
+      '<section class="sec" id="infrastructure"><div class="wrap">' +
+      sectionHead('01', 'Infrastructure', 'Built for the <span class="grad">next era</span> of compute.', 'From silicon to facility design, we plan scalable infrastructure for demanding AI and high-performance workloads.') +
+      '<div class="grid g3">' + infra.map(function (p, i) { return capCard(p, i, i === 0); }).join('') + '</div></div></section>' +
+
+      '<section class="sec band" id="solutions"><div class="wrap">' +
+      sectionHead('02', 'Solutions', 'Infrastructure for every <span class="grad">AI ambition.</span>', 'Deployment models and engagement paths for enterprises, researchers, developers and public institutions.') +
+      '<div class="grid g3">' + sol.map(function (p, i) { return capCard(p, i, false); }).join('') + '</div></div></section>' +
+
+      '<section class="sec" id="technology"><div class="wrap">' +
+      sectionHead('03', 'Technology', 'Designed as an <span class="grad">integrated system.</span>', 'Select a layer to see how each part of the reference architecture is planned. Final specifications depend on project requirements.') +
+      '<div class="stack"><div class="layers reveal" role="tablist" aria-label="Reference architecture layers">' +
+      LAYERS.map(function (l, i) { return '<button class="layer" role="tab" id="tab' + i + '" aria-controls="layerPanel" aria-selected="' + (i === 2) + '" data-layer="' + i + '"><b>' + l.n + '</b><strong>' + l.t + '</strong><small>' + l.s + '</small></button>'; }).join('') +
+      '</div><div class="layer-panel reveal" id="layerPanel" role="tabpanel" aria-live="polite">' + layerPanel(2) + '</div></div></div></section>' +
+
+      '<section class="sec band" id="planner"><div class="wrap">' +
+      sectionHead('04', 'Interactive planner', 'Estimate your <span class="grad">compute footprint.</span>', 'Model facility power, annual energy, rack count and cooling considerations in seconds. Illustrative only — not a quote or engineering specification.') +
+      plannerHtml() + '</div></section>' +
+
+      '<section class="sec" id="process"><div class="wrap">' +
+      sectionHead('05', 'How we engage', 'Plan. Design. <span class="grad">Validate. Scale.</span>', 'A disciplined path from first conversation to operational readiness.') +
+      '<div class="steps">' + STEPS.map(function (s, i) { return '<div class="step reveal" style="--rd:' + (i * 0.08) + 's"><h3>' + s.t + '</h3><p>' + s.d + '</p></div>'; }).join('') + '</div></div></section>' +
+
+      '<section class="sec band" id="about"><div class="wrap">' +
+      sectionHead('06', 'About WincomAI', 'Global vision. <span class="grad">Local expertise.</span>', 'Founded in ' + SITE.founded + ', WincomAI Datacenter focuses on AI, data center and infrastructure solutions — helping organizations harness accelerated computing through scalable, secure and energy-conscious infrastructure.') +
+      '<div class="grid g2">' + regions.map(function (p, i) {
+        var pos = p.slug === 'dubai-uae' ? '--px:68%;--py:42%' : '--px:30%;--py:38%';
+        return '<a class="card region reveal" style="--rd:' + (i * 0.08) + 's;' + pos + '" href="' + href({ page: p.slug }) + '"><div class="map"></div><span class="eyebrow">' + esc(p.region || '') + '</span><h3 style="margin:14px 0 8px">' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p><span class="more">View region ' + icon('right') + '</span></a>';
+      }).join('') + '</div></div></section>' +
+
+      '<section class="sec" id="partners"><div class="wrap"><div class="cta reveal"><div><span class="eyebrow">07 / Collaboration</span><h2 style="margin-top:16px">Build the future <span class="grad">with us.</span></h2><p>We welcome conversations with technology providers, energy partners, infrastructure developers, research institutions and strategic investors.</p></div>' +
+      '<div class="actions"><a class="btn" href="' + href({ section: 'contact', interest: 'partnership' }) + '" data-interest="Partnership / investment">Explore collaboration ' + icon('arrow') + '</a></div></div></div></section>' +
+
+      '<section class="sec band" id="contact"><div class="wrap">' +
+      sectionHead('08', 'Contact', 'Let’s engineer <span class="grad">what’s next.</span>', 'Tell us about your infrastructure requirements. A member of our team will follow up.') +
+      '<div class="contact"><div class="contact-info reveal">' +
+      telLink('info-row', '<span class="icon">' + icon('phone') + '</span><span><small>Call</small>' + esc(SITE.phone) + '</span>') +
+      ext(SITE.linkedin, '', 'info-row', '<span class="icon">' + icon('linkedin') + '</span><span><small>Connect</small>WincomAI on LinkedIn</span>') +
+      '<div class="info-row"><span class="icon">' + icon('pin') + '</span><span><small>Locations</small>Fairfax, Virginia · Dubai, UAE</span></div>' +
+      '<p class="micro" style="margin-top:8px">We use your details only to respond to this inquiry.</p></div>' +
+      '<form class="form reveal" id="inquiry" novalidate>' +
+      '<div><label for="f_name">Name</label><input id="f_name" name="name" autocomplete="name" required maxlength="120"></div>' +
+      '<div><label for="f_email">Business email</label><input id="f_email" name="email" type="email" autocomplete="email" required maxlength="160"></div>' +
+      '<div><label for="f_company">Organization <em>(optional)</em></label><input id="f_company" name="company" autocomplete="organization" maxlength="160"></div>' +
+      '<div><label for="f_phone">Phone <em>(optional)</em></label><input id="f_phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>' +
+      '<div><label for="f_interest">Area of interest</label><select id="f_interest" name="interest">' + interestOpts + '</select></div>' +
+      '<div><label for="f_timeline">Timeline</label><select id="f_timeline" name="timeline"><option value="">Select…</option><option>Exploring</option><option>0–6 months</option><option>6–12 months</option><option>12+ months</option></select></div>' +
+      '<div class="full"><label for="f_message">Project requirements</label><textarea id="f_message" name="message" required maxlength="5000" placeholder="Workloads, scale, location preferences, timelines…"></textarea></div>' +
+      '<div class="full estimate-pill" id="estPill"><span id="estText"></span><button type="button" id="estClear" aria-label="Remove planner estimate">×</button></div>' +
+      '<div class="hp" aria-hidden="true"><label for="f_website">Website</label><input id="f_website" name="website" tabindex="-1" autocomplete="off"></div>' +
+      '<div class="full"><label class="check"><input type="checkbox" id="f_consent" name="consent" required> I agree that WincomAI may contact me about this inquiry.</label></div>' +
+      '<div class="notice" id="formNotice" role="status" aria-live="polite"></div>' +
+      '<div class="full form-foot"><span class="micro" id="formMode"></span><button class="btn" type="submit" id="submitBtn"><span class="spinner"></span>Send inquiry <span class="btn-arrow">' + icon('arrow') + '</span></button></div>' +
+      '</form></div></div></section>';
+  }
+
+  function layerPanel(i) {
+    var l = LAYERS[i];
+    return '<div class="fade-swap"><span class="eyebrow">Layer ' + l.n + '</span><h3>' + l.t + '</h3><p>' + l.d + '</p><ul>' + l.pts.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+      '<p class="micro" style="margin-top:28px">Illustrative reference architecture.</p>';
+  }
+
+  function plannerHtml() {
+    function range(id, label, min, max, step, val, unit) {
+      return '<div class="field"><label for="' + id + '">' + label + ' <output for="' + id + '" id="' + id + 'Out"></output></label><input type="range" id="' + id + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '" data-unit="' + unit + '"></div>';
+    }
+    return '<div class="planner reveal"><div class="inputs">' +
+      '<div class="field"><label for="gpu">Number of GPUs <span>count</span></label><input type="number" id="gpu" min="1" max="1000000" step="1" value="512" inputmode="numeric">' +
+      '<div class="presets" role="group" aria-label="GPU count presets">' + [8, 64, 512, 4096, 16384].map(function (n) { return '<button type="button" data-gpu="' + n + '">' + n.toLocaleString('en-US') + '</button>'; }).join('') + '</div></div>' +
+      range('watts', 'Power per GPU', 300, 1500, 50, 700, 'W') +
+      range('overhead', 'Additional IT power (CPU, storage, network)', 0, 100, 5, 30, '%') +
+      range('pue', 'Power usage effectiveness (PUE)', 1.05, 2, 0.05, 1.25, '') +
+      range('density', 'Target rack density', 10, 150, 5, 40, 'kW') +
+      range('price', 'Electricity price', 0.03, 0.30, 0.01, 0.08, '$/kWh') +
+      '</div><div class="outputs" aria-live="polite">' +
+      '<div><span class="eyebrow">Estimated facility power</span><div class="big" id="oPower">—</div></div>' +
+      '<div><div class="splitbar"><i class="it" id="barIt"></i><i class="ov" id="barOv"></i></div><div class="legend"><span><i style="background:var(--accent)"></i>IT load <b id="oIt"></b></span><span><i style="background:var(--accent-3)"></i>Facility overhead <b id="oOv"></b></span></div></div>' +
+      '<div class="kpis"><div class="kpi"><span>Annual energy</span><b id="oEnergy">—</b></div><div class="kpi"><span>Annual energy cost</span><b id="oCost">—</b></div><div class="kpi"><span>Racks (approx.)</span><b id="oRacks">—</b></div><div class="kpi"><span>GPUs per rack</span><b id="oPerRack">—</b></div></div>' +
+      '<div class="cooling">' + icon('snow') + '<div><b id="oCoolT">—</b><span id="oCoolD"></span></div></div>' +
+      '<p class="micro" style="margin:0">Assumes continuous full load; excludes reserve and redundancy capacity. Cooling notes are typical considerations, not a design recommendation.</p>' +
+      '<div><button class="btn" type="button" id="useEstimate">Discuss this configuration ' + icon('arrow') + '</button></div>' +
+      '</div></div>';
+  }
+
+  /* ---------------- Detail page ---------------- */
+  function detail(slug) {
+    var p = BY_SLUG[slug];
+    if (!p) return notFound();
+    var g = GROUPS[p.group];
+    var idx = PAGES.indexOf(p), prev = PAGES[(idx - 1 + PAGES.length) % PAGES.length], next = PAGES[(idx + 1) % PAGES.length];
+    var kind = p.group === 'about' ? 'Region' : 'Capability';
+    return '<section class="d-hero"><div class="wrap"><div>' +
+      '<nav class="crumbs" aria-label="Breadcrumb"><a href="' + href({ page: 'home' }) + '">Home</a><span>/</span><a href="' + href({ section: p.group }) + '">' + g.label + '</a><span>/</span><span aria-current="page">' + esc(p.short || p.title) + '</span></nav>' +
+      '<span class="eyebrow reveal"><span class="dot"></span>' + kind + ' ' + (p.n < 10 ? '0' : '') + p.n + ' / ' + g.label + '</span>' +
+      '<h1 class="reveal" style="--rd:.06s">' + esc(p.title) + '</h1>' +
+      '<p class="lead reveal" style="--rd:.12s">' + esc(p.lead) + '</p>' +
+      '<div class="tags reveal" style="--rd:.16s">' + p.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
+      '<div class="actions reveal" style="--rd:.2s"><a class="btn" href="' + href({ section: 'contact', interest: p.slug }) + '">Discuss your requirements ' + icon('arrow') + '</a><a class="btn-ghost" href="' + href({ section: 'planner' }) + '">Open capacity planner</a></div></div>' +
+      '<div class="d-art reveal" aria-hidden="true"><div class="orb"></div><div class="orb o2"></div><div class="core">' + icon(p.slug) + '</div><span class="n">' + (p.n < 10 ? '0' : '') + p.n + '</span></div>' +
+      '</div></section>' +
+
+      '<section class="sec band"><div class="wrap">' +
+      sectionHead('A', p.group === 'about' ? 'Regional engagement' : 'Engineering approach', 'From requirements <span class="grad">to architecture.</span>', 'The questions we work through together before any capacity is committed.') +
+      '<div class="grid g2">' + p.focus.map(function (f, i) {
+        return '<article class="card focus-card reveal" style="--rd:' + (i * 0.06) + 's"><span class="k">0' + (i + 1) + ' / FOCUS</span><h3>' + esc(f.t) + '</h3><p>' + esc(f.d) + '</p></article>';
+      }).join('') + '</div></div></section>' +
+
+      '<section class="sec"><div class="wrap">' +
+      sectionHead('B', 'Project roadmap', 'Plan. Design. <span class="grad">Validate. Scale.</span>', 'Illustrative planning approach. Final scope, availability and specifications are subject to project assessment.') +
+      '<div class="steps">' + STEPS.map(function (s, i) { return '<div class="step reveal" style="--rd:' + (i * 0.08) + 's"><h3>' + s.t + '</h3><p>' + s.d + '</p></div>'; }).join('') + '</div></div></section>' +
+
+      '<section class="sec band"><div class="wrap">' +
+      sectionHead('C', 'Related', 'Explore <span class="grad">related capabilities.</span>', '') +
+      '<div class="grid g3">' + p.related.map(function (s, i) { return capCard(BY_SLUG[s], i, false); }).join('') + '</div>' +
+      '<div class="pager"><a href="' + href({ page: prev.slug }) + '"><small>← Previous</small><strong>' + esc(prev.title) + '</strong></a><a class="next" href="' + href({ page: next.slug }) + '"><small>Next →</small><strong>' + esc(next.title) + '</strong></a></div>' +
+      '</div></section>' +
+
+      '<section class="sec"><div class="wrap"><div class="cta reveal"><div><span class="eyebrow">Next step</span><h2 style="margin-top:16px">Ready to scope <span class="grad">' + esc(p.short || p.title) + '?</span></h2><p>Share your workload, timeline and constraints. We’ll come back with the right questions and a planning path.</p></div>' +
+      '<div class="actions"><a class="btn" href="' + href({ section: 'contact', interest: p.slug }) + '">Contact WincomAI ' + icon('arrow') + '</a>' + telLink('btn-ghost', 'Call ' + esc(SITE.phone)) + '</div></div></div></section>';
+  }
+
+  function notFound() {
+    return '<section class="nf"><div class="wrap"><div class="code grad">404</div><h2>This rack is empty.</h2><p>The page you were looking for doesn’t exist or has moved.</p><div class="actions" style="justify-content:center;display:flex;gap:12px;margin-top:28px"><a class="btn" href="' + href({ page: 'home' }) + '">Back to home ' + icon('arrow') + '</a><a class="btn-ghost" href="' + href({ section: 'contact' }) + '">Contact us</a></div></div></section>';
+  }
+
+  function renderMain(page) {
+    if (page === 'home') return home();
+    if (page === '404') return notFound();
+    return detail(page);
+  }
+
+  function meta(page) {
+    var p = BY_SLUG[page];
+    if (page === 'home') return { title: 'WincomAI Datacenter | Powering Intelligence at Scale', desc: 'WincomAI Datacenter — GPU-accelerated AI infrastructure, high-performance computing and data center engineering in Fairfax, Virginia and Dubai, UAE.', path: '/' };
+    if (p) return { title: p.title + ' | WincomAI Datacenter', desc: p.lead.indexOf('·') > -1 ? p.title + ' — ' + p.lead + '. WincomAI Datacenter.' : p.lead, path: '/' + p.slug + '.html' };
+    return { title: 'Page not found | WincomAI Datacenter', desc: 'Page not found.', path: '/404.html' };
+  }
+
+  /* ======================================================================
+   * Browser behaviour
+   * ====================================================================== */
+  var cleanups = [];
+  function on(el, ev, fn, opt) { if (!el) return; el.addEventListener(ev, fn, opt); cleanups.push(function () { el.removeEventListener(ev, fn, opt); }); }
+  function $(id) { return document.getElementById(id); }
+  var reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fmt = function (n, d) { return n.toLocaleString('en-US', { maximumFractionDigits: d == null ? 1 : d }); };
+
+  function initChrome() {
+    var hdr = document.querySelector('.site-header'), prog = $('progress'), top = $('toTop');
+    var onScroll = function () {
+      var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+      if (hdr) hdr.classList.toggle('scrolled', y > 10);
+      if (prog) prog.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+      if (top) top.classList.toggle('on', y > 900);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    var btn = $('menuBtn'), nav = $('nav');
+    if (btn) btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('#nav a');
+      if (a && nav) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav && nav.classList.contains('open')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
+    if (top) top.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+    var skip = document.querySelector('.skip');
+    if (skip) skip.addEventListener('click', function (e) { e.preventDefault(); var m = $('main'); m.setAttribute('tabindex', '-1'); m.focus(); });
+  }
+
+  function enhance(page) {
+    while (cleanups.length) cleanups.pop()();
+    document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+    // Reveal on scroll
+    var els = document.querySelectorAll('.reveal:not(.in)');
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      els.forEach(function (el) { io.observe(el); });
+      cleanups.push(function () { io.disconnect(); });
+    } else els.forEach(function (el) { el.classList.add('in'); });
+
+    // Card spotlight
+    document.querySelectorAll('.card').forEach(function (c) {
+      on(c, 'pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+    });
+
+    // Scroll-spy for nav (home only)
+    var links = document.querySelectorAll('#nav a[data-sec]');
+    links.forEach(function (a) { a.classList.remove('active'); });
+    if (page === 'home' && 'IntersectionObserver' in window) {
+      var spy = new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) {
+          if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-sec') === en.target.id); });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      ['infrastructure', 'solutions', 'technology', 'planner', 'about'].forEach(function (id) { var s = $(id); if (s) spy.observe(s); });
+      cleanups.push(function () { spy.disconnect(); });
+    } else if (BY_SLUG[page]) {
+      var grp = BY_SLUG[page].group;
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-sec') === grp); });
+    }
+
+    if (page === 'home') { initCanvas(); initCounters(); initLayers(); initPlanner(); initForm(); }
+  }
+
+  function initCounters() {
+    var els = document.querySelectorAll('[data-count]');
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, to = +el.getAttribute('data-count'), plain = el.hasAttribute('data-plain'), from = plain ? to - 28 : 0, t0 = performance.now();
+        (function tick(t) {
+          var k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(from + (to - from) * e);
+          if (k < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+    }, { threshold: 0.6 });
+    els.forEach(function (el) { io.observe(el); });
+    cleanups.push(function () { io.disconnect(); });
+  }
+
+  function initLayers() {
+    var panel = $('layerPanel'), tabs = document.querySelectorAll('.layer');
+    tabs.forEach(function (b, i) {
+      on(b, 'click', function () {
+        tabs.forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
+        b.setAttribute('aria-selected', 'true');
+        panel.innerHTML = layerPanel(+b.getAttribute('data-layer'));
+      });
+      on(b, 'keydown', function (e) {
+        var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+        if (!d) return; e.preventDefault();
+        var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click();
+      });
+    });
+  }
+
+  /* Hero network canvas */
+  function initCanvas() {
+    var c = $('net'); if (!c || !c.getContext) return;
+    var ctx = c.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), W, H, nodes = [], packets = [], raf, visible = true;
+    function size() {
+      W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(90, (W * H) / 16000)); nodes = [];
+      for (var i = 0; i < n; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.6 + .6 });
+    }
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      var L = 140;
+      for (var i = 0; i < nodes.length; i++) {
+        var a = nodes[i]; a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1;
+        for (var j = i + 1; j < nodes.length; j++) {
+          var b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < L) {
+            ctx.strokeStyle = 'rgba(75,227,206,' + (0.16 * (1 - d / L)).toFixed(3) + ')'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            if (!reduce && packets.length < 18 && Math.random() < 0.0009) packets.push({ a: a, b: b, t: 0 });
+          }
+        }
+        ctx.fillStyle = 'rgba(157,180,197,.55)'; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
+      }
+      packets = packets.filter(function (p) {
+        p.t += 0.018; if (p.t >= 1) return false;
+        var x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
+        var g = ctx.createRadialGradient(x, y, 0, x, y, 8); g.addColorStop(0, 'rgba(75,227,206,.95)'); g.addColorStop(1, 'rgba(75,227,206,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 8, 0, 6.283); ctx.fill();
+        return true;
+      });
+      if (visible && !reduce) raf = requestAnimationFrame(frame);
+    }
+    size(); frame();
+    var ro = function () { size(); if (reduce) frame(); };
+    on(window, 'resize', ro);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (e) { var v = e[0].isIntersecting; if (v && !visible) { visible = true; frame(); } else if (!v) { visible = false; cancelAnimationFrame(raf); } });
+      io.observe(c); cleanups.push(function () { io.disconnect(); });
+    }
+    cleanups.push(function () { visible = false; cancelAnimationFrame(raf); });
+  }
+
+  /* Planner */
+  var estimate = '';
+  function initPlanner() {
+    var ids = ['watts', 'overhead', 'pue', 'density', 'price'];
+    var gpu = $('gpu'); if (!gpu) return;
+    function paint(r) { var p = (r.value - r.min) / (r.max - r.min) * 100; r.style.setProperty('--p', p + '%'); }
+    function label(r) {
+      var v = +r.value, u = r.getAttribute('data-unit');
+      return u === '$/kWh' ? '$' + v.toFixed(2) + '/kWh' : u === '' ? v.toFixed(2) : u === '%' ? v + '%' : fmt(v, 0) + ' ' + u;
+    }
+    function power(kw) { return kw >= 1000 ? [fmt(kw / 1000, 2), 'MW'] : [fmt(kw, 1), 'kW']; }
+    function calc() {
+      ids.forEach(function (id) { var r = $(id); paint(r); $(id + 'Out').textContent = label(r); });
+      document.querySelectorAll('[data-gpu]').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-gpu') === +gpu.value); });
+      var g = +gpu.value, ok = gpu.value !== '' && Number.isInteger(g) && g >= 1 && g <= 1000000;
+      gpu.setAttribute('aria-invalid', !ok);
+      if (!ok) { $('oPower').textContent = 'Enter 1 – 1,000,000 GPUs'; $('useEstimate').disabled = true; estimate = ''; return; }
+      var w = +$('watts').value, o = +$('overhead').value, pue = +$('pue').value, dens = +$('density').value, price = +$('price').value;
+      var it = g * w / 1000 * (1 + o / 100), fac = it * pue, ov = fac - it, mwh = fac * 8760 / 1000, cost = fac * 8760 * price;
+      var racks = Math.max(1, Math.ceil(it / dens)), perRack = Math.max(1, Math.floor(g / racks));
+      var P = power(fac), Pi = power(it), Po = power(ov);
+      $('oPower').innerHTML = P[0] + '<small>' + P[1] + '</small>';
+      $('oIt').textContent = Pi.join(' '); $('oOv').textContent = Po.join(' ');
+      $('barIt').style.width = (it / fac * 100) + '%'; $('barOv').style.width = (ov / fac * 100) + '%';
+      $('oEnergy').textContent = mwh >= 1000 ? fmt(mwh / 1000, 2) + ' GWh' : fmt(mwh, 0) + ' MWh';
+      $('oCost').textContent = cost >= 1e6 ? '$' + fmt(cost / 1e6, 2) + 'M' : '$' + fmt(cost, 0);
+      $('oRacks').textContent = fmt(racks, 0); $('oPerRack').textContent = '~' + fmt(perRack, 0);
+      var cool = dens <= 15 ? ['Air cooling', 'Conventional hot/cold-aisle air cooling is typically considered at this density.'] :
+        dens <= 40 ? ['Air + containment / rear-door heat exchangers', 'Containment and rear-door heat exchangers are commonly evaluated in this range.'] :
+        dens <= 80 ? ['Direct-to-chip liquid cooling', 'High-density GPU racks in this range usually call for liquid cooling evaluation.'] :
+        ['Liquid cooling at extreme density', 'Direct-to-chip with facility water loops or immersion approaches warrant detailed engineering.'];
+      $('oCoolT').textContent = cool[0]; $('oCoolD').textContent = ' ' + cool[1];
+      estimate = 'Planner estimate: ' + fmt(g, 0) + ' GPUs × ' + w + ' W, +' + o + '% IT, PUE ' + pue.toFixed(2) + ', ' + dens + ' kW/rack → ' + P.join(' ') + ' facility, ~' + fmt(racks, 0) + ' racks, ' + $('oEnergy').textContent + '/yr.';
+      $('useEstimate').disabled = false;
+    }
+    on(gpu, 'input', calc);
+    ids.forEach(function (id) { on($(id), 'input', calc); });
+    document.querySelectorAll('[data-gpu]').forEach(function (b) { on(b, 'click', function () { gpu.value = b.getAttribute('data-gpu'); calc(); }); });
+    on($('useEstimate'), 'click', function () {
+      if (!estimate) return;
+      setEstimate(estimate);
+      var sel = $('f_interest'); if (sel && !sel.value) sel.value = 'GPU capacity';
+      $('contact').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      setTimeout(function () { $('f_name').focus({ preventScroll: true }); }, reduce ? 0 : 600);
+    });
+    calc();
+  }
+  function setEstimate(t) {
+    var pill = $('estPill'); if (!pill) return;
+    pill.dataset.value = t || ''; $('estText').textContent = t || ''; pill.classList.toggle('on', !!t);
+  }
+
+  /* Inquiry form */
+  function applyInterest(slug) {
+    var sel = $('f_interest'); if (!sel || !slug) return;
+    if (slug === 'partnership') { sel.value = 'Partnership / investment'; return; }
+    var opt = sel.querySelector('option[data-slug="' + slug.replace(/[^a-z0-9-]/g, '') + '"]');
+    if (opt) {
+      sel.value = opt.value;
+      var m = $('f_message'); if (m && !m.value) m.value = 'Interested in ' + opt.value + '.\n';
+    }
+  }
+  function initForm() {
+    var f = $('inquiry'); if (!f) return;
+    var mode = $('formMode'), E = env();
+    var live = isGas() || !!E.endpoint;
+    mode.textContent = live ? 'Encrypted in transit · Typical response within 2 business days' : 'Preview mode — inquiry will be prepared for you to copy.';
+    on($('estClear'), 'click', function () { setEstimate(''); });
+    on(f, 'submit', function (e) {
+      e.preventDefault();
+      var n = $('formNotice'); n.className = 'notice'; n.innerHTML = '';
+      var bad = Array.prototype.filter.call(f.querySelectorAll('[required]'), function (x) { x.setAttribute('aria-invalid', !x.checkValidity()); return !x.checkValidity(); });
+      if (bad.length) { n.className = 'notice err'; n.textContent = 'Please complete the highlighted fields' + (!$('f_consent').checked ? ' and confirm consent' : '') + '.'; bad[0].focus(); return; }
+      var data = {
+        name: $('f_name').value.trim(), email: $('f_email').value.trim(), company: $('f_company').value.trim(), phone: $('f_phone').value.trim(),
+        interest: $('f_interest').value, timeline: $('f_timeline').value, message: $('f_message').value.trim(),
+        estimate: ($('estPill').dataset.value || ''), website: $('f_website').value, consent: $('f_consent').checked,
+        source: isGas() ? 'apps-script' : location.hostname || 'local', page: location.href.slice(0, 300)
+      };
+      var btn = $('submitBtn'); btn.disabled = true; btn.classList.add('busy');
+      function done(res) {
+        btn.disabled = false; btn.classList.remove('busy');
+        if (res && res.ok) {
+          n.className = 'notice ok';
+          n.innerHTML = '<strong>Thank you, ' + esc(data.name.split(' ')[0]) + '.</strong> Your inquiry has been received' + (res.id ? ' (reference <code>' + esc(res.id) + '</code>)' : '') + '. Our team will be in touch shortly.';
+          f.reset(); setEstimate('');
+        } else fail(res && res.error);
+      }
+      function fail(msg) {
+        btn.disabled = false; btn.classList.remove('busy');
+        n.className = 'notice err';
+        n.innerHTML = esc(msg || 'We couldn’t send your inquiry right now.') + ' You can copy it below and send it via LinkedIn or call ' + esc(SITE.phone) + '.<textarea readonly aria-label="Prepared inquiry">' + esc(draft(data)) + '</textarea>';
+      }
+      if (isGas() && root.google && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(done).withFailureHandler(function (err) { fail(err && err.message); }).submitInquiry(data);
+      } else if (E.endpoint) {
+        fetch(E.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data), redirect: 'follow' })
+          .then(function (r) { return r.json(); }).then(done).catch(function () { fail(); });
+      } else {
+        btn.disabled = false; btn.classList.remove('busy');
+        n.className = 'notice ok';
+        n.innerHTML = '<strong>Inquiry prepared.</strong> Online delivery isn’t configured on this preview. Copy the text below and send it via LinkedIn or call ' + esc(SITE.phone) + '.<textarea readonly aria-label="Prepared inquiry">' + esc(draft(data)) + '</textarea>';
+      }
+    });
+    applyInterest(E.interest || new URLSearchParams(location.search).get('interest'));
+  }
+  function draft(d) {
+    return 'WincomAI project inquiry\nName: ' + d.name + '\nEmail: ' + d.email + '\nOrganization: ' + d.company + '\nPhone: ' + d.phone + '\nInterest: ' + d.interest + '\nTimeline: ' + d.timeline + '\n\n' + d.message + (d.estimate ? '\n\n' + d.estimate : '');
+  }
+
+  /* ---------------- Apps Script SPA router ---------------- */
+  var SECTIONS = ['home', 'infrastructure', 'solutions', 'technology', 'planner', 'process', 'about', 'partners', 'contact'];
+  function parseHash() {
+    var h = (location.hash || '').replace(/^#\/?/, ''), q = '', qi = h.indexOf('?');
+    if (qi > -1) { q = h.slice(qi + 1); h = h.slice(0, qi); }
+    var parts = h.split('/').filter(Boolean), page = parts[0] || 'home', section = parts[1] || '';
+    if (page !== 'home' && !BY_SLUG[page]) {
+      if (SECTIONS.indexOf(page) > -1) { section = page; page = 'home'; }
+      else if (current && document.getElementById(page)) { section = page; page = current; }
+      else page = '404';
+    }
+    return { page: page, section: section, interest: new URLSearchParams(q).get('interest') };
+  }
+  var current = null;
+  function route() {
+    var r = parseHash(), app = $('app');
+    if (r.page !== current) {
+      app.innerHTML = renderMain(r.page);
+      app.classList.remove('swap'); void app.offsetWidth; app.classList.add('swap');
+      current = r.page;
+      var m = meta(r.page); document.title = m.title;
+      enhance(r.page);
+      if (!r.section) window.scrollTo(0, 0);
+      try { if (root.google && google.script && google.script.history) google.script.history.replace(null, r.page === 'home' ? {} : { page: r.page }, ''); } catch (e) {}
+    }
+    if (r.interest) applyInterest(r.interest);
+    if (r.section) {
+      var el = $(r.section);
+      if (el) setTimeout(function () { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }, 30);
+    }
+  }
+
+  function boot() {
+    document.documentElement.classList.remove('no-js');
+    var E = env();
+    if (E.mode === 'gas' && !document.querySelector('.site-header')) {
+      document.body.insertAdjacentHTML('afterbegin', header());
+      document.body.insertAdjacentHTML('beforeend', footer());
+    }
+    initChrome();
+    if (E.mode === 'gas') {
+      if (!location.hash) {
+        var start = E.page && (BY_SLUG[E.page] || E.page === 'home') ? E.page : 'home';
+        location.replace('#/' + start + (E.section ? '/' + E.section : ''));
+      }
+      window.addEventListener('hashchange', route);
+      route();
+    } else {
+      var pg = document.body.getAttribute('data-page') || 'home';
+      enhance(pg);
+    }
+  }
+
+  var api = { SITE: SITE, PAGES: PAGES, header: header, footer: footer, renderMain: renderMain, meta: meta, LOGO: LOGO, esc: esc };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else {
+    root.WincomSite = api;
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
