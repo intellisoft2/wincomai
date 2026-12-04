@@ -2211,6 +2211,137 @@ var WINCOM_PAGES = [
       "scope": "Build asset registers and maintenance schedules based on manufacturer guidance and site conditions. Define alarm ownership, escalation procedures and incident documentation. Identify critical spares, replacement lead times and refresh dependencies. Prepare operating procedures, training, handover records and periodic readiness reviews.",
       "evidence": "Requirements register, responsibility matrix and acceptance documentation."
     }
+  },
+  {
+    "n": 18,
+    "slug": "gpu-technology-center",
+    "group": "infrastructure",
+    "region": null,
+    "title": "GPU Technology Center",
+    "summary": "Compare accelerator platforms and plan GPU clusters, rack-scale systems, network, storage and facility requirements.",
+    "lead": "From accelerator selection to rack-scale AI factories: configure compute, network, storage, power and cooling in one engineering workspace.",
+    "focus": [
+      {
+        "t": "GPU architecture",
+        "d": "Select accelerators based on model size, precision, memory bandwidth and software compatibility. Evaluate multi-GPU communication and host CPU balance."
+      },
+      {
+        "t": "Training and inference",
+        "d": "Estimate training throughput, inference concurrency, latency and memory requirements using representative workloads."
+      },
+      {
+        "t": "Cluster integration",
+        "d": "Plan GPU nodes, high-speed fabric, storage throughput, scheduling and observability."
+      },
+      {
+        "t": "Sizing inputs",
+        "d": "Model parameters, token volumes, batch sizes, target latency and growth assumptions."
+      }
+    ],
+    "related": [
+      "gpu-accelerated-computing",
+      "energy-cooling",
+      "equipment-procurement"
+    ],
+    "tags": [
+      "Training",
+      "Inference",
+      "Multi-GPU fabric"
+    ],
+    "overview": "The GPU Technology Center brings accelerator selection, workload memory sizing, rack density, fabric planning and facility economics together. Compare reference hardware configurations, then build an indicative infrastructure assessment with explicit assumptions. Final equipment selection and engineering design require OEM validation and workload testing.",
+    "considerations": [
+      [
+        "Workload profile",
+        "Training, fine-tuning and inference stress compute, memory and network differently; size each separately."
+      ],
+      [
+        "Accelerator memory",
+        "Model parameters, context length and batch size determine the minimum GPU memory per node."
+      ],
+      [
+        "Interconnect",
+        "Multi-node training needs high-bandwidth, low-latency east-west fabric; inference often does not."
+      ],
+      [
+        "Rack power",
+        "Dense GPU servers commonly push racks from roughly 30 kW to beyond 100 kW, which drives cooling choices."
+      ],
+      [
+        "Storage throughput",
+        "Data loaders and checkpointing must keep accelerators busy; plan parallel or high-throughput object storage."
+      ]
+    ],
+    "usecases": [
+      [
+        "Foundation & domain model training",
+        "Multi-node clusters planned for sustained, distributed training runs with frequent checkpointing."
+      ],
+      [
+        "Production inference",
+        "Right-sized inference pools optimized for latency, throughput and cost per request."
+      ],
+      [
+        "Fine-tuning & RAG",
+        "Smaller, flexible clusters for adapting open models to enterprise data and retrieval pipelines."
+      ],
+      [
+        "Accelerated analytics & simulation",
+        "GPU-accelerated data processing, rendering and scientific workloads alongside AI."
+      ]
+    ],
+    "phases": [
+      "Profile models, datasets, utilization targets and growth expectations.",
+      "Compare accelerator, node and fabric options with power and cost trade-offs.",
+      "Benchmark representative workloads and confirm acceptance criteria.",
+      "Phase procurement, staging, burn-in and handover to operations."
+    ],
+    "deliverables": [
+      "Workload sizing model and assumptions register",
+      "Cluster reference architecture (compute, fabric, storage)",
+      "Power, cooling and rack-layout requirements",
+      "Benchmark and acceptance test plan",
+      "Phased procurement and deployment roadmap"
+    ],
+    "faqs": [
+      [
+        "How many GPUs do we actually need?",
+        "It depends on model size, data volume, target training time or request throughput, and expected utilization. We build a sizing model from those inputs rather than starting from a hardware catalog."
+      ],
+      [
+        "Should we separate training and inference?",
+        "Often yes. Training favors tightly coupled clusters with fast interconnect; inference favors scalable pools tuned for latency and cost. Shared clusters can work with good scheduling."
+      ],
+      [
+        "Can existing data center space host GPU servers?",
+        "Sometimes, but GPU racks typically need far more power and cooling than legacy IT. We assess electrical and thermal headroom before recommending retrofit or new capacity."
+      ],
+      [
+        "Do you sell specific GPU brands?",
+        "Our planning guidance is vendor-neutral and based on your workload. Product selection follows requirements, availability and total cost."
+      ],
+      [
+        "What should we prepare for a first conversation?",
+        "Model types and sizes, expected training runs or request volumes, target timelines, any existing hardware, and where you would prefer to host."
+      ]
+    ],
+    "decisions": [
+      [
+        "Scale-up or scale-out",
+        "Compare model memory fit, collective communication and failure domains before choosing node topology.",
+        "Representative training and inference benchmarks with measured utilization."
+      ],
+      [
+        "Shared or dedicated training and inference",
+        "Decide whether training and inference share one cluster or run in separate pools, based on utilization, latency targets and scheduling complexity.",
+        "Utilization forecasts per workload and latency targets for serving."
+      ]
+    ],
+    "delivery": {
+      "title": "GPU cluster integration",
+      "scope": "Accelerator selection, node configuration, fabric design, storage integration and workload acceptance.",
+      "evidence": "Validated bill of materials, topology and benchmark acceptance criteria."
+    },
+    "short": "GPU Technology Center"
   }
 ];
 if (typeof module !== 'undefined') module.exports = WINCOM_PAGES;

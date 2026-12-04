@@ -17,7 +17,7 @@
     tel: '+18884877801',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.8.0',
+    version: '4.9.0',
     build: '2026-12-04'
   };
 
@@ -111,7 +111,7 @@
       '<button class="menu-btn" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>' +
       '<nav class="nav" id="nav" aria-label="Primary">' +
       items.map(function (it) { return '<a data-sec="' + it[0] + '" href="' + href({ section: it[0] }) + '">' + it[1] + '</a>'; }).join('') +
-      '<a class="btn" href="' + href({ section: 'contact' }) + '">Let’s connect ' + icon('arrow') + '</a>' +
+      '<a href="' + href({page:'gpu-technology-center'}) + '">GPU Center</a>' + '<a class="btn" href="' + href({ section: 'contact' }) + '">Let’s connect ' + icon('arrow') + '</a>' +
       '</nav></div><div class="progress" id="progress"></div></header>';
   }
 
@@ -154,7 +154,7 @@
       for(i=0;i<8;i++){var a=i*Math.PI/4,x=320+205*Math.cos(a),y=160+104*Math.sin(a);shapes+='<path d="M320 160 L'+x+' '+y+'" stroke="'+c+'" stroke-opacity=".55" stroke-dasharray="5 5"/><rect x="'+(x-29)+'" y="'+(y-22)+'" width="58" height="44" rx="8" fill="#143246" stroke="'+c+'"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>';}
       shapes+='<rect x="250" y="90" width="140" height="140" rx="22" fill="#0c2335" stroke="'+c+'" stroke-width="2"/><g transform="translate(282 122) scale(3.15)" color="'+c+'">'+icon(p.slug || 'gpu-accelerated-computing').replace('<svg','<svg width="24" height="24"')+'</g>';
     }
-    return '<svg class="infra-art" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Engineering '+esc(labels[n])+' illustration"><rect width="640" height="340" rx="14" fill="#091a29"/><path d="M0 290H640 M0 310H640 M0 330H640" stroke="#234257"/><ellipse cx="320" cy="170" rx="280" ry="138" fill="none" stroke="'+c+'" stroke-opacity=".18"/>'+shapes+'<text x="24" y="28" fill="'+c+'" font-size="12" letter-spacing="2" font-family="monospace">WINCOMAI / '+esc(labels[n].toUpperCase())+'</text></svg>';
+    return '<svg class="infra-art" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Engineering '+esc(labels[n] || p.title || 'GPU technology')+' illustration"><rect width="640" height="340" rx="14" fill="#091a29"/><path d="M0 290H640 M0 310H640 M0 330H640" stroke="#234257"/><ellipse cx="320" cy="170" rx="280" ry="138" fill="none" stroke="'+c+'" stroke-opacity=".18"/>'+shapes+'<text x="24" y="28" fill="'+c+'" font-size="12" letter-spacing="2" font-family="monospace">WINCOMAI / '+esc((labels[n] || p.title || 'GPU technology').toUpperCase())+'</text></svg>';
   }
 
   function capCard(p, i, feature) {
@@ -195,7 +195,7 @@
     return esc(m.caption || '') + ' · Photo: ' + (m.credit ? esc(m.credit) + ' / ' : '') + '<a href="' + esc(m.page || 'https://www.pexels.com') + '" target="_blank" rel="noopener">Pexels</a>';
   }
   function pagePhoto(slug) {
-    var k = {'energy-cooling':'cooling','data-center-development':'construction','equipment-procurement':'facility','operations-maintenance':'cooling','data-center-engineering':'facility','hyperscale-development':'construction','scalable-capacity':'construction','gpu-accelerated-computing':'px-racks-cables','high-performance-computing':'px-racks-hall','research-hpc':'px-corridor','secure-infrastructure':'px-patch-panel','enterprise-ai':'px-fiber-switch','ai-cloud-gpu-services':'px-fiber-panel','public-sector':'px-capitol','sovereign-ai':'px-circuit','fairfax-virginia':'px-capitol-panorama','dubai-uae':'px-dubai-skyline'}[slug];
+    var k = {'energy-cooling':'cooling','gpu-technology-center':'cooling','data-center-development':'construction','equipment-procurement':'facility','operations-maintenance':'cooling','data-center-engineering':'facility','hyperscale-development':'construction','scalable-capacity':'construction','gpu-accelerated-computing':'px-racks-cables','high-performance-computing':'px-racks-hall','research-hpc':'px-corridor','secure-infrastructure':'px-patch-panel','enterprise-ai':'px-fiber-switch','ai-cloud-gpu-services':'px-fiber-panel','public-sector':'px-capitol','sovereign-ai':'px-circuit','fairfax-virginia':'px-capitol-panorama','dubai-uae':'px-dubai-skyline'}[slug];
     return photoAvailable(k) ? k : undefined;
   }
   function photoGallery() {
@@ -253,7 +253,7 @@
 
       '<section class="sec" id="technology"><div class="wrap">' +
       sectionHead('04', 'Technology', 'Designed as an <span class="grad">integrated system.</span>', 'Select a layer to see how each part of the reference architecture is planned. Final specifications depend on project requirements.') +
-      '<div class="stack"><div class="layers reveal" role="tablist" aria-label="Reference architecture layers">' +
+      '<p><a class="btn" href="'+href({page:'gpu-technology-center'})+'">Explore GPU Technology Center →</a></p>' + '<div class="stack"><div class="layers reveal" role="tablist" aria-label="Reference architecture layers">' +
       LAYERS.map(function (l, i) { return '<button class="layer" role="tab" id="tab' + i + '" aria-controls="layerPanel" aria-selected="' + (i === 2) + '" data-layer="' + i + '"><b>' + l.n + '</b><strong>' + l.t + '</strong><small>' + l.s + '</small></button>'; }).join('') +
       '</div><div class="layer-panel reveal" id="layerPanel" role="tabpanel" aria-live="polite">' + layerPanel(2) + '</div></div></div></section>' +
 
@@ -331,6 +331,30 @@
   }
 
   /* ---------------- Detail page ---------------- */
+  // GPU technology center: reference data and independent planning model.
+  var GPU49 = [
+    ['A100 40GB','NVIDIA','Ampere',40,'HBM2',null,400,'SXM','Established AI/HPC'],['A100 80GB','NVIDIA','Ampere',80,'HBM2e',2,400,'SXM','Training and HPC'],['H100 SXM','NVIDIA','Hopper',80,'HBM3',3.35,700,'SXM','Distributed training'],['H100 PCIe','NVIDIA','Hopper',80,'HBM2e',2,350,'PCIe','Enterprise inference'],['H200 SXM','NVIDIA','Hopper',141,'HBM3e',4.8,700,'SXM','Memory-intensive inference'],['H200 NVL','NVIDIA','Hopper',141,'HBM3e',4.8,600,'PCIe','Inference'],['B200','NVIDIA','Blackwell',180,'HBM3e',8,1000,'SXM','Foundation models'],['B300','NVIDIA','Blackwell Ultra',288,'HBM3e',8,1400,'SXM','Large-model inference'],['L40S','NVIDIA','Ada',48,'GDDR6',0.864,350,'PCIe','Vision and inference'],['L4','NVIDIA','Ada',24,'GDDR6',0.3,72,'PCIe','Video and inference'],['MI210','AMD','CDNA 2',64,'HBM2e',1.6,300,'PCIe','Scientific computing'],['MI250X','AMD','CDNA 2',128,'HBM2e',3.2,560,'OAM','HPC'],['MI300X','AMD','CDNA 3',192,'HBM3',5.3,750,'OAM','Large models'],['MI325X','AMD','CDNA 3',256,'HBM3e',6,1000,'OAM','Memory-intensive AI'],['MI350X','AMD','CDNA 4',288,'HBM3e',8,1000,'OAM','AI training and inference'],['MI355X','AMD','CDNA 4',288,'HBM3e',8,1400,'OAM','Dense AI systems']
+  ];
+  function gpu49Model(x) {
+    function n(k,min,max,integer){var v=Number(x[k]);if(x[k]===null||x[k]===undefined||x[k]===''||!Number.isFinite(v)||v<min||v>max||(integer&&!Number.isInteger(v)))throw Error('Check '+k+' (range '+min+'–'+max+').');return v;}
+    var gpu=GPU49[n('gpu',0,GPU49.length-1,true)], qty=n('quantity',1,1000000,true), mode=x.mode;
+    if(['server','rack'].indexOf(mode)<0)throw Error('Invalid architecture');
+    var perNode=n('perNode',1,8,true), perRack=n('perRack',1,48,true), watts=n('watts',1,5000,false), overhead=n('overhead',0,200,false), pue=n('pue',1,3,false), load=n('load',0,100,false), rate=n('rate',0,10,false), rackLimit=n('rackLimit',1,1000,false), ports=n('ports',1,8,true), switchPorts=n('switchPorts',4,256,true), storage=n('storage',0,1000000,false), copies=n('copies',1,5,true), throughput=n('throughput',0,1000,false), parameters=n('parameters',0,100000,false), bits=n('bits',4,32,true), runtime=n('runtime',0,1000000,false), usable=n('usable',1,100,false), unitCost=n('unitCost',0,10000000,false);
+    if([4,8,16,32].indexOf(bits)<0)throw Error('Invalid precision');
+    if(mode==='rack' && ['B200','B300'].indexOf(gpu[0])<0)throw Error('Select B200 or B300 for the illustrative 72-GPU rack model.');
+    var nodes=mode==='server'?Math.ceil(qty/perNode):null, racks=mode==='rack'?Math.ceil(qty/72):Math.ceil(nodes/perRack), installed=mode==='rack'?racks*72:nodes*perNode;
+    var it=installed*watts/1000*(1+overhead/100), facility=it*pue, energy=facility*8760*load/100, peakRack=(mode==='rack'?72:Math.min(nodes,perRack)*perNode)*watts/1000*(1+overhead/100), endpoints=(mode==='rack'?racks:nodes)*ports, downlinks=Math.floor(switchPorts/2), leaf=Math.ceil(endpoints/downlinks), spine=Math.ceil(leaf*downlinks/switchPorts), modelGB=parameters*bits/8+runtime;
+    return {accelerator:gpu[0],mode:mode,requested:qty,installed:installed,servers:nodes,racks:racks,memoryGB:installed*gpu[3],itKW:it,facilityKW:facility,peakRackKW:peakRack,rackLimitExceeded:peakRack>rackLimit,annualKWh:energy,annualEnergyCost:energy*rate,heatKW:it,waterFlowLPM:it*60/(4.186*10),fabricEndpoints:endpoints,leafSwitches:leaf,spineSwitches:spine,storageRawTB:storage*copies,storageGBps:throughput,modelMemoryGB:modelGB,minimumInferenceGPUs:Math.ceil(modelGB/(gpu[3]*usable/100)),acceleratorEstimate:installed*unitCost};
+  }
+  function gpu49Html(){
+    var fields=[['quantity','Required GPUs',1024,1,1000000],['perNode','GPUs per server',8,1,8],['perRack','Servers per rack',4,1,48],['watts','Planning watts per GPU',700,1,5000],['overhead','Additional IT overhead (%)',30,0,200],['pue','Facility PUE',1.25,1,3],['load','Average facility load (%)',75,0,100],['rate','Electricity ($/kWh)',0.12,0,10],['rackLimit','Rack power limit (kW)',100,1,1000],['ports','Fabric ports per server / rack',2,1,8],['switchPorts','Ports per switch',64,4,256],['storage','Usable storage (TB)',500,0,1000000],['copies','Storage replication factor',2,1,5],['throughput','Storage throughput target (GB/s)',20,0,1000],['parameters','Model parameters (billions)',70,0,100000],['bits','Weight precision (4/8/16/32 bits)',16,4,32],['runtime','Runtime and KV cache (GB)',40,0,1000000],['usable','Usable GPU memory (%)',90,1,100],['unitCost','Indicative accelerator unit cost ($)',0,0,10000000]];
+    var topics=[['AI factory architecture','Applications → inference and training runtimes → Kubernetes or Slurm → compute → scale-out fabric → storage → power and thermal systems. Separate management, tenant and storage traffic.'],['Server and rack platforms','Evaluate DGX, HGX, MGX and AMD Instinct OEM platforms. NVL72 is a rack-scale architecture, not a collection of conventional eight-GPU servers. Validate OEM rack power and cooling.'],['Workload engineering','Training requires collective communication and checkpoint throughput; inference requires KV cache, concurrency and latency testing. HPC may prioritize FP64 and MPI. RAG adds retrieval and embedding capacity.'],['Networking','NVLink/NVSwitch provide scale-up; InfiniBand or RDMA Ethernet provide scale-out. Validate topology, rail design, oversubscription, optics and failure domains.'],['Storage','Size dataset, checkpoint retention, replication and concurrent read throughput. Validate NVMe, parallel file systems and object storage against workload traces.'],['Power and cooling','Compare direct-to-chip cooling, rear-door exchangers and air cooling. Verify CDU capacity, fluid chemistry, pressure, redundancy, heat rejection and electrical protection with qualified engineers.'],['Software ecosystem','CUDA or ROCm; PyTorch, JAX, vLLM, TensorRT-LLM, Slurm, Kubernetes, DCGM or AMD SMI. Validate versions, licenses and hardware compatibility.'],['Benchmarking and acceptance','Measure tokens/s, time to first token, inter-token latency, training time, collective bandwidth, storage throughput, energy per token and job reliability. Record model, precision, batch, software and hardware.'],['Procurement','Confirm OEM configuration, warranty, lead time, export eligibility, support, factory and site acceptance. Manufacturer names do not imply partnerships.'],['Deployment economics','Evaluate equipment, construction, utility tariffs, maintenance, staffing, utilization and refresh. The configurator estimates accelerator cost and energy only, not full TCO.']];
+    return '<section class="sec gpu49" id="gpu-center"><div class="wrap">'+sectionHead('GPU','Technology center','Engineering the <span class="grad">AI factory.</span>','Compare accelerator configurations, plan clusters and prepare a preliminary infrastructure assessment.')+'<div class="gpu49-links"><a href="'+(isGas()?'#/gpu-technology-center/gpu-catalog':'#gpu-catalog')+'">Accelerator catalog</a><a href="'+(isGas()?'#/gpu-technology-center/gpu-config':'#gpu-config')+'">Cluster configurator</a><a href="'+(isGas()?'#/gpu-technology-center/gpu-guidance':'#gpu-guidance')+'">Engineering guidance</a></div><h3 id="gpu-catalog">Accelerator catalog & comparison</h3><p class="micro">Reference configurations and indicative power assumptions; not independently reverified for this release. Confirm exact SKU and current OEM specifications. Missing values are shown as —. No availability or partnership claim.</p><label for="gpu49vendor">Filter manufacturer</label><select id="gpu49vendor"><option>All</option><option>NVIDIA</option><option>AMD</option></select><div class="gpu49-table"><table><thead><tr>'+['Accelerator','Vendor','Architecture','Memory (GB)','Memory type','Bandwidth (TB/s)','Planning W','Form','Workload'].map(function(t){return '<th scope="col">'+t+'</th>';}).join('')+'</tr></thead><tbody>'+GPU49.map(function(g){return '<tr data-vendor="'+g[1]+'">'+g.map(function(v){return '<td>'+esc(v===null?'—':String(v))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div><p>'+ext('https://www.nvidia.com/en-us/data-center/','NVIDIA data center specifications','more')+' · '+ext('https://www.amd.com/en/products/accelerators/instinct.html','AMD Instinct specifications','more')+' · '+ext('https://mlcommons.org/benchmarks/','MLCommons benchmarks','more')+'</p><h3 id="gpu-config">GPU cluster & rack-scale configurator</h3><form id="gpu49form" class="card"><div class="gpu49-fields"><label>Accelerator<select name="gpu">'+GPU49.map(function(g,i){return '<option value="'+i+'" '+(i===4?'selected':'')+'>'+esc(g[1]+' '+g[0])+'</option>';}).join('')+'</select></label><label>Architecture<select name="mode"><option value="server">Conventional GPU servers</option><option value="rack">72-GPU rack (illustrative)</option></select></label>'+fields.map(function(f){return '<label>'+f[1]+'<input required type="number" name="'+f[0]+'" value="'+f[2]+'" min="'+f[3]+'" max="'+f[4]+'" step="any"></label>';}).join('')+'</div><div class="actions"><button class="btn" type="submit">Calculate infrastructure</button><button class="btn-ghost" type="button" id="gpu49export">Export BOM (CSV)</button><button class="btn-ghost" type="button" id="gpu49print">Print assessment</button><button class="btn-ghost" type="button" id="gpu49inquiry">Use in project inquiry</button></div><p id="gpu49error" role="alert"></p><div id="gpu49result" aria-live="polite"></div></form><p class="micro">Fabric estimates assume half the switch ports are downlinks and one uplink per downlink; not a validated topology. Water flow assumes all IT heat transfers to water at 10°C rise, with no redundancy. Storage excludes filesystem overhead. Rack model uses editable GPU power plus overhead, not OEM rack ratings. Inference memory is a lower bound, not a performance guarantee.</p><h3 id="gpu-guidance">Engineering guidance</h3><div class="grid g2">'+topics.map(function(t){return '<article class="card"><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p></article>';}).join('')+'</div><figure class="gpu49-photo">'+projectPhoto('cooling')+'<figcaption>'+photoCaption('cooling')+'</figcaption></figure></div></section>';
+  }
+  function initGpu49(){var f=$('gpu49form');if(!f)return;var result=null, out=$('gpu49result'), error=$('gpu49error');function calculate(){try{var x={};new FormData(f).forEach(function(v,k){x[k]=v;});result=gpu49Model(x);error.textContent='';out.innerHTML='<h3>Preliminary infrastructure assessment</h3><dl class="gpu49-results">'+Object.keys(result).map(function(k){var v=result[k];return '<div><dt>'+esc(k.replace(/([a-z])([A-Z])/g,'$1 $2'))+'</dt><dd>'+esc(v===null?'Not applicable':typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:2}):String(v))+'</dd></div>';}).join('')+'</dl>'+(result.rackLimitExceeded?'<p class="gpu49-warning">Peak compute rack exceeds your planning power limit. Revise the configuration.</p>':'');return true;}catch(e){result=null;out.textContent='';error.textContent=e.message;return false;}}
+    on(f,'submit',function(e){e.preventDefault();calculate();});on(f.elements.gpu,'change',function(){f.elements.watts.value=GPU49[Number(f.elements.gpu.value)][6];calculate();});on(f,'input',function(){result=null;out.textContent='Recalculate to update the assessment.';});on($('gpu49vendor'),'change',function(e){document.querySelectorAll('[data-vendor]').forEach(function(r){r.hidden=e.target.value!=='All'&&r.dataset.vendor!==e.target.value;});});
+    on($('gpu49export'),'click',function(){if(!calculate())return;var rows=[['Item','Quantity','Unit'],['Accelerators',result.installed,'each'],['Compute servers',result.servers===null?'N/A':result.servers,'each'],['Compute racks',result.racks,'each'],['Leaf switches (estimate)',result.leafSwitches,'each'],['Spine switches (estimate)',result.spineSwitches,'each'],['Raw storage',result.storageRawTB,'TB']];var u=URL.createObjectURL(new Blob([rows.map(function(r){return r.join(',');}).join('\n')],{type:'text/csv'}));var a=document.createElement('a');a.href=u;a.download='wincomai-gpu-bom.csv';a.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);});on($('gpu49print'),'click',function(){if(calculate())window.print();});on($('gpu49inquiry'),'click',function(){if(!calculate())return;try{sessionStorage.setItem('wincom-gpu49-inquiry',JSON.stringify(result));}catch(e){error.textContent='Browser storage unavailable; export the BOM or print the assessment.';return;}location.href=href({section:'contact',interest:'gpu-technology-center'});});calculate();}
+
   function detail(slug) {
     var p = BY_SLUG[slug];
     if (!p) return notFound();
@@ -347,7 +371,7 @@
       '<figure class="d-art reveal">' + (pagePhoto(slug)?projectPhoto(pagePhoto(slug),true)+'<figcaption>'+photoCaption(pagePhoto(slug))+'</figcaption>':artwork(p)+'<figcaption>Engineering illustration / '+esc(p.title)+'</figcaption>') + '</figure>' +
       '</div></section>' +
 
-      deliveryDetail(p) + '<nav class="subnav" aria-label="On this page"><div class="wrap">' +
+      (slug === 'gpu-technology-center' ? gpu49Html() : '') + deliveryDetail(p) + '<nav class="subnav" aria-label="On this page"><div class="wrap">' +
       [['d-overview', 'Overview'], ['d-focus', 'Focus areas'], ['d-usecases', 'Use cases'], ['d-design', 'Design decisions'], ['d-roadmap', 'Roadmap'], ['d-deliverables', 'Deliverables'], ['d-faq', 'FAQ']].map(function (x) { return '<a href="#' + x[0] + '" data-sub="' + x[0] + '">' + x[1] + '</a>'; }).join('') +
       '</div></nav>' +
 
@@ -499,6 +523,7 @@
       subs.forEach(function (a) { var t = $(a.getAttribute('data-sub')); if (t) sio.observe(t); });
       cleanups.push(function () { sio.disconnect(); });
     }
+    if (page === 'gpu-technology-center') initGpu49();
     if (page === 'home') { initCanvas(); initCounters(); initLayers(); initPlanner(); initForm(); initEngineering(); }
   }
 
@@ -723,6 +748,7 @@
   }
   function initForm() {
     var f = $('inquiry'); if (!f) return;
+    try { var gpuDraft=sessionStorage.getItem('wincom-gpu49-inquiry'); if(gpuDraft){$('f_message').value='GPU infrastructure assessment (preliminary):\n'+gpuDraft;sessionStorage.removeItem('wincom-gpu49-inquiry');} } catch(e) {}
     var mode = $('formMode'), E = env();
     var live = isGas() || !!E.endpoint;
     mode.textContent = live ? 'Encrypted in transit · Submit your project requirements' : 'Online inquiry delivery is not configured. Copy your requirements and contact us directly.';
@@ -827,7 +853,7 @@
     }
   }
 
-  var api = { cleanLifecycle: cleanLifecycle, portfolioModel: portfolioModel, projectModel: projectModel, advancedModels: advancedModels, tcoModel: tcoModel, architectureModel: architectureModel, SITE: SITE, PAGES: PAGES, header: header, footer: footer, renderMain: renderMain, meta: meta, LOGO: LOGO, esc: esc };
+  var api = { gpu49Model:gpu49Model, GPU49:GPU49, cleanLifecycle: cleanLifecycle, portfolioModel: portfolioModel, projectModel: projectModel, advancedModels: advancedModels, tcoModel: tcoModel, architectureModel: architectureModel, SITE: SITE, PAGES: PAGES, header: header, footer: footer, renderMain: renderMain, meta: meta, LOGO: LOGO, esc: esc };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.WincomSite = api;

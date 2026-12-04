@@ -63,4 +63,8 @@ Operations & maintenance
 Prepare critical facilities for reliable operations through maintenance planning, monitoring and documented response procedures.
 Build asset registers and maintenance schedules based on manufacturer guidance and site conditions. Define alarm ownership, escalation procedures and incident documentation. Identify critical spares, replacement lead times and refresh dependencies. Prepare operating procedures, training, handover records and periodic readiness reviews.
 
+GPU Technology Center
+Compare accelerator platforms and plan GPU clusters, rack-scale systems, network, storage and facility requirements.
+Accelerator selection, node configuration, fabric design, storage integration and workload acceptance.
+
 Services subject to agreed scope and qualified delivery partners.
