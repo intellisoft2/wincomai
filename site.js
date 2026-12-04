@@ -17,7 +17,7 @@
     tel: '+18884877801',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '3.3.0'
+    version: '3.4.0'
   };
 
   var GROUPS = {
@@ -103,7 +103,7 @@
 
   /* ---------------- Shared chrome ---------------- */
   function header() {
-    var items = [['infrastructure', 'Infrastructure'], ['solutions', 'Solutions'], ['technology', 'Technology'], ['planner', 'Planner'], ['about', 'About']];
+    var items = [['infrastructure', 'Infrastructure'], ['solutions', 'Solutions'], ['technology', 'Technology'], ['planner', 'Planner'], ['engineering', 'Engineering'], ['about', 'About']];
     return '<a class="skip" href="#main">Skip to content</a>' +
       '<header class="site-header" id="top"><div class="wrap">' +
       '<a class="brand" href="' + href({ page: 'home' }) + '" aria-label="WincomAI Datacenter home">' + LOGO + '<span>WINCOM<b>AI</b><small>DATACENTER</small></span></a>' +
@@ -216,6 +216,7 @@
       sectionHead('04', 'Interactive planner', 'Estimate your <span class="grad">compute footprint.</span>', 'Model facility power, annual energy, rack count and cooling considerations in seconds. Illustrative only — not a quote or engineering specification.') +
       plannerHtml() + '</div></section>' +
 
+      engineeringHtml() +
       '<section class="sec" id="process"><div class="wrap">' +
       sectionHead('05', 'How we engage', 'Plan. Design. <span class="grad">Validate. Scale.</span>', 'A disciplined path from first conversation to operational readiness.') +
       '<div class="steps">' + STEPS.map(function (s, i) { return '<div class="step reveal" style="--rd:' + (i * 0.08) + 's"><h3>' + s.t + '</h3><p>' + s.d + '</p></div>'; }).join('') + '</div></div></section>' +
@@ -449,7 +450,7 @@
       subs.forEach(function (a) { var t = $(a.getAttribute('data-sub')); if (t) sio.observe(t); });
       cleanups.push(function () { sio.disconnect(); });
     }
-    if (page === 'home') { initCanvas(); initCounters(); initLayers(); initPlanner(); initForm(); }
+    if (page === 'home') { initCanvas(); initCounters(); initLayers(); initPlanner(); initForm(); initEngineering(); }
   }
 
   function initCounters() {
@@ -530,6 +531,43 @@
       io.observe(c); cleanups.push(function () { io.disconnect(); });
     }
     cleanups.push(function () { visible = false; cancelAnimationFrame(raf); });
+  }
+
+
+  /* v3.4 engineering studio: all estimates are local and illustrative. */
+  var STUDIO = [ ['compare','GPU technology','Compare workload fit and memory architecture'], ['tour','Virtual facility tour','Explore a conceptual data center'], ['tco','Total cost of ownership','Model capital and operating costs'], ['site','Site feasibility','Assess project readiness'], ['architecture','Architecture builder','Size a conceptual GPU cluster'], ['request','Capacity request','Prepare a qualified project inquiry'], ['investment','Investment & partnerships','Explore development opportunities'], ['knowledge','Knowledge center','Read and export planning guidance'] ];
+  function field(id,label,value,min,max,step) { return '<label class="studio-field" for="'+id+'">'+label+'<input id="'+id+'" type="number" value="'+value+'" min="'+min+'" max="'+max+'" step="'+step+'" required></label>'; }
+  function studioPanel(id,title,body) { return '<section class="studio-panel" id="studio-'+id+'" aria-labelledby="studio-title-'+id+'"><h3 id="studio-title-'+id+'">'+title+'</h3>'+body+'</section>'; }
+  function engineeringHtml() {
+    var cards=STUDIO.map(function(x,i){return '<a class="studio-card" href="#studio-'+x[0]+'" data-studio="'+x[0]+'"><span class="studio-num">0'+(i+1)+'</span><strong>'+x[1]+'</strong><small>'+x[2]+'</small><span class="studio-arrow">↗</span></a>';}).join('');
+    var compare='<p>Compare architectural approaches, not live inventory or vendor quotations. Confirm current specifications and benchmark your workload before procurement.</p><div class="studio-table"><table><thead><tr><th>Architecture</th><th>Typical fit</th><th>Validation priority</th></tr></thead><tbody><tr><td>NVIDIA Hopper (H100 / H200)</td><td>Training and inference; H200 emphasizes memory capacity</td><td>Memory fit, precision and interconnect</td></tr><tr><td>NVIDIA Blackwell (B200 / GB200)</td><td>Large model training and inference; rack-scale options</td><td>Power, cooling, fabric and software compatibility</td></tr><tr><td>Inference-oriented accelerators</td><td>Serving, smaller models and latency-sensitive workloads</td><td>Tokens per second, concurrency and cost per request</td></tr></tbody></table></div>';
+    var tour='<p>Conceptual illustration only — not a photograph or an operating WincomAI facility.</p><div class="tour-scene" aria-hidden="true"><div class="tour-floor"></div>'+Array.from({length:8},function(_,i){return '<div class="tour-rack" style="--i:'+i+'"><i></i><i></i><i></i><i></i><i></i></div>';}).join('')+'</div><div class="tour-controls">'+['Compute hall','Power chain','Cooling loop','Network fabric','Security perimeter'].map(function(t,i){return '<button type="button" data-tour="'+i+'" class="btn-ghost">'+t+'</button>';}).join('')+'</div><p id="tour-info" aria-live="polite">Select a zone to explore its engineering role.</p>';
+    var tco='<p>USD, undiscounted nominal costs. Excludes taxes, financing, residual value and escalation.</p><div class="studio-fields">'+field('tc-cap','Initial capital ($)',2000000,0,1e12,1)+field('tc-kw','Facility full-load power (kW)',150,0,1e7,.1)+field('tc-load','Average load factor (%)',75,0,100,1)+field('tc-rate','Electricity ($/kWh)',.12,0,10,.01)+field('tc-ops','Other annual operating cost ($)',150000,0,1e12,1)+field('tc-years','Years',5,1,30,1)+'</div><output id="tc-out" class="studio-result" aria-live="polite"></output>';
+    var site='<p>Self-assessment, not a site approval. Mark items only when supporting evidence exists.</p><div class="studio-checks">'+['Utility capacity and delivery date confirmed','Land control and zoning reviewed','Fiber routes and carrier options verified','Water and heat rejection strategy reviewed','Permitting and environmental constraints assessed','Resilience and emergency access evaluated'].map(function(t){return '<label><input type="checkbox" data-site> '+t+'</label>';}).join('')+'</div><output id="site-out" class="studio-result" aria-live="polite"></output>';
+    var arch='<p>Conceptual sizing; excludes spare nodes, topology constraints and reserve capacity.</p><div class="studio-fields">'+field('ar-gpu','Requested GPUs',128,1,1000000,1)+field('ar-node','GPUs per node',8,1,128,1)+field('ar-rack','Nodes per rack',4,1,100,1)+field('ar-w','GPU power (W)',700,1,10000,1)+field('ar-oh','Additional IT power (%)',30,0,200,1)+field('ar-pue','PUE',1.25,1,3,.01)+'</div><output id="ar-out" class="studio-result" aria-live="polite"></output><button class="btn-ghost" type="button" id="ar-use">Attach architecture to inquiry</button>';
+    var req='<p>Describe workload, target deployment region and timeline. This is a request for discussion, not a reservation or capacity commitment.</p><div class="studio-fields">'+field('rq-gpu','Target GPUs',128,1,1000000,1)+'<label class="studio-field">Workload<select id="rq-work"><option>Training</option><option>Inference</option><option>HPC</option><option>Mixed workloads</option></select></label><label class="studio-field">Region<select id="rq-region"><option>North America</option><option>Middle East</option><option>Other / flexible</option></select></label><label class="studio-field">Timeline<select id="rq-time"><option>Exploring</option><option>0–6 months</option><option>6–12 months</option><option>12+ months</option></select></label></div><button type="button" class="btn" id="rq-use">Prepare capacity inquiry</button>';
+    var inv='<p>We welcome discussions with landowners, utilities, technology providers, infrastructure developers and strategic investors. Opportunities are subject to due diligence and agreement.</p><div class="studio-checks"><span>01 · Site control and utility feasibility</span><span>02 · Demand validation and commercial structure</span><span>03 · Engineering, financing and phased delivery</span></div><a class="btn" href="'+href({section:'contact',interest:'partnership'})+'">Discuss partnership</a>';
+    var know='<p>Practical starting points for infrastructure planning. Select a guide to expand it.</p>'+[['GPU sizing','Start with model memory, precision, batch size and throughput. Benchmark representative workloads before selecting nodes.'],['Power and cooling','Estimate IT load, PUE, rack density and reserve separately. Validate utility and mechanical capacity with engineers.'],['Security and governance','Define tenant isolation, access, key custody, logging, recovery objectives and evidence requirements.'],['Project delivery','Agree scope, acceptance criteria, dependencies, commissioning and operational ownership.']].map(function(x){return '<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>';}).join('')+'<button class="btn-ghost" id="studio-download" type="button">Download capability brief (.txt)</button>';
+    return '<section class="sec studio" id="engineering"><div class="wrap">'+sectionHead('04B','Engineering studio','Design your <span class="grad">AI infrastructure.</span>','Explore eight interactive planning and commercial resources. All models are illustrative.')+'<div class="studio-grid">'+cards+'</div><div class="studio-workspace">'+studioPanel('compare','GPU technology center',compare)+studioPanel('tour','Virtual facility tour',tour)+studioPanel('tco','Total cost of ownership',tco)+studioPanel('site','Site feasibility assessment',site)+studioPanel('architecture','Infrastructure architecture builder',arch)+studioPanel('request','GPU capacity request',req)+studioPanel('investment','Investment & partnerships',inv)+studioPanel('knowledge','Knowledge center',know)+'</div></div></section>';
+  }
+  function tcoModel(cap,kw,load,rate,ops,years){var energy=kw*load/100*8760;return {energy:energy,annual:energy*rate+ops,total:cap+years*(energy*rate+ops)};}
+  function architectureModel(gpu,node,rack,w,oh,pue){var nodes=Math.ceil(gpu/node),installed=nodes*node,it=installed*w/1000*(1+oh/100);return {nodes:nodes,installed:installed,racks:Math.ceil(nodes/rack),it:it,facility:it*pue};}
+  function initEngineering(){
+    var host=$('engineering');if(!host)return;
+    function values(ids){var els=ids.map($);return els.every(function(e){return e.value!==''&&e.checkValidity()&&Number.isFinite(+e.value);})?els.map(function(e){return +e.value;}):null;}
+    function money(n){return '$'+fmt(n,0);}
+    function show(id,scroll){host.querySelectorAll('.studio-panel').forEach(function(p){p.hidden=p.id!=='studio-'+id;});host.querySelectorAll('[data-studio]').forEach(function(a){var active=a.dataset.studio===id;a.classList.toggle('selected',active);if(active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});if(scroll)$('studio-'+id).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}
+    host.querySelectorAll('[data-studio]').forEach(function(a){on(a,'click',function(e){e.preventDefault();show(a.dataset.studio,true);});});
+    var initial=location.hash.replace('#','');show(STUDIO.some(function(x){return 'studio-'+x[0]===initial;})?initial.slice(7):'compare',false);
+    var ti=['tc-cap','tc-kw','tc-load','tc-rate','tc-ops','tc-years'],ai=['ar-gpu','ar-node','ar-rack','ar-w','ar-oh','ar-pue'];var architecture='';
+    function tc(){var v=values(ti);if(!v){$('tc-out').textContent='Enter valid values in every field.';return;}var r=tcoModel.apply(null,v);$('tc-out').textContent=money(r.total)+' total · '+money(r.annual)+'/year operating · '+fmt(r.energy/1000,1)+' MWh/year';}
+    function ar(){var v=values(ai);architecture='';if(!v){$('ar-out').textContent='Enter valid values in every field.';$('ar-use').disabled=true;return;}var r=architectureModel.apply(null,v);architecture='Conceptual architecture: '+r.installed+' installed GPUs, '+r.nodes+' nodes, '+r.racks+' racks, '+fmt(r.it,1)+' kW IT, '+fmt(r.facility,1)+' kW facility.';$('ar-out').textContent=architecture;$('ar-use').disabled=false;}
+    function readiness(){var n=host.querySelectorAll('[data-site]:checked').length;$('site-out').textContent=n+' of 6 evidence items confirmed · '+(6-n)+' open. Independent engineering and commercial review required.';}
+    ti.forEach(function(id){on($(id),'input',tc);});ai.forEach(function(id){on($(id),'input',ar);});host.querySelectorAll('[data-site]').forEach(function(e){on(e,'change',readiness);});tc();ar();readiness();
+    var zones=['Compute hall: GPU racks, service clearances and high-speed fabric.','Power chain: utility, switchgear, UPS and distribution; redundancy depends on design.','Cooling loop: heat capture, coolant distribution and heat rejection.','Network fabric: redundant paths, switching and workload-specific interconnect.','Security perimeter: controlled entry, monitoring and tenant boundaries.'];host.querySelectorAll('[data-tour]').forEach(function(b){on(b,'click',function(){ $('tour-info').textContent=zones[+b.dataset.tour];host.querySelectorAll('[data-tour]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});});});
+    function inquiry(text){var m=$('f_message');var next=(m.value?m.value+'\n\n':'')+text;if(next.length>5000){m.setCustomValidity('Please shorten your project requirements before adding this estimate.');m.reportValidity();m.setCustomValidity('');return;}m.value=next;$('f_interest').value='GPU capacity';$('contact').scrollIntoView({behavior:reduce?'auto':'smooth'});}
+    on($('ar-use'),'click',function(){if(architecture)inquiry(architecture);});on($('rq-use'),'click',function(){var v=values(['rq-gpu']);if(!v){$('rq-gpu').reportValidity();return;}inquiry('Capacity request: '+v[0]+' GPUs; '+$('rq-work').value+'; '+$('rq-region').value+'; '+$('rq-time').value+'.');});
+    on($('studio-download'),'click',function(){var text='WINCOMAI DATACENTER | Capability brief\nFounded 1998 | Fairfax, Virginia and Dubai, UAE\n'+SITE.phone+' | '+SITE.domain+'\n\n'+PAGES.map(function(p){return p.title+'\n'+p.summary;}).join('\n\n')+'\n\nPlanning capabilities; no installed capacity or certification is implied.';var url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));var a=document.createElement('a');a.href=url;a.download='WincomAI-capability-brief.txt';a.click();setTimeout(function(){URL.revokeObjectURL(url);},1000);});
   }
 
   /* Planner */
@@ -643,7 +681,7 @@
   }
 
   /* ---------------- Apps Script SPA router ---------------- */
-  var SECTIONS = ['home', 'infrastructure', 'solutions', 'technology', 'planner', 'process', 'about', 'partners', 'contact'];
+  var SECTIONS = ['home', 'infrastructure', 'solutions', 'technology', 'planner', 'engineering', 'process', 'about', 'partners', 'contact'];
   function parseHash() {
     var h = (location.hash || '').replace(/^#\/?/, ''), q = '', qi = h.indexOf('?');
     if (qi > -1) { q = h.slice(qi + 1); h = h.slice(0, qi); }
@@ -695,7 +733,7 @@
     }
   }
 
-  var api = { SITE: SITE, PAGES: PAGES, header: header, footer: footer, renderMain: renderMain, meta: meta, LOGO: LOGO, esc: esc };
+  var api = { tcoModel: tcoModel, architectureModel: architectureModel, SITE: SITE, PAGES: PAGES, header: header, footer: footer, renderMain: renderMain, meta: meta, LOGO: LOGO, esc: esc };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.WincomSite = api;
