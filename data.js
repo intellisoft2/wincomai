@@ -1821,6 +1821,396 @@ var WINCOM_PAGES = [
       "scope": "Coordinate regional requirements, climate-specific engineering and local delivery partner discussions.",
       "evidence": "Regional constraints and delivery responsibility plan."
     }
+  },
+  {
+    "n": 15,
+    "slug": "data-center-development",
+    "group": "infrastructure",
+    "region": null,
+    "title": "Data center development & construction",
+    "summary": "Develop a coordinated delivery plan from site control and utility engagement through construction and commissioning.",
+    "lead": "Develop a coordinated delivery plan from site control and utility engagement through construction and commissioning. Align scope, responsibilities and acceptance requirements before commitments are made.",
+    "focus": [
+      {
+        "t": "Site and utility readiness",
+        "d": "Review land constraints, utility commitments, fiber access and environmental dependencies."
+      },
+      {
+        "t": "Design and permitting",
+        "d": "Coordinate design responsibilities, permit submissions and independent engineering review."
+      },
+      {
+        "t": "Construction coordination",
+        "d": "Establish procurement dependencies, construction sequencing, quality inspections and change control."
+      },
+      {
+        "t": "Commissioning and handover",
+        "d": "Define integrated systems tests, as-built records and operational handover criteria."
+      }
+    ],
+    "related": [
+      "hyperscale-development",
+      "energy-cooling",
+      "gpu-accelerated-computing"
+    ],
+    "tags": [
+      "Site and utility readiness",
+      "Design and permitting",
+      "Construction coordination"
+    ],
+    "overview": "Develop a coordinated delivery plan from site control and utility engagement through construction and commissioning. Review land constraints, utility commitments, fiber access and environmental dependencies. Coordinate design responsibilities, permit submissions and independent engineering review. Establish procurement dependencies, construction sequencing, quality inspections and change control. Define integrated systems tests, as-built records and operational handover criteria.",
+    "considerations": [
+      [
+        "Site and utility readiness",
+        "Review land constraints, utility commitments, fiber access and environmental dependencies."
+      ],
+      [
+        "Design and permitting",
+        "Coordinate design responsibilities, permit submissions and independent engineering review."
+      ],
+      [
+        "Construction coordination",
+        "Establish procurement dependencies, construction sequencing, quality inspections and change control."
+      ],
+      [
+        "Commissioning and handover",
+        "Define integrated systems tests, as-built records and operational handover criteria."
+      ],
+      [
+        "Delivery responsibilities",
+        "Confirm qualified delivery partners, commercial scope and applicable local requirements."
+      ]
+    ],
+    "usecases": [
+      [
+        "Site and utility readiness",
+        "Review land constraints, utility commitments, fiber access and environmental dependencies."
+      ],
+      [
+        "Design and permitting",
+        "Coordinate design responsibilities, permit submissions and independent engineering review."
+      ],
+      [
+        "Construction coordination",
+        "Establish procurement dependencies, construction sequencing, quality inspections and change control."
+      ],
+      [
+        "Commissioning and handover",
+        "Define integrated systems tests, as-built records and operational handover criteria."
+      ]
+    ],
+    "phases": [
+      "Review land constraints, utility commitments, fiber access and environmental dependencies.",
+      "Coordinate design responsibilities, permit submissions and independent engineering review.",
+      "Establish procurement dependencies, construction sequencing, quality inspections and change control.",
+      "Define integrated systems tests, as-built records and operational handover criteria."
+    ],
+    "deliverables": [
+      "Site and utility readiness requirements and review record",
+      "Design and permitting requirements and review record",
+      "Construction coordination requirements and review record",
+      "Commissioning and handover requirements and review record",
+      "Agreed responsibility and acceptance matrix"
+    ],
+    "faqs": [
+      [
+        "How is site and utility readiness addressed?",
+        "Review land constraints, utility commitments, fiber access and environmental dependencies."
+      ],
+      [
+        "How is design and permitting addressed?",
+        "Coordinate design responsibilities, permit submissions and independent engineering review."
+      ],
+      [
+        "How is construction coordination addressed?",
+        "Establish procurement dependencies, construction sequencing, quality inspections and change control."
+      ],
+      [
+        "How is commissioning and handover addressed?",
+        "Define integrated systems tests, as-built records and operational handover criteria."
+      ],
+      [
+        "Can services be tailored to an existing facility?",
+        "Yes, subject to assessment, agreed scope and qualified delivery resources."
+      ]
+    ],
+    "decisions": [
+      [
+        "Site and utility readiness",
+        "Review land constraints, utility commitments, fiber access and environmental dependencies.",
+        "Documented requirements and stakeholder review."
+      ],
+      [
+        "Commissioning and handover",
+        "Define integrated systems tests, as-built records and operational handover criteria.",
+        "Agreed acceptance criteria and review records."
+      ]
+    ],
+    "delivery": {
+      "title": "Data center development & construction",
+      "scope": "Review land constraints, utility commitments, fiber access and environmental dependencies. Coordinate design responsibilities, permit submissions and independent engineering review. Establish procurement dependencies, construction sequencing, quality inspections and change control. Define integrated systems tests, as-built records and operational handover criteria.",
+      "evidence": "Requirements register, responsibility matrix and acceptance documentation."
+    }
+  },
+  {
+    "n": 16,
+    "slug": "equipment-procurement",
+    "group": "infrastructure",
+    "region": null,
+    "title": "Critical equipment procurement",
+    "summary": "Translate facility and compute requirements into equipment packages, supplier evaluations and delivery schedules.",
+    "lead": "Translate facility and compute requirements into equipment packages, supplier evaluations and delivery schedules. Align scope, responsibilities and acceptance requirements before commitments are made.",
+    "focus": [
+      {
+        "t": "Equipment specifications",
+        "d": "Define electrical, thermal and compute requirements, interfaces and acceptance criteria."
+      },
+      {
+        "t": "Supplier evaluation",
+        "d": "Compare qualified suppliers on technical compliance, warranty, service coverage and commercial terms."
+      },
+      {
+        "t": "Logistics and lead times",
+        "d": "Track manufacturing slots, transport constraints, delivery dependencies and receiving inspections."
+      },
+      {
+        "t": "Factory and site acceptance",
+        "d": "Agree factory and site tests, documentation requirements and nonconformance resolution."
+      }
+    ],
+    "related": [
+      "data-center-engineering",
+      "energy-cooling",
+      "gpu-accelerated-computing"
+    ],
+    "tags": [
+      "Equipment specifications",
+      "Supplier evaluation",
+      "Logistics and lead times"
+    ],
+    "overview": "Translate facility and compute requirements into equipment packages, supplier evaluations and delivery schedules. Define electrical, thermal and compute requirements, interfaces and acceptance criteria. Compare qualified suppliers on technical compliance, warranty, service coverage and commercial terms. Track manufacturing slots, transport constraints, delivery dependencies and receiving inspections. Agree factory and site tests, documentation requirements and nonconformance resolution.",
+    "considerations": [
+      [
+        "Equipment specifications",
+        "Define electrical, thermal and compute requirements, interfaces and acceptance criteria."
+      ],
+      [
+        "Supplier evaluation",
+        "Compare qualified suppliers on technical compliance, warranty, service coverage and commercial terms."
+      ],
+      [
+        "Logistics and lead times",
+        "Track manufacturing slots, transport constraints, delivery dependencies and receiving inspections."
+      ],
+      [
+        "Factory and site acceptance",
+        "Agree factory and site tests, documentation requirements and nonconformance resolution."
+      ],
+      [
+        "Delivery responsibilities",
+        "Confirm qualified delivery partners, commercial scope and applicable local requirements."
+      ]
+    ],
+    "usecases": [
+      [
+        "Equipment specifications",
+        "Define electrical, thermal and compute requirements, interfaces and acceptance criteria."
+      ],
+      [
+        "Supplier evaluation",
+        "Compare qualified suppliers on technical compliance, warranty, service coverage and commercial terms."
+      ],
+      [
+        "Logistics and lead times",
+        "Track manufacturing slots, transport constraints, delivery dependencies and receiving inspections."
+      ],
+      [
+        "Factory and site acceptance",
+        "Agree factory and site tests, documentation requirements and nonconformance resolution."
+      ]
+    ],
+    "phases": [
+      "Define electrical, thermal and compute requirements, interfaces and acceptance criteria.",
+      "Compare qualified suppliers on technical compliance, warranty, service coverage and commercial terms.",
+      "Track manufacturing slots, transport constraints, delivery dependencies and receiving inspections.",
+      "Agree factory and site tests, documentation requirements and nonconformance resolution."
+    ],
+    "deliverables": [
+      "Equipment specifications requirements and review record",
+      "Supplier evaluation requirements and review record",
+      "Logistics and lead times requirements and review record",
+      "Factory and site acceptance requirements and review record",
+      "Agreed responsibility and acceptance matrix"
+    ],
+    "faqs": [
+      [
+        "How is equipment specifications addressed?",
+        "Define electrical, thermal and compute requirements, interfaces and acceptance criteria."
+      ],
+      [
+        "How is supplier evaluation addressed?",
+        "Compare qualified suppliers on technical compliance, warranty, service coverage and commercial terms."
+      ],
+      [
+        "How is logistics and lead times addressed?",
+        "Track manufacturing slots, transport constraints, delivery dependencies and receiving inspections."
+      ],
+      [
+        "How is factory and site acceptance addressed?",
+        "Agree factory and site tests, documentation requirements and nonconformance resolution."
+      ],
+      [
+        "Can services be tailored to an existing facility?",
+        "Yes, subject to assessment, agreed scope and qualified delivery resources."
+      ]
+    ],
+    "decisions": [
+      [
+        "Equipment specifications",
+        "Define electrical, thermal and compute requirements, interfaces and acceptance criteria.",
+        "Documented requirements and stakeholder review."
+      ],
+      [
+        "Factory and site acceptance",
+        "Agree factory and site tests, documentation requirements and nonconformance resolution.",
+        "Agreed acceptance criteria and review records."
+      ]
+    ],
+    "delivery": {
+      "title": "Critical equipment procurement",
+      "scope": "Define electrical, thermal and compute requirements, interfaces and acceptance criteria. Compare qualified suppliers on technical compliance, warranty, service coverage and commercial terms. Track manufacturing slots, transport constraints, delivery dependencies and receiving inspections. Agree factory and site tests, documentation requirements and nonconformance resolution.",
+      "evidence": "Requirements register, responsibility matrix and acceptance documentation."
+    }
+  },
+  {
+    "n": 17,
+    "slug": "operations-maintenance",
+    "group": "infrastructure",
+    "region": null,
+    "title": "Operations & maintenance",
+    "summary": "Prepare critical facilities for reliable operations through maintenance planning, monitoring and documented response procedures.",
+    "lead": "Prepare critical facilities for reliable operations through maintenance planning, monitoring and documented response procedures. Align scope, responsibilities and acceptance requirements before commitments are made.",
+    "focus": [
+      {
+        "t": "Preventive maintenance",
+        "d": "Build asset registers and maintenance schedules based on manufacturer guidance and site conditions."
+      },
+      {
+        "t": "Monitoring and escalation",
+        "d": "Define alarm ownership, escalation procedures and incident documentation."
+      },
+      {
+        "t": "Spares and lifecycle planning",
+        "d": "Identify critical spares, replacement lead times and refresh dependencies."
+      },
+      {
+        "t": "Operational readiness",
+        "d": "Prepare operating procedures, training, handover records and periodic readiness reviews."
+      }
+    ],
+    "related": [
+      "energy-cooling",
+      "gpu-accelerated-computing",
+      "data-center-engineering"
+    ],
+    "tags": [
+      "Preventive maintenance",
+      "Monitoring and escalation",
+      "Spares and lifecycle planning"
+    ],
+    "overview": "Prepare critical facilities for reliable operations through maintenance planning, monitoring and documented response procedures. Build asset registers and maintenance schedules based on manufacturer guidance and site conditions. Define alarm ownership, escalation procedures and incident documentation. Identify critical spares, replacement lead times and refresh dependencies. Prepare operating procedures, training, handover records and periodic readiness reviews.",
+    "considerations": [
+      [
+        "Preventive maintenance",
+        "Build asset registers and maintenance schedules based on manufacturer guidance and site conditions."
+      ],
+      [
+        "Monitoring and escalation",
+        "Define alarm ownership, escalation procedures and incident documentation."
+      ],
+      [
+        "Spares and lifecycle planning",
+        "Identify critical spares, replacement lead times and refresh dependencies."
+      ],
+      [
+        "Operational readiness",
+        "Prepare operating procedures, training, handover records and periodic readiness reviews."
+      ],
+      [
+        "Delivery responsibilities",
+        "Confirm qualified delivery partners, commercial scope and applicable local requirements."
+      ]
+    ],
+    "usecases": [
+      [
+        "Preventive maintenance",
+        "Build asset registers and maintenance schedules based on manufacturer guidance and site conditions."
+      ],
+      [
+        "Monitoring and escalation",
+        "Define alarm ownership, escalation procedures and incident documentation."
+      ],
+      [
+        "Spares and lifecycle planning",
+        "Identify critical spares, replacement lead times and refresh dependencies."
+      ],
+      [
+        "Operational readiness",
+        "Prepare operating procedures, training, handover records and periodic readiness reviews."
+      ]
+    ],
+    "phases": [
+      "Build asset registers and maintenance schedules based on manufacturer guidance and site conditions.",
+      "Define alarm ownership, escalation procedures and incident documentation.",
+      "Identify critical spares, replacement lead times and refresh dependencies.",
+      "Prepare operating procedures, training, handover records and periodic readiness reviews."
+    ],
+    "deliverables": [
+      "Preventive maintenance requirements and review record",
+      "Monitoring and escalation requirements and review record",
+      "Spares and lifecycle planning requirements and review record",
+      "Operational readiness requirements and review record",
+      "Agreed responsibility and acceptance matrix"
+    ],
+    "faqs": [
+      [
+        "How is preventive maintenance addressed?",
+        "Build asset registers and maintenance schedules based on manufacturer guidance and site conditions."
+      ],
+      [
+        "How is monitoring and escalation addressed?",
+        "Define alarm ownership, escalation procedures and incident documentation."
+      ],
+      [
+        "How is spares and lifecycle planning addressed?",
+        "Identify critical spares, replacement lead times and refresh dependencies."
+      ],
+      [
+        "How is operational readiness addressed?",
+        "Prepare operating procedures, training, handover records and periodic readiness reviews."
+      ],
+      [
+        "Can services be tailored to an existing facility?",
+        "Yes, subject to assessment, agreed scope and qualified delivery resources."
+      ]
+    ],
+    "decisions": [
+      [
+        "Preventive maintenance",
+        "Build asset registers and maintenance schedules based on manufacturer guidance and site conditions.",
+        "Documented requirements and stakeholder review."
+      ],
+      [
+        "Operational readiness",
+        "Prepare operating procedures, training, handover records and periodic readiness reviews.",
+        "Agreed acceptance criteria and review records."
+      ]
+    ],
+    "delivery": {
+      "title": "Operations & maintenance",
+      "scope": "Build asset registers and maintenance schedules based on manufacturer guidance and site conditions. Define alarm ownership, escalation procedures and incident documentation. Identify critical spares, replacement lead times and refresh dependencies. Prepare operating procedures, training, handover records and periodic readiness reviews.",
+      "evidence": "Requirements register, responsibility matrix and acceptance documentation."
+    }
   }
 ];
 if (typeof module !== 'undefined') module.exports = WINCOM_PAGES;

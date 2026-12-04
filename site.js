@@ -17,7 +17,7 @@
     tel: '+18884877801',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.6.0',
+    version: '4.7.0',
     build: '2026-12-04'
   };
 
@@ -128,7 +128,7 @@
       '<div><h4>Infrastructure</h4><ul>' + list('infrastructure') + '</ul></div>' +
       '<div><h4>Solutions</h4><ul>' + list('solutions') + '</ul></div>' +
       '<div><h4>Company</h4><ul>' + list('about') +
-      '<li><a href="' + href({ section: 'showcase' }) + '">Delivery capabilities</a></li><li><a href="' + href({ section: 'planner' }) + '">Capacity planner</a></li>' +
+      '<li><a href="'+(isGas()?SITE.domain+'/':'')+'capabilities.txt" download>Corporate capabilities brief</a></li><li><a href="' + href({ section: 'showcase' }) + '">Delivery capabilities</a></li><li><a href="' + href({ section: 'planner' }) + '">Capacity planner</a></li>' +
       '<li><a href="' + href({ section: 'contact' }) + '">Contact</a></li></ul></div>' +
       '</div><div class="foot-bottom"><span class="micro foot-legal"><span>© <span data-year>2026</span> WincomAI Datacenter. All rights reserved.</span><span class="build-stamp">Build v' + esc(SITE.version) + ' · ' + esc(SITE.build) + '</span></span>' +
       '<span class="micro">NVIDIA is a trademark of its respective owner; no affiliation is implied. Technical content is planning guidance, not confirmed deployed capacity.</span></div></div></footer>' +
@@ -195,7 +195,7 @@
     return esc(m.caption || '') + ' · Photo: ' + (m.credit ? esc(m.credit) + ' / ' : '') + '<a href="' + esc(m.page || 'https://www.pexels.com') + '" target="_blank" rel="noopener">Pexels</a>';
   }
   function pagePhoto(slug) {
-    var k = {'energy-cooling':'cooling','data-center-engineering':'facility','hyperscale-development':'construction','scalable-capacity':'construction','gpu-accelerated-computing':'px-racks-cables','high-performance-computing':'px-racks-hall','research-hpc':'px-corridor','secure-infrastructure':'px-patch-panel','enterprise-ai':'px-fiber-switch','ai-cloud-gpu-services':'px-fiber-panel','public-sector':'px-capitol','sovereign-ai':'px-circuit','fairfax-virginia':'px-capitol-panorama','dubai-uae':'px-dubai-skyline'}[slug];
+    var k = {'energy-cooling':'cooling','data-center-development':'construction','equipment-procurement':'facility','operations-maintenance':'cooling','data-center-engineering':'facility','hyperscale-development':'construction','scalable-capacity':'construction','gpu-accelerated-computing':'px-racks-cables','high-performance-computing':'px-racks-hall','research-hpc':'px-corridor','secure-infrastructure':'px-patch-panel','enterprise-ai':'px-fiber-switch','ai-cloud-gpu-services':'px-fiber-panel','public-sector':'px-capitol','sovereign-ai':'px-circuit','fairfax-virginia':'px-capitol-panorama','dubai-uae':'px-dubai-skyline'}[slug];
     return photoAvailable(k) ? k : undefined;
   }
   function photoGallery() {
@@ -204,12 +204,12 @@
     return '<section class="sec photo-gallery" id="gallery" aria-label="Infrastructure photography"><div class="wrap">' +
       '<div class="sec-head reveal"><div><span class="eyebrow">Infrastructure in focus</span><h2>Power, cooling, compute <span class="grad">and connectivity.</span></h2></div><p>Explore the physical infrastructure behind AI computing, from campus development and mechanical systems to network connectivity.</p></div>' +
       '<div class="gallery-grid">' + keys.map(function (k, i) {
-        return '<figure class="gallery-item reveal' + (i === 0 ? ' wide' : '') + '" style="--rd:' + (i * 0.05).toFixed(2) + 's">' + projectPhoto(k) + '<figcaption>' + photoCaption(k) + '</figcaption></figure>';
+        return '<figure class="gallery-item reveal' + (i === 0 ? ' wide' : '') + '" style="--rd:' + (i * 0.05).toFixed(2) + 's">' + '<a class="gallery-open" target="_blank" rel="noopener" aria-label="Open infrastructure photograph in new tab" href="'+esc((isGas()?SITE.domain+'/':'')+photoWebPath(k))+'">'+projectPhoto(k)+'</a>' + '<figcaption>' + photoCaption(k) + '</figcaption></figure>';
       }).join('') + '</div></div></section>';
   }
   function deliveryShowcase() {
-    var stages=[['01','Site & utility development','campus','Land screening, zoning, utility capacity, fiber routes, environmental constraints and phased campus planning.','Site feasibility, utility requirements and development schedule.','hyperscale-development'],['02','Facility design & construction','hall','Civil, structural, electrical and mechanical coordination; equipment packages, construction sequencing and quality oversight.','Basis of design, procurement scope and commissioning plan.','data-center-engineering'],['03','Power & thermal systems','cooling','Electrical distribution, UPS and backup power requirements; direct-to-chip liquid cooling, heat rejection and monitoring.','Power schedules, cooling requirements and integrated test criteria.','energy-cooling'],['04','GPU infrastructure integration','compute','Accelerator selection, rack integration, high-speed network fabric, storage, orchestration and workload validation.','Cluster architecture, equipment specifications and acceptance benchmarks.','gpu-accelerated-computing']];
-    return '<section class="sec delivery-showcase" id="showcase"><div class="wrap">'+sectionHead('01','Project delivery','From site selection to <span class="grad">operational readiness.</span>','A coordinated delivery framework for AI data center developments, from initial feasibility through facility and compute integration.')+'<div class="delivery-grid">'+stages.map(function(x){return  '<article class="delivery-card"><figure>'+ (x[2]==='compute'?(photoAvailable('px-racks-hall')?projectPhoto('px-racks-hall')+'<figcaption>'+photoCaption('px-racks-hall')+'</figcaption>':'<img src="'+(isGas()?SITE.domain+'/':'')+'visuals/compute.svg" alt="GPU integration engineering illustration" width="1200" height="680" loading="lazy"><figcaption>Engineering illustration</figcaption>'):projectPhoto({campus:'construction',hall:'facility',cooling:'cooling'}[x[2]])+'<figcaption>'+photoCaption({campus:'construction',hall:'facility',cooling:'cooling'}[x[2]])+'</figcaption>')+'</figure><div class="delivery-copy"><span class="eyebrow">'+x[0]+' / DELIVERY WORKSTREAM</span><h3>'+esc(x[1])+'</h3><p>'+esc(x[3])+'</p><p class="delivery-evidence"><strong>Delivery outputs</strong><br>'+esc(x[4])+'</p><a class="more" href="'+href({page:x[5]})+'">Explore services '+icon('right')+'</a></div></article>';}).join('')+'</div><div class="delivery-note"><h3>Commissioning & operational handover</h3><p>Define equipment inspections, integrated systems testing, workload acceptance, as-built documentation, training and operational readiness before handover. Construction and regulated engineering services are subject to agreed scope and qualified delivery partners.</p><a class="btn" href="'+href({section:'contact',interest:'hyperscale-development'})+'">Discuss a development project '+icon('arrow')+'</a></div><p class="micro">Project delivery responsibilities are established in the agreed scope of work.</p></div></section>';
+    var stages=[['01','Site & utility development','campus','Land screening, zoning, utility capacity, fiber routes, environmental constraints and phased campus planning.','Site feasibility, utility requirements and development schedule.','data-center-development'],['02','Facility design & construction','hall','Civil, structural, electrical and mechanical coordination; equipment packages, construction sequencing and quality oversight.','Basis of design, procurement scope and commissioning plan.','data-center-engineering'],['03','Power & thermal systems','cooling','Electrical distribution, UPS and backup power requirements; direct-to-chip liquid cooling, heat rejection and monitoring.','Power schedules, cooling requirements and integrated test criteria.','energy-cooling'],['04','GPU infrastructure integration','compute','Accelerator selection, rack integration, high-speed network fabric, storage, orchestration and workload validation.','Cluster architecture, equipment specifications and acceptance benchmarks.','gpu-accelerated-computing']];
+    return '<section class="sec delivery-showcase" id="showcase"><div class="wrap">'+sectionHead('01','Project delivery','From site selection to <span class="grad">operational readiness.</span>','A coordinated delivery framework for AI data center developments, from initial feasibility through facility and compute integration.')+'<div class="delivery-grid">'+stages.map(function(x){return  '<article class="delivery-card"><figure>'+ (x[2]==='compute'?(photoAvailable('px-racks-hall')?projectPhoto('px-racks-hall')+'<figcaption>'+photoCaption('px-racks-hall')+'</figcaption>':'<img src="'+(isGas()?SITE.domain+'/':'')+'visuals/compute.svg" alt="GPU integration engineering illustration" width="1200" height="680" loading="lazy"><figcaption>Engineering illustration</figcaption>'):projectPhoto({campus:'construction',hall:'facility',cooling:'cooling'}[x[2]])+'<figcaption>'+photoCaption({campus:'construction',hall:'facility',cooling:'cooling'}[x[2]])+'</figcaption>')+'</figure><div class="delivery-copy"><span class="eyebrow">'+x[0]+' / DELIVERY WORKSTREAM</span><h3>'+esc(x[1])+'</h3><p>'+esc(x[3])+'</p><p class="delivery-evidence"><strong>Delivery outputs</strong><br>'+esc(x[4])+'</p><a class="more" href="'+href({page:x[5]})+'">Explore services '+icon('right')+'</a></div></article>';}).join('')+'</div><div class="service-links">'+['data-center-development','equipment-procurement','operations-maintenance'].map(function(k){var p=BY_SLUG[k];return '<a class="card" href="'+href({page:k})+'"><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><span class="more">Explore services →</span></a>';}).join('')+'</div><div class="delivery-note"><h3>Commissioning & operational handover</h3><p>Define equipment inspections, integrated systems testing, workload acceptance, as-built documentation, training and operational readiness before handover. Construction and regulated engineering services are subject to agreed scope and qualified delivery partners.</p><a class="btn" href="'+href({section:'contact',interest:'hyperscale-development'})+'">Discuss a development project '+icon('arrow')+'</a></div><p class="micro">Project delivery responsibilities are established in the agreed scope of work.</p></div></section>';
   }
   function home() {
     var infra = PAGES.filter(function (p) { return p.group === 'infrastructure'; });
@@ -290,6 +290,9 @@
       '<div><label for="f_phone">Phone <em>(optional)</em></label><input id="f_phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>' +
       '<div><label for="f_interest">Area of interest</label><select id="f_interest" name="interest">' + interestOpts + '</select></div>' +
       '<div><label for="f_timeline">Timeline</label><select id="f_timeline" name="timeline"><option value="">Select…</option><option>Exploring</option><option>0–6 months</option><option>6–12 months</option><option>12+ months</option></select></div>' +
+      '<div><label for="f_location">Project location (optional)</label><input id="f_location" maxlength="160" placeholder="City, region or country"></div>' +
+      '<div><label for="f_capacity">Target IT capacity (optional)</label><input id="f_capacity" maxlength="80" placeholder="MW, kW or GPU count"></div>' +
+      '<div class="full"><label for="f_stage">Development stage</label><select id="f_stage"><option value="">Select…</option><option>Site selection</option><option>Feasibility</option><option>Design</option><option>Procurement</option><option>Construction</option><option>Operations</option></select></div>' +
       '<div class="full"><label for="f_message">Project requirements</label><textarea id="f_message" name="message" required maxlength="5000" placeholder="Workloads, scale, location preferences, timelines…"></textarea></div>' +
       '<div class="full estimate-pill" id="estPill"><span id="estText"></span><button type="button" id="estClear" aria-label="Remove planner estimate">×</button></div>' +
       '<div class="hp" aria-hidden="true"><label for="f_website">Website</label><input type="text" id="f_website" name="website" tabindex="-1" autocomplete="off"></div>' +
@@ -737,6 +740,9 @@
         estimate: ($('estPill').dataset.value || ''), website: $('f_website').value, consent: $('f_consent').checked,
         source: isGas() ? 'apps-script' : location.hostname || 'local', page: location.href.slice(0, 300)
       };
+      var context = [['Project location','f_location'],['Target IT capacity','f_capacity'],['Development stage','f_stage']].map(function(x){var v=$(x[1]).value.trim();return v?x[0]+': '+v:'';}).filter(Boolean).join('\n');
+      if(context) data.message=context+'\n\n'+data.message;
+      if(data.message.length>5000){n.className='notice err';n.textContent='Please shorten project requirements to fit the 5,000 character limit.';return;}
       var btn = $('submitBtn'); btn.disabled = true; btn.classList.add('busy');
       function done(res) {
         btn.disabled = false; btn.classList.remove('busy');
@@ -759,7 +765,7 @@
       } else {
         btn.disabled = false; btn.classList.remove('busy');
         n.className = 'notice ok';
-        n.innerHTML = '<strong>Inquiry prepared.</strong> Online delivery isn’t configured on this preview. Copy the text below and send it via LinkedIn or call ' + esc(SITE.phone) + '.<textarea readonly aria-label="Prepared inquiry">' + esc(draft(data)) + '</textarea>';
+        n.innerHTML = '<strong>Inquiry prepared.</strong> Online delivery isn’t configured for this website. Copy the text below and send it via LinkedIn or call ' + esc(SITE.phone) + '.<textarea readonly aria-label="Prepared inquiry">' + esc(draft(data)) + '</textarea>';
       }
     });
     applyInterest(E.interest || new URLSearchParams(location.search).get('interest'));

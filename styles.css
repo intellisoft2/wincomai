@@ -484,3 +484,6 @@ a.card:hover .card-photo img{transform:scale(1.04)}
 
 /* 4.6: stable photo gallery and keyboard focus */
 .gallery-item:focus-within{outline:2px solid #4be3ce;outline-offset:3px}.gallery-item img{object-position:center}.gallery-grid:has(.gallery-item:nth-child(3):last-child){grid-auto-rows:240px}.gallery-grid:has(.gallery-item:nth-child(3):last-child) .wide{grid-row:span 2}.delivery-card figure{min-width:0}.delivery-card img.project-photo{object-fit:cover}.studio-result{overflow-wrap:anywhere} @media(max-width:560px){.gallery-grid:has(.gallery-item:nth-child(3):last-child) .wide{grid-row:auto}}
+
+/* 4.7 commercial showcase */
+.service-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0}.service-links a{display:block;text-decoration:none;color:inherit;padding:24px}.service-links h3{margin-bottom:12px}.service-links p{margin-bottom:18px}.gallery-open{display:block;overflow:hidden}.gallery-open img{transition:transform .25s ease}.gallery-open:hover img{transform:scale(1.035)}.gallery-open:focus-visible{outline:3px solid #4be3ce;outline-offset:-4px}@media(max-width:760px){.service-links{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.gallery-open img{transition:none}}
