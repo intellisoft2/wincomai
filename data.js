@@ -1,4 +1,4 @@
-/* WincomAI site content — single source of truth for Apps Script and GitHub Pages builds. */
+/* WincomAI site content — shared source. */
 var WINCOM_PAGES = [
   {
     "n": 1,
@@ -36,7 +36,7 @@ var WINCOM_PAGES = [
       "Inference",
       "Multi-GPU fabric"
     ],
-    "overview": "Accelerated computing is no longer a single server decision. Model size, precision, interconnect bandwidth, storage throughput and the facility's power and cooling envelope all constrain one another. WincomAI helps teams translate workload goals — tokens per second, time-to-train, concurrent users — into balanced GPU cluster architectures that can be procured, hosted and operated with confidence.",
+    "overview": "Accelerated computing is no longer a single server decision. Model size, precision, interconnect bandwidth, storage throughput and the facility's power and cooling envelope all constrain one another. WincomAI helps teams translate workload goals — tokens per second, time-to-train, concurrent users — into balanced GPU cluster architectures that can be procured, hosted and operated with confidence. Delivery scope is established through a project-specific agreement, with responsibilities for design, procurement, construction and acceptance explicitly assigned.",
     "considerations": [
       [
         "Workload profile",
@@ -119,7 +119,12 @@ var WINCOM_PAGES = [
         "Agree measurable success criteria, responsibilities and operational boundaries before implementation.",
         "Signed acceptance plan, evidence owners and unresolved risk register."
       ]
-    ]
+    ],
+    "delivery": {
+      "title": "GPU cluster integration",
+      "scope": "Accelerator selection, node configuration, fabric design, storage integration and workload acceptance.",
+      "evidence": "Validated bill of materials, topology and benchmark acceptance criteria."
+    }
   },
   {
     "n": 2,
@@ -157,7 +162,7 @@ var WINCOM_PAGES = [
       "Mechanical",
       "Commissioning"
     ],
-    "overview": "AI-ready facilities are engineered from the outside in: utility capacity and electrical topology set what is possible, cooling design sets how densely it can be used, and commissioning proves it works. WincomAI supports owners and developers through requirements, design review and readiness planning for facilities built around high-density compute.",
+    "overview": "AI-ready facilities are engineered from the outside in: utility capacity and electrical topology set what is possible, cooling design sets how densely it can be used, and commissioning proves it works. WincomAI supports owners and developers through requirements, design review and readiness planning for facilities built around high-density compute. Delivery scope is established through a project-specific agreement, with responsibilities for design, procurement, construction and acceptance explicitly assigned.",
     "considerations": [
       [
         "Utility capacity",
@@ -240,7 +245,12 @@ var WINCOM_PAGES = [
         "Agree measurable success criteria, responsibilities and operational boundaries before implementation.",
         "Signed acceptance plan, evidence owners and unresolved risk register."
       ]
-    ]
+    ],
+    "delivery": {
+      "title": "Data center design & construction coordination",
+      "scope": "Site due diligence, utility interface, civil and structural coordination, electrical and mechanical design, construction sequencing and commissioning.",
+      "evidence": "Basis of design, scope packages, procurement schedule and integrated test requirements."
+    }
   },
   {
     "n": 3,
@@ -278,7 +288,7 @@ var WINCOM_PAGES = [
       "Low-latency interconnect",
       "Parallel storage"
     ],
-    "overview": "HPC environments succeed when compute, interconnect, storage and scheduling are designed as one system. Simulation, modelling and data-intensive research place tight demands on latency and parallel I/O. WincomAI helps plan clusters that match application behaviour, user communities and long-term growth.",
+    "overview": "HPC environments succeed when compute, interconnect, storage and scheduling are designed as one system. Simulation, modelling and data-intensive research place tight demands on latency and parallel I/O. WincomAI helps plan clusters that match application behaviour, user communities and long-term growth. Delivery scope is established through a project-specific agreement, with responsibilities for design, procurement, construction and acceptance explicitly assigned.",
     "considerations": [
       [
         "Application scaling",
@@ -361,7 +371,12 @@ var WINCOM_PAGES = [
         "Agree measurable success criteria, responsibilities and operational boundaries before implementation.",
         "Signed acceptance plan, evidence owners and unresolved risk register."
       ]
-    ]
+    ],
+    "delivery": {
+      "title": "HPC systems integration",
+      "scope": "Compute partitions, parallel storage, scheduler integration and application performance validation.",
+      "evidence": "System configuration and application acceptance plan."
+    }
   },
   {
     "n": 4,
@@ -399,7 +414,7 @@ var WINCOM_PAGES = [
       "Direct-to-chip",
       "Thermal design"
     ],
-    "overview": "Energy is now the defining constraint on AI infrastructure. Every watt delivered to a GPU must be supplied, conditioned and removed as heat. WincomAI helps organisations compare cooling approaches, model efficiency and plan power strategies that support high-density compute while managing cost and environmental impact.",
+    "overview": "Energy is now the defining constraint on AI infrastructure. Every watt delivered to a GPU must be supplied, conditioned and removed as heat. WincomAI helps organisations compare cooling approaches, model efficiency and plan power strategies that support high-density compute while managing cost and environmental impact. Delivery scope is established through a project-specific agreement, with responsibilities for design, procurement, construction and acceptance explicitly assigned.",
     "considerations": [
       [
         "Power usage effectiveness",
@@ -482,7 +497,12 @@ var WINCOM_PAGES = [
         "Agree measurable success criteria, responsibilities and operational boundaries before implementation.",
         "Signed acceptance plan, evidence owners and unresolved risk register."
       ]
-    ]
+    ],
+    "delivery": {
+      "title": "Electrical & mechanical infrastructure",
+      "scope": "Utility capacity, UPS architecture, backup generation, cooling distribution and thermal monitoring.",
+      "evidence": "Power and cooling schedules, equipment requirements and test criteria."
+    }
   },
   {
     "n": 5,
@@ -520,7 +540,7 @@ var WINCOM_PAGES = [
       "Physical security",
       "Resilience"
     ],
-    "overview": "Security for AI infrastructure spans physical sites, networks, identities, data and the models themselves. A single weak layer can expose valuable data and intellectual property. WincomAI plans layered controls aligned to your risk profile and the frameworks your organisation must meet.",
+    "overview": "Security for AI infrastructure spans physical sites, networks, identities, data and the models themselves. A single weak layer can expose valuable data and intellectual property. WincomAI plans layered controls aligned to your risk profile and the frameworks your organisation must meet. Delivery scope is established through a project-specific agreement, with responsibilities for design, procurement, construction and acceptance explicitly assigned.",
     "considerations": [
       [
         "Physical security",
@@ -603,7 +623,12 @@ var WINCOM_PAGES = [
         "Agree measurable success criteria, responsibilities and operational boundaries before implementation.",
         "Signed acceptance plan, evidence owners and unresolved risk register."
       ]
-    ]
+    ],
+    "delivery": {
+      "title": "Security & resilience engineering",
+      "scope": "Physical access zoning, network segmentation, monitoring and recovery requirements.",
+      "evidence": "Security responsibility matrix and resilience verification plan."
+    }
   },
   {
     "n": 6,
@@ -641,7 +666,7 @@ var WINCOM_PAGES = [
       "Forecasting",
       "Phased growth"
     ],
-    "overview": "AI demand rarely grows in a straight line. Building everything up front strands capital; building too little stalls programmes. WincomAI helps plan modular capacity — power, cooling, compute and network — that can expand in predictable blocks as demand is proven.",
+    "overview": "AI demand rarely grows in a straight line. Building everything up front strands capital; building too little stalls programmes. WincomAI helps plan modular capacity — power, cooling, compute and network — that can expand in predictable blocks as demand is proven. Delivery scope is established through a project-specific agreement, with responsibilities for design, procurement, construction and acceptance explicitly assigned.",
     "considerations": [
       [
         "Demand forecast",
@@ -724,7 +749,12 @@ var WINCOM_PAGES = [
         "Agree measurable success criteria, responsibilities and operational boundaries before implementation.",
         "Signed acceptance plan, evidence owners and unresolved risk register."
       ]
-    ]
+    ],
+    "delivery": {
+      "title": "Modular expansion",
+      "scope": "Capacity blocks, reserved utility pathways, procurement dependencies and expansion sequencing.",
+      "evidence": "Capacity roadmap and phased implementation schedule."
+    }
   },
   {
     "n": 7,
@@ -762,7 +792,7 @@ var WINCOM_PAGES = [
       "Fine-tuning",
       "Model governance"
     ],
-    "overview": "Enterprise AI succeeds when infrastructure, data and governance are planned together. Many organisations have promising pilots but struggle to run them reliably and securely at scale. WincomAI helps define the platform — compute, data access, model operations and controls — that moves AI from experiments into dependable business services.",
+    "overview": "Enterprise AI succeeds when infrastructure, data and governance are planned together. Many organisations have promising pilots but struggle to run them reliably and securely at scale. WincomAI helps define the platform — compute, data access, model operations and controls — that moves AI from experiments into dependable business services. Delivery scope is established through a project-specific agreement, with responsibilities for design, procurement, construction and acceptance explicitly assigned.",
     "considerations": [
       [
         "Use-case portfolio",
@@ -845,7 +875,12 @@ var WINCOM_PAGES = [
         "Agree measurable success criteria, responsibilities and operational boundaries before implementation.",
         "Signed acceptance plan, evidence owners and unresolved risk register."
       ]
-    ]
+    ],
+    "delivery": {
+      "title": "Enterprise AI deployment",
+      "scope": "Private AI environments, model serving, data integration and operational governance.",
+      "evidence": "Deployment architecture and workload acceptance criteria."
+    }
   },
   {
     "n": 8,
@@ -883,7 +918,7 @@ var WINCOM_PAGES = [
       "Private cloud",
       "Metering"
     ],
-    "overview": "Not every organisation wants to own GPU hardware, and not every workload belongs in a public cloud. Dedicated and private GPU cloud models sit in between, offering reserved performance with managed operations. WincomAI helps define the service model, consumption terms and operating responsibilities that fit your workloads.",
+    "overview": "Not every organisation wants to own GPU hardware, and not every workload belongs in a public cloud. Dedicated and private GPU cloud models sit in between, offering reserved performance with managed operations. WincomAI helps define the service model, consumption terms and operating responsibilities that fit your workloads. Delivery scope is established through a project-specific agreement, with responsibilities for design, procurement, construction and acceptance explicitly assigned.",
     "considerations": [
       [
         "Dedicated vs shared",
@@ -966,7 +1001,12 @@ var WINCOM_PAGES = [
         "Agree measurable success criteria, responsibilities and operational boundaries before implementation.",
         "Signed acceptance plan, evidence owners and unresolved risk register."
       ]
-    ]
+    ],
+    "delivery": {
+      "title": "Dedicated GPU infrastructure",
+      "scope": "Dedicated cluster requirements, hosting options, connectivity and operational responsibility.",
+      "evidence": "Service scope, capacity requirements and acceptance plan."
+    }
   },
   {
     "n": 9,
@@ -1004,7 +1044,7 @@ var WINCOM_PAGES = [
       "Key custody",
       "Local hosting"
     ],
-    "overview": "Sovereign AI keeps sensitive data, models and operations under national or organisational jurisdiction. For governments, regulated industries and strategic enterprises, where AI runs and who can access it are as important as performance. WincomAI helps plan in-country infrastructure, key custody and operating models that meet residency and control requirements.",
+    "overview": "Sovereign AI keeps sensitive data, models and operations under national or organisational jurisdiction. For governments, regulated industries and strategic enterprises, where AI runs and who can access it are as important as performance. WincomAI helps plan in-country infrastructure, key custody and operating models that meet residency and control requirements. Delivery scope is established through a project-specific agreement, with responsibilities for design, procurement, construction and acceptance explicitly assigned.",
     "considerations": [
       [
         "Data residency",
@@ -1087,7 +1127,12 @@ var WINCOM_PAGES = [
         "Agree measurable success criteria, responsibilities and operational boundaries before implementation.",
         "Signed acceptance plan, evidence owners and unresolved risk register."
       ]
-    ]
+    ],
+    "delivery": {
+      "title": "Sovereign infrastructure",
+      "scope": "Jurisdictional requirements, local hosting, access governance and operating boundaries.",
+      "evidence": "Residency requirements and responsibility matrix."
+    }
   },
   {
     "n": 10,
@@ -1125,7 +1170,7 @@ var WINCOM_PAGES = [
       "Shared scheduling",
       "Reproducibility"
     ],
-    "overview": "Research computing serves many users with very different needs on shared, finite resources. Universities and labs need platforms that are fair, reproducible, secure and sustainable to fund. WincomAI helps institutions plan shared HPC and AI environments that support both traditional research computing and modern AI.",
+    "overview": "Research computing serves many users with very different needs on shared, finite resources. Universities and labs need platforms that are fair, reproducible, secure and sustainable to fund. WincomAI helps institutions plan shared HPC and AI environments that support both traditional research computing and modern AI. Delivery scope is established through a project-specific agreement, with responsibilities for design, procurement, construction and acceptance explicitly assigned.",
     "considerations": [
       [
         "User community",
@@ -1208,7 +1253,12 @@ var WINCOM_PAGES = [
         "Agree measurable success criteria, responsibilities and operational boundaries before implementation.",
         "Signed acceptance plan, evidence owners and unresolved risk register."
       ]
-    ]
+    ],
+    "delivery": {
+      "title": "Research infrastructure",
+      "scope": "Shared research compute, allocation policies, storage and scientific application onboarding.",
+      "evidence": "Research platform requirements and validation plan."
+    }
   },
   {
     "n": 11,
@@ -1246,7 +1296,7 @@ var WINCOM_PAGES = [
       "Utility capacity",
       "Capital partners"
     ],
-    "overview": "Large-scale data center campuses are long-horizon programmes shaped by land, power, permitting, capital and demand. Decisions made at feasibility stage lock in decades of capability. WincomAI supports developers and investors with technical feasibility, phasing and partner coordination for large AI-ready campuses.",
+    "overview": "Large-scale data center campuses are long-horizon programmes shaped by land, power, permitting, capital and demand. Decisions made at feasibility stage lock in decades of capability. WincomAI supports developers and investors with technical feasibility, phasing and partner coordination for large AI-ready campuses. Delivery scope is established through a project-specific agreement, with responsibilities for design, procurement, construction and acceptance explicitly assigned.",
     "considerations": [
       [
         "Power availability",
@@ -1289,13 +1339,13 @@ var WINCOM_PAGES = [
     ],
     "phases": [
       "Screen sites for power, land, fiber, water and permitting.",
-      "Develop master plan, phasing and technical concept.",
+      "Develop master plan, phasing and technical design.",
       "Validate with utility studies, risk analysis and partner input.",
       "Coordinate phased delivery with capital and construction partners."
     ],
     "deliverables": [
       "Site screening and feasibility assessment",
-      "Campus master plan concept",
+      "Campus master plan",
       "Utility and connectivity strategy",
       "Phasing and capital schedule",
       "Risk register and partner plan"
@@ -1329,7 +1379,12 @@ var WINCOM_PAGES = [
         "Agree measurable success criteria, responsibilities and operational boundaries before implementation.",
         "Signed acceptance plan, evidence owners and unresolved risk register."
       ]
-    ]
+    ],
+    "delivery": {
+      "title": "Hyperscale campus development",
+      "scope": "Land and utility diligence, campus phasing, civil works, equipment procurement and commissioning coordination.",
+      "evidence": "Development schedule, capital scope and delivery risk register."
+    }
   },
   {
     "n": 12,
@@ -1367,7 +1422,7 @@ var WINCOM_PAGES = [
       "Continuity",
       "Acquisition"
     ],
-    "overview": "Government and public institutions need AI and digital infrastructure that is secure, accountable, resilient and procured transparently. Mission requirements, compliance obligations and budget cycles all shape what is achievable. WincomAI helps public-sector teams plan infrastructure for mission workloads within those constraints.",
+    "overview": "Government and public institutions need AI and digital infrastructure that is secure, accountable, resilient and procured transparently. Mission requirements, compliance obligations and budget cycles all shape what is achievable. WincomAI helps public-sector teams plan infrastructure for mission workloads within those constraints. Delivery scope is established through a project-specific agreement, with responsibilities for design, procurement, construction and acceptance explicitly assigned.",
     "considerations": [
       [
         "Security requirements",
@@ -1416,7 +1471,7 @@ var WINCOM_PAGES = [
     ],
     "deliverables": [
       "Mission requirements and constraints summary",
-      "Compliant reference architecture",
+      "Reference architecture mapped to applicable requirements",
       "Control mapping to applicable frameworks",
       "Acquisition-ready requirements input",
       "Implementation and continuity plan"
@@ -1450,7 +1505,12 @@ var WINCOM_PAGES = [
         "Agree measurable success criteria, responsibilities and operational boundaries before implementation.",
         "Signed acceptance plan, evidence owners and unresolved risk register."
       ]
-    ]
+    ],
+    "delivery": {
+      "title": "Public sector infrastructure",
+      "scope": "Mission requirements, acquisition support, security control mapping and continuity planning.",
+      "evidence": "Requirements traceability and acceptance evidence plan."
+    }
   },
   {
     "n": 13,
@@ -1489,7 +1549,7 @@ var WINCOM_PAGES = [
       "North America"
     ],
     "short": "Fairfax, VA",
-    "overview": "WincomAI's headquarters in Fairfax, Virginia places the team in one of the world's most significant data center regions and close to Washington, D.C. That proximity supports engagements with federal agencies, enterprises and infrastructure partners across North America.",
+    "overview": "WincomAI's headquarters in Fairfax, Virginia places the team in one of the world's most significant data center regions and close to Washington, D.C. That proximity supports engagements with federal agencies, enterprises and infrastructure partners across North America. Delivery scope is established through a project-specific agreement, with responsibilities for design, procurement, construction and acceptance explicitly assigned.",
     "considerations": [
       [
         "Regional market",
@@ -1572,7 +1632,12 @@ var WINCOM_PAGES = [
         "Agree measurable success criteria, responsibilities and operational boundaries before implementation.",
         "Signed acceptance plan, evidence owners and unresolved risk register."
       ]
-    ]
+    ],
+    "delivery": {
+      "title": "North American project engagement",
+      "scope": "Coordinate project requirements, site evaluation and delivery partner discussions from Fairfax.",
+      "evidence": "Regional engagement scope and project action plan."
+    }
   },
   {
     "n": 14,
@@ -1611,7 +1676,7 @@ var WINCOM_PAGES = [
       "Partnerships"
     ],
     "short": "Dubai, UAE",
-    "overview": "WincomAI's Dubai presence supports organisations across the UAE and wider Middle East, where national AI strategies and digital transformation are driving demand for advanced infrastructure. The regional team helps clients plan AI and data center capacity that respects local requirements and builds strong local partnerships.",
+    "overview": "WincomAI's Dubai presence supports organisations across the UAE and wider Middle East, where national AI strategies and digital transformation are driving demand for advanced infrastructure. The regional team helps clients plan AI and data center capacity that respects local requirements and builds strong local partnerships. Delivery scope is established through a project-specific agreement, with responsibilities for design, procurement, construction and acceptance explicitly assigned.",
     "considerations": [
       [
         "National strategies",
@@ -1694,7 +1759,12 @@ var WINCOM_PAGES = [
         "Agree measurable success criteria, responsibilities and operational boundaries before implementation.",
         "Signed acceptance plan, evidence owners and unresolved risk register."
       ]
-    ]
+    ],
+    "delivery": {
+      "title": "Middle East project engagement",
+      "scope": "Coordinate regional requirements, climate-specific engineering and local delivery partner discussions.",
+      "evidence": "Regional constraints and delivery responsibility plan."
+    }
   }
 ];
 if (typeof module !== 'undefined') module.exports = WINCOM_PAGES;
