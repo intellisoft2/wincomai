@@ -15,9 +15,10 @@
     domain: 'https://wincom.intellisoft-tech.com',
     phone: '+1 (888) 487-7801',
     tel: '+18884877801',
+    email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.11.0',
+    version: '4.12.0',
     build: '2026-12-04'
   };
 
@@ -102,6 +103,13 @@
     return '<a class="' + (cls || '') + '" href="tel:' + SITE.tel + '"' + (isGas() ? ' target="_top"' : '') + '>' + inner + '</a>';
   }
 
+  function emailLink(cls, inner) {
+    return '<a class="' + (cls || '') + '" href="mailto:' + esc(SITE.email) + '">' + (inner || esc(SITE.email)) + '</a>';
+  }
+  function inquiryFallback(d) {
+    return '<p>' + emailLink('btn-ghost', 'Email WincomAI') + '</p><textarea readonly aria-label="Prepared inquiry">' + esc(draft(d)) + '</textarea>';
+  }
+
   /* ---------------- Shared chrome ---------------- */
   function header() {
     var items = [['infrastructure', 'Infrastructure'], ['solutions', 'Solutions'], ['technology', 'Technology'], ['showcase', 'Delivery'], ['engineering', 'Resources'], ['about', 'About']];
@@ -124,7 +132,7 @@
     return '<footer class="site-footer"><div class="wrap"><div class="foot-grid">' +
       '<div><a class="brand" href="' + href({ page: 'home' }) + '">' + LOGO.replace(/\blg\b/g, 'lg-footer') + '<span>WINCOM<b>AI</b><small>DATACENTER</small></span></a>' +
       '<p>Engineering the foundation of artificial intelligence — from silicon to facility.</p>' +
-      '<div class="tags">' + telLink('tag', esc(SITE.phone)) + ext(SITE.linkedin, 'LinkedIn', 'tag') + '</div></div>' +
+      '<div class="tags">' + telLink('tag', esc(SITE.phone)) + emailLink('tag') + ext(SITE.linkedin, 'LinkedIn', 'tag') + '</div></div>' +
       '<div><h4>Infrastructure</h4><ul>' + list('infrastructure') + '</ul></div>' +
       '<div><h4>Solutions</h4><ul>' + list('solutions') + '</ul></div>' +
       '<div><h4>Company</h4><ul>' + list('about') +
@@ -280,6 +288,7 @@
       sectionHead('10', 'Contact', 'Let’s engineer <span class="grad">what’s next.</span>', 'Tell us about your infrastructure requirements. A member of our team will follow up.') +
       '<div class="contact"><div class="contact-info reveal">' +
       telLink('info-row', '<span class="icon">' + icon('phone') + '</span><span><small>Call</small>' + esc(SITE.phone) + '</span>') +
+      emailLink('info-row', '<span class="icon" aria-hidden="true">@</span><span><small>Email</small>' + esc(SITE.email) + '</span>') +
       ext(SITE.linkedin, '', 'info-row', '<span class="icon">' + icon('linkedin') + '</span><span><small>Connect</small>WincomAI on LinkedIn</span>') +
       '<div class="info-row"><span class="icon">' + icon('pin') + '</span><span><small>Locations</small>Fairfax, Virginia · Dubai, UAE</span></div>' +
       '<p class="micro" style="margin-top:8px">We use your details only to respond to this inquiry.</p></div>' +
@@ -352,7 +361,7 @@
     var slots=Math.ceil(racks*(1+spare/100));
     return {endpoints:endpoints,rails:rails,leafPerRail:leaves,spinePerRail:spines,leafTotal:leaves*rails,spineTotal:spines*rails,hostLinks:endpoints*rails,uplinkLinks:leaves*up*rails,oversubscription:down/up,portGbps:speed,racks:racks,slots:slots,rows:Math.ceil(slots/row),perRow:row};
   }
-  function gpu410Html(){return '<section class="sec band" id="gpu-design"><div class="wrap"><span class="eyebrow">DESIGN LAB / 4.10</span><h2>AI factory design workspace</h2><p>Compare reference accelerators, plan independent fabric rails and arrange compute racks. All outputs are preliminary and require OEM and engineering validation.</p><div class="card"><h3>Accelerator comparison</h3><label>Metric <select id="gpu410metric"><option value="3">Memory (GB)</option><option value="5">Bandwidth (TB/s)</option><option value="6">Planning power (W)</option></select></label><div id="gpu410chart" aria-live="polite"></div></div><div class="card"><h3>Network topology and data hall</h3><form id="gpu410form"><div class="gpu49-fields">'+[['endpoints','Endpoints per rail',128],['ports','Switch ports',64],['down','Host ports per leaf',32],['rails','Independent rails',2],['speed','Link speed (Gb/s)',400],['racks','Compute racks',32],['row','Rack positions per row',8],['spare','Reserved capacity (%)',20]].map(function(f){return '<label>'+f[1]+'<input required type="number" min="0" step="1" name="'+f[0]+'" value="'+f[2]+'"></label>';}).join('')+'</div><div class="actions"><button class="btn" type="submit">Update design</button><button type="button" class="btn-ghost" id="gpu410json">Export design JSON</button><button type="button" class="btn-ghost" id="gpu410print">Print / Save PDF</button></div></form><p id="gpu410error" role="alert"></p><div id="gpu410result" aria-live="polite"></div><p class="micro">Uplinks may be parallel links; counts are aggregate port-capacity lower bounds, not a validated port map or redundancy design. Rack rows exclude aisles, service racks, egress and mechanical clearance. No redundancy or availability certification.</p></div><div class="card"><h3>Equipment sourcing checklist</h3><p>Request exact SKU, server compatibility, lead time, warranty, support terms, rack power, coolant specifications, optics and acceptance criteria. Manufacturer names identify technology options, not partnerships.</p><p>'+ext('https://www.nvidia.com/en-us/data-center/','NVIDIA product references','more')+' · '+ext('https://www.amd.com/en/products/accelerators/instinct.html','AMD Instinct references','more')+' · '+ext('https://mlcommons.org/benchmarks/','MLCommons benchmark results','more')+'</p></div></div></section>';}
+  function gpu410Html(){return '<section class="sec band" id="gpu-design"><div class="wrap"><span class="eyebrow">DESIGN LAB / AI FACTORY</span><h2>AI factory design workspace</h2><p>Compare reference accelerators, plan independent fabric rails and arrange compute racks. All outputs are preliminary and require OEM and engineering validation.</p><div class="card"><h3>Accelerator comparison</h3><label>Metric <select id="gpu410metric"><option value="3">Memory (GB)</option><option value="5">Bandwidth (TB/s)</option><option value="6">Planning power (W)</option></select></label><div id="gpu410chart" aria-live="polite"></div></div><div class="card"><h3>Network topology and data hall</h3><form id="gpu410form"><div class="gpu49-fields">'+[['endpoints','Endpoints per rail',128],['ports','Switch ports',64],['down','Host ports per leaf',32],['rails','Independent rails',2],['speed','Link speed (Gb/s)',400],['racks','Compute racks',32],['row','Rack positions per row',8],['spare','Reserved capacity (%)',20]].map(function(f){return '<label>'+f[1]+'<input required type="number" min="0" step="1" name="'+f[0]+'" value="'+f[2]+'"></label>';}).join('')+'</div><div class="actions"><button class="btn" type="submit">Update design</button><button type="button" class="btn-ghost" id="gpu410json">Export design JSON</button><button type="button" class="btn-ghost" id="gpu410print">Print / Save PDF</button></div></form><p id="gpu410error" role="alert"></p><div id="gpu410result" aria-live="polite"></div><p class="micro">Uplinks may be parallel links; counts are aggregate port-capacity lower bounds, not a validated port map or redundancy design. Rack rows exclude aisles, service racks, egress and mechanical clearance. No redundancy or availability certification.</p></div><div class="card"><h3>Equipment sourcing checklist</h3><p>Request exact SKU, server compatibility, lead time, warranty, support terms, rack power, coolant specifications, optics and acceptance criteria. Manufacturer names identify technology options, not partnerships.</p><p>'+ext('https://www.nvidia.com/en-us/data-center/','NVIDIA product references','more')+' · '+ext('https://www.amd.com/en/products/accelerators/instinct.html','AMD Instinct references','more')+' · '+ext('https://mlcommons.org/benchmarks/','MLCommons benchmark results','more')+'</p></div></div></section>';}
   function initGpu410(){var f=$('gpu410form');if(!f)return;var out=$('gpu410result'),err=$('gpu410error'),r;
     function chart(){var k=Number($('gpu410metric').value),max=Math.max.apply(null,GPU49.map(function(g){return g[k]||0;}));$('gpu410chart').innerHTML=GPU49.map(function(g){return '<div class="gpu410-bar"><a href="'+href({page:gpuSlug(g)})+'">'+esc(g[1]+' '+g[0])+'</a><div><i style="width:'+((g[k]||0)/max*100)+'%"></i></div><b>'+esc(g[k]==null?'Not listed':String(g[k]))+'</b></div>';}).join('');}
     function calculate(){try{var x={};new FormData(f).forEach(function(v,k){x[k]=v;});r=gpu410Model(x);err.textContent='';var blocks=function(n,label){return Array.from({length:Math.min(n,16)},function(_,i){return '<span>'+label+' '+(i+1)+'</span>';}).join('')+(n>16?'<span>+'+(n-16)+' more</span>':'');};out.innerHTML='<h3>Preliminary design assessment</h3><dl class="gpu49-results">'+Object.keys(r).map(function(k){return '<div><dt>'+esc(k.replace(/([a-z])([A-Z])/g,'$1 $2'))+'</dt><dd>'+Number(r[k]).toLocaleString('en-US',{maximumFractionDigits:2})+'</dd></div>';}).join('')+'</dl><h4>Fabric per rail (schematic tiers)</h4><div class="gpu410-tier">'+blocks(r.spinePerRail,'Spine')+'</div><div class="gpu410-connector">↕ Uplink fabric ↕</div><div class="gpu410-tier">'+blocks(r.leafPerRail,'Leaf')+'</div><div class="gpu410-connector">↕ Host links ↕</div><div class="gpu410-tier">'+blocks(r.endpoints,'Host')+'</div><h4>Data hall rack positions (first 160)</h4><div class="gpu410-hall" style="grid-template-columns:repeat('+Math.min(r.perRow,40)+',minmax(0,1fr))">'+Array.from({length:Math.min(r.slots,160)},function(_,i){return '<span class="'+(i<r.racks?'occupied':'reserved')+'" title="'+(i<r.racks?'Compute':'Reserved')+' position '+(i+1)+'">'+(i+1)+'</span>';}).join('')+'</div><p>Filled = compute; dashed = reserved. '+r.slots+' total positions.</p>';return true;}catch(e){r=null;out.textContent='';err.textContent=e.message;return false;}}
@@ -775,14 +784,14 @@
     try { var gpuDraft=sessionStorage.getItem('wincom-gpu49-inquiry'); if(gpuDraft){$('f_message').value='GPU infrastructure assessment (preliminary):\n'+gpuDraft;sessionStorage.removeItem('wincom-gpu49-inquiry');} } catch(e) {}
     var mode = $('formMode'), E = env();
     var live = isGas() || !!E.endpoint;
-    mode.textContent = live ? 'Encrypted in transit · Submit your project requirements' : 'Online inquiry delivery is not configured. Copy your requirements and contact us directly.';
+    mode.textContent = live ? 'Encrypted in transit · Submit your project requirements' : 'Online inquiry delivery is not configured. Prepare your requirements and email our team directly.';
     on($('estClear'), 'click', function () { setEstimate(''); });
     var clearInvalid = function (e) { var t = e.target; if (t.getAttribute && t.getAttribute('aria-invalid') === 'true' && t.checkValidity()) t.setAttribute('aria-invalid', 'false'); };
     on(f, 'input', clearInvalid); on(f, 'change', clearInvalid);
     on(f, 'submit', function (e) {
       e.preventDefault();
       var n = $('formNotice'); n.className = 'notice'; n.innerHTML = '';
-      var bad = Array.prototype.filter.call(f.querySelectorAll('[required]'), function (x) { x.setAttribute('aria-invalid', !x.checkValidity()); return !x.checkValidity(); });
+      var bad = Array.prototype.filter.call(f.querySelectorAll('input, select, textarea'), function (x) { x.setAttribute('aria-invalid', !x.checkValidity()); return !x.checkValidity(); });
       if (bad.length) { n.className = 'notice err'; n.textContent = 'Please complete the highlighted fields' + (!$('f_consent').checked ? ' and confirm consent' : '') + '.'; bad[0].focus(); return; }
       var data = {
         name: $('f_name').value.trim(), email: $('f_email').value.trim(), company: $('f_company').value.trim(), phone: $('f_phone').value.trim(),
@@ -790,6 +799,7 @@
         estimate: ($('estPill').dataset.value || ''), website: $('f_website').value, consent: $('f_consent').checked,
         source: isGas() ? 'apps-script' : location.hostname || 'local', page: location.href.slice(0, 300)
       };
+      if(!data.name || data.message.length<5){n.className='notice err';n.textContent='Enter your name and at least five characters describing your project.';return;}
       var context = [['Project location','f_location'],['Target IT capacity','f_capacity'],['Development stage','f_stage']].map(function(x){var v=$(x[1]).value.trim();return v?x[0]+': '+v:'';}).filter(Boolean).join('\n');
       if(context) data.message=context+'\n\n'+data.message;
       if(data.message.length>5000){n.className='notice err';n.textContent='Please shorten project requirements to fit the 5,000 character limit.';return;}
@@ -805,7 +815,7 @@
       function fail(msg) {
         btn.disabled = false; btn.classList.remove('busy');
         n.className = 'notice err';
-        n.innerHTML = esc(msg || 'We couldn’t send your inquiry right now.') + ' You can copy it below and send it via LinkedIn or call ' + esc(SITE.phone) + '.<textarea readonly aria-label="Prepared inquiry">' + esc(draft(data)) + '</textarea>';
+        n.innerHTML = esc(msg || 'We couldn’t send your inquiry right now.') + ' Copy your prepared inquiry below and email us or call ' + esc(SITE.phone) + '.' + inquiryFallback(data);
       }
       if (isGas() && root.google && google.script && google.script.run) {
         google.script.run.withSuccessHandler(done).withFailureHandler(function (err) { fail(err && err.message); }).submitInquiry(data);
@@ -815,7 +825,7 @@
       } else {
         btn.disabled = false; btn.classList.remove('busy');
         n.className = 'notice ok';
-        n.innerHTML = '<strong>Inquiry prepared.</strong> Online delivery isn’t configured for this website. Copy the text below and send it via LinkedIn or call ' + esc(SITE.phone) + '.<textarea readonly aria-label="Prepared inquiry">' + esc(draft(data)) + '</textarea>';
+        n.innerHTML = '<strong>Inquiry prepared.</strong> Online delivery isn’t configured for this website. Copy the text below and email us or call ' + esc(SITE.phone) + '.' + inquiryFallback(data);
       }
     });
     applyInterest(E.interest || new URLSearchParams(location.search).get('interest'));
