@@ -808,3 +808,26 @@ a.card[data-tone] .more{color:var(--tone)}
 /* 4.20 — eight primary links: keep the desktop nav on one row down to the mobile breakpoint */
 @media (max-width:1400px) and (min-width:1081px){.nav{gap:0}.nav a{padding-inline:8px;font-size:13.5px}.nav .btn{margin-left:6px;padding:10px 14px}}
 @media (max-width:1240px) and (min-width:1081px){.nav a{padding-inline:6px;font-size:13px}.site-header .brand-endorsement{display:none}}
+/* 4.21 — frontier prototypes: tactical, floating, orbital */
+.pv .water{fill:#0b2433;stroke:#71d9ff40;stroke-width:1}
+.pv .k-quay .t{fill:#262d35;stroke:#ffffff22}.pv .k-quay .l{fill:#171c22;stroke:#ffffff18}.pv .k-quay .r{fill:#1e242b;stroke:#ffffff18}
+.pv .k-hull .t{fill:#1d2630;stroke:#71d9ff66}.pv .k-hull .l{fill:#0d1318;stroke:#71d9ff40}.pv .k-hull .r{fill:#131a21;stroke:#71d9ff40}
+.pv .k-chassis .t{fill:#2b333c;stroke:#ffffff26}.pv .k-chassis .l{fill:#151a20;stroke:#ffffff1a}.pv .k-chassis .r{fill:#1c2229;stroke:#ffffff1a}
+.pv .k-wheel .t,.pv .k-wheel .l,.pv .k-wheel .r{fill:#0a0d10;stroke:#ffffff26}
+.pv .k-fuel .t{fill:#3d3220;stroke:#ffb54788}.pv .k-fuel .l{fill:#1d170d;stroke:#ffb54755}.pv .k-fuel .r{fill:#2a2114;stroke:#ffb54755}
+.pv .k-sat .t{fill:#3b4656;stroke:#b9f43d88}.pv .k-sat .l{fill:#1a2029;stroke:#b9f43d66}.pv .k-sat .r{fill:#262f3a;stroke:#b9f43d66}
+.pv .k-solar .t{fill:#16305a;stroke:#ffb547cc}.pv .k-solar .l,.pv .k-solar .r{fill:#0e1d38;stroke:#ffb54788}
+.pv .k-solar .sep{stroke:#ffb54766}
+.pv .k-rad .t,.pv .k-rad .r{fill:#18323e;stroke:#71d9ffaa}.pv .k-rad .l{fill:#1d4150;stroke:#71d9ffcc}
+.pv .k-rad .sep{stroke:#71d9ff88}
+.pv .k-dish .mast{stroke:#a78bfa;stroke-width:2}
+.pv .k-dish .dsh{fill:#241d38;stroke:#a78bfa;stroke-width:1.4}
+.pv .k-dish .feed{fill:#a78bfa}
+.proto-tabs small{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.proto-tabs small em,.proto-status{font:500 10.5px/1 var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:999px;border:1px solid #b9f43d55;color:#d6ff86;background:#b9f43d14;white-space:nowrap}
+.proto-tabs [data-status="Proven niche"],.proto-status[data-status="Proven niche"],.proto-tabs [data-status="Phased program"],.proto-status[data-status="Phased program"]{border-color:#71d9ff66;color:#a8e8ff;background:#71d9ff14}
+.proto-tabs [data-status^="Concept"],.proto-status[data-status^="Concept"]{border-color:#a78bfa77;color:#cbbaff;background:#a78bfa18}
+.proto-status{display:inline-block;vertical-align:middle;margin-left:10px;font-size:11px;position:relative;top:-4px}
+.proto-tabs [data-tone=amber]{--tc:var(--amber)}
+.proto-more{font-size:14px;color:var(--dim);margin:-12px 0 24px}.proto-more a{color:var(--text);text-decoration:underline;text-decoration-color:#ffffff40;text-underline-offset:3px}
+.proto-more a:hover{text-decoration-color:var(--ice)}
