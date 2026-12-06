@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.16.1',
+    version: '4.16.2',
     build: '2026-12-05'
   };
 
@@ -115,7 +115,7 @@
     var items = [['infrastructure', 'Infrastructure'], ['solutions', 'Solutions'], ['technology', 'Technology'], ['showcase', 'Delivery'], ['engineering', 'Resources'], ['about', 'About']];
     return '<a class="skip" href="#main">Skip to content</a>' +
       '<header class="site-header" id="top"><div class="wrap">' +
-      '<a class="brand" href="' + href({ page: 'home' }) + '" aria-label="WincomAI Datacenter home">' + LOGO + '<span>WINCOM<b>AI</b><small>DATACENTER</small><span class="brand-endorsement">An Intellisoft company</span></span></a>' +
+      '<a class="brand" href="' + href({ page: 'home' }) + '" aria-label="WincomAI Datacenter home">' + LOGO + '<span>WINCOM<b>AI</b><small>DATACENTER</small><span class="brand-endorsement">An Intellisoft Technologies company</span></span></a>' +
       '<button class="menu-btn" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>' +
       '<nav class="nav" id="nav" aria-label="Primary">' +
       items.map(function (it) { return '<a data-sec="' + it[0] + '" href="' + href({ section: it[0] }) + '">' + it[1] + '</a>'; }).join('') +
@@ -130,7 +130,7 @@
       }).join('');
     }
     return '<footer class="site-footer"><div class="wrap"><div class="foot-grid">' +
-      '<div><a class="brand" href="' + href({ page: 'home' }) + '">' + LOGO.replace(/\blg\b/g, 'lg-footer') + '<span>WINCOM<b>AI</b><small>DATACENTER</small><span class="brand-endorsement">An Intellisoft company</span></span></a>' +
+      '<div><a class="brand" href="' + href({ page: 'home' }) + '">' + LOGO.replace(/\blg\b/g, 'lg-footer') + '<span>WINCOM<b>AI</b><small>DATACENTER</small><span class="brand-endorsement">An Intellisoft Technologies company</span></span></a>' +
       '<p>Engineering the foundation of artificial intelligence — from silicon to facility.</p>' +
       '<div class="tags">' + telLink('tag', esc(SITE.phone)) + emailLink('tag') + ext(SITE.linkedin, 'LinkedIn', 'tag') + '</div></div>' +
       '<div><h4>Infrastructure</h4><ul>' + list('infrastructure') + '</ul></div>' +
