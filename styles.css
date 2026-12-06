@@ -509,3 +509,6 @@ a.card:hover .card-photo img{transform:scale(1.04)}
 @keyframes industrial-load{from{clip-path:inset(0 70% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .busy{cursor:progress}.progress{background:linear-gradient(90deg,#b9f43d,#71d9ff)}
 @media(prefers-reduced-motion:reduce){.spinner{animation:none;clip-path:none}}
+
+/* Corporate identity 4.16.1 */
+.brand{flex-shrink:0}.brand svg{flex-shrink:0}.brand-endorsement{display:block;font:500 10px/1.25 var(--body, sans-serif);letter-spacing:0;color:#c4cdd6;margin-top:5px}.brand small{letter-spacing:.26em}

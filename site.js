@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.16.0',
+    version: '4.16.1',
     build: '2026-12-05'
   };
 
@@ -73,7 +73,7 @@
   function icon(name, cls) {
     return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[name] || I.arrow) + '</svg>';
   }
-  var LOGO = '<svg aria-hidden="true" viewBox="0 0 240 240"><rect width="240" height="240" rx="30" fill="#101316"/><path d="M120 18 208 69v102l-88 51-88-51V69Z" fill="#252b32" stroke="#b9f43d" stroke-width="4"/><path d="M55 76h22l19 63 14-47h20l16 47 17-63h22l-30 97h-21l-14-47-15 47H84Z" fill="#b9f43d"/><path d="M77 53h26l17-17 17 17h26M120 179v23" fill="none" stroke="#71d9ff" stroke-width="4"/><circle cx="77" cy="53" r="4" fill="#71d9ff"/><circle cx="163" cy="53" r="4" fill="#71d9ff"/></svg>';
+  var LOGO = '<svg aria-hidden="true" viewBox="0 0 100 100"><path d="M50 4 L92 28 V72 L50 96 L8 72 V28 Z" fill="#252b32" stroke="#b9f43d" stroke-width="2.5"/><path d="M21 29 L34 72 L50 44 L66 72 L79 29" fill="none" stroke="#b9f43d" stroke-width="8" stroke-linejoin="bevel"/><path d="M35 23 H65 M50 12 V23 M50 76 V87" stroke="#71d9ff" stroke-width="3"/><circle cx="50" cy="12" r="3" fill="#71d9ff"/></svg>';
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -115,7 +115,7 @@
     var items = [['infrastructure', 'Infrastructure'], ['solutions', 'Solutions'], ['technology', 'Technology'], ['showcase', 'Delivery'], ['engineering', 'Resources'], ['about', 'About']];
     return '<a class="skip" href="#main">Skip to content</a>' +
       '<header class="site-header" id="top"><div class="wrap">' +
-      '<a class="brand" href="' + href({ page: 'home' }) + '" aria-label="WincomAI Datacenter home">' + LOGO + '<span>WINCOM<b>AI</b><small>DATACENTER</small></span></a>' +
+      '<a class="brand" href="' + href({ page: 'home' }) + '" aria-label="WincomAI Datacenter home">' + LOGO + '<span>WINCOM<b>AI</b><small>DATACENTER</small><span class="brand-endorsement">An Intellisoft company</span></span></a>' +
       '<button class="menu-btn" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>' +
       '<nav class="nav" id="nav" aria-label="Primary">' +
       items.map(function (it) { return '<a data-sec="' + it[0] + '" href="' + href({ section: it[0] }) + '">' + it[1] + '</a>'; }).join('') +
@@ -130,7 +130,7 @@
       }).join('');
     }
     return '<footer class="site-footer"><div class="wrap"><div class="foot-grid">' +
-      '<div><a class="brand" href="' + href({ page: 'home' }) + '">' + LOGO.replace(/\blg\b/g, 'lg-footer') + '<span>WINCOM<b>AI</b><small>DATACENTER</small></span></a>' +
+      '<div><a class="brand" href="' + href({ page: 'home' }) + '">' + LOGO.replace(/\blg\b/g, 'lg-footer') + '<span>WINCOM<b>AI</b><small>DATACENTER</small><span class="brand-endorsement">An Intellisoft company</span></span></a>' +
       '<p>Engineering the foundation of artificial intelligence — from silicon to facility.</p>' +
       '<div class="tags">' + telLink('tag', esc(SITE.phone)) + emailLink('tag') + ext(SITE.linkedin, 'LinkedIn', 'tag') + '</div></div>' +
       '<div><h4>Infrastructure</h4><ul>' + list('infrastructure') + '</ul></div>' +
