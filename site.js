@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.15.0',
+    version: '4.16.0',
     build: '2026-12-05'
   };
 
@@ -73,7 +73,7 @@
   function icon(name, cls) {
     return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[name] || I.arrow) + '</svg>';
   }
-  var LOGO = '<svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4be3ce"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="240" height="240" rx="44" fill="#071522"/><path d="M120 18 208 69v102l-88 51-88-51V69Z" fill="#0f2a3a" stroke="url(#lg)" stroke-width="3"/><path d="M53 76h22l19 63 16-47h20l16 47 19-63h22l-31 97h-21l-15-47-15 47H84Z" fill="url(#lg)"/><path d="M77 53h26l17-17 17 17h26M120 179v23" fill="none" stroke="#4be3ce" stroke-width="3"/><circle cx="77" cy="53" r="4" fill="#4be3ce"/><circle cx="163" cy="53" r="4" fill="#4be3ce"/></svg>';
+  var LOGO = '<svg aria-hidden="true" viewBox="0 0 240 240"><rect width="240" height="240" rx="30" fill="#101316"/><path d="M120 18 208 69v102l-88 51-88-51V69Z" fill="#252b32" stroke="#b9f43d" stroke-width="4"/><path d="M55 76h22l19 63 14-47h20l16 47 17-63h22l-30 97h-21l-14-47-15 47H84Z" fill="#b9f43d"/><path d="M77 53h26l17-17 17 17h26M120 179v23" fill="none" stroke="#71d9ff" stroke-width="4"/><circle cx="77" cy="53" r="4" fill="#71d9ff"/><circle cx="163" cy="53" r="4" fill="#71d9ff"/></svg>';
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -149,20 +149,20 @@
 
   // Original inline vector artwork: self-contained in both hosting targets.
   function artwork(p, compact) {
-    var n = p.n || 0, colors = ['#4be3ce','#64b8ff','#a69aff','#f4ba75'], c = colors[n % 4], shapes = '', i, j;
+    var n = p.n || 0, colors = ['#b9f43d','#b7c0cd','#c3cbd6','#f4ba75'], c = colors[n % 4], shapes = '', i, j;
     var labels = ['AI infrastructure','Accelerator fabric','Facility systems','Parallel compute','Thermal loop','Security zones','Modular capacity','Enterprise AI','Private cloud','Data sovereignty','Research compute','Campus development','Mission systems','North America','Middle East'];
     if ([0,2,6,11].indexOf(n) >= 0) {
-      for(i=0;i<5;i++){var x=105+i*87,y=78+i*9; shapes+='<g transform="translate('+x+' '+y+')"><path d="M0 0 L18 -13 H79 L62 0 V184 L79 171 V-13" fill="#16374b" stroke="'+c+'" stroke-opacity=".55"/><rect width="62" height="184" rx="4" fill="#0b1c2b" stroke="'+c+'" stroke-opacity=".7"/>'; for(j=0;j<9;j++)shapes+='<rect x="7" y="'+(10+j*18)+'" width="48" height="12" rx="2" fill="#23465a"/><circle cx="13" cy="'+(16+j*18)+'" r="2" fill="'+c+'"/><path d="M22 '+(16+j*18)+'h25" stroke="#7191a5"/>';shapes+='</g>';}
+      for(i=0;i<5;i++){var x=105+i*87,y=78+i*9; shapes+='<g transform="translate('+x+' '+y+')"><path d="M0 0 L18 -13 H79 L62 0 V184 L79 171 V-13" fill="#313842" stroke="'+c+'" stroke-opacity=".55"/><rect width="62" height="184" rx="4" fill="#1e2228" stroke="'+c+'" stroke-opacity=".7"/>'; for(j=0;j<9;j++)shapes+='<rect x="7" y="'+(10+j*18)+'" width="48" height="12" rx="2" fill="#3d4653"/><circle cx="13" cy="'+(16+j*18)+'" r="2" fill="'+c+'"/><path d="M22 '+(16+j*18)+'h25" stroke="#7195a5"/>';shapes+='</g>';}
     } else if(n===13 || n===14){
-      for(i=0;i<12;i++){var h=40+((i*43+n*17)%130);shapes+='<path d="M'+(60+i*43)+' 265 v-'+h+' h32 v'+h+'" fill="#17384b" stroke="'+c+'" stroke-opacity=".6"/>';for(j=0;j<h/14-1;j++)shapes+='<path d="M'+(67+i*43)+' '+(254-j*14)+'h18" stroke="'+c+'" opacity=".45"/>';}
-      shapes+='<circle cx="320" cy="90" r="48" fill="none" stroke="'+c+'" stroke-dasharray="4 8"/><path d="M320 62c-20 0-30 20-20 35l20 30 20-30c10-15 0-35-20-35z" fill="'+c+'"/><circle cx="320" cy="83" r="8" fill="#081825"/>';
+      for(i=0;i<12;i++){var h=40+((i*43+n*17)%130);shapes+='<path d="M'+(60+i*43)+' 265 v-'+h+' h32 v'+h+'" fill="#313842" stroke="'+c+'" stroke-opacity=".6"/>';for(j=0;j<h/14-1;j++)shapes+='<path d="M'+(67+i*43)+' '+(254-j*14)+'h18" stroke="'+c+'" opacity=".45"/>';}
+      shapes+='<circle cx="320" cy="90" r="48" fill="none" stroke="'+c+'" stroke-dasharray="4 8"/><path d="M320 62c-20 0-30 20-20 35l20 30 20-30c10-15 0-35-20-35z" fill="'+c+'"/><circle cx="320" cy="83" r="8" fill="#1a1d22"/>';
     } else if(n===4){
-      for(i=0;i<4;i++)shapes+='<rect x="'+(95+i*115)+'" y="95" width="90" height="145" rx="12" fill="#102b40" stroke="'+c+'"/><path d="M'+(140+i*115)+' 95 V65 H320 V38 M'+(140+i*115)+' 240 V270 H320 V300" fill="none" stroke="'+c+'" stroke-width="4"/><circle cx="'+(140+i*115)+'" cy="168" r="25" fill="none" stroke="'+c+'" stroke-width="5"/>';
+      for(i=0;i<4;i++)shapes+='<rect x="'+(95+i*115)+'" y="95" width="90" height="145" rx="12" fill="#292f38" stroke="'+c+'"/><path d="M'+(140+i*115)+' 95 V65 H320 V38 M'+(140+i*115)+' 240 V270 H320 V300" fill="none" stroke="'+c+'" stroke-width="4"/><circle cx="'+(140+i*115)+'" cy="168" r="25" fill="none" stroke="'+c+'" stroke-width="5"/>';
     } else {
-      for(i=0;i<8;i++){var a=i*Math.PI/4,x=320+205*Math.cos(a),y=160+104*Math.sin(a);shapes+='<path d="M320 160 L'+x+' '+y+'" stroke="'+c+'" stroke-opacity=".55" stroke-dasharray="5 5"/><rect x="'+(x-29)+'" y="'+(y-22)+'" width="58" height="44" rx="8" fill="#143246" stroke="'+c+'"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>';}
-      shapes+='<rect x="250" y="90" width="140" height="140" rx="22" fill="#0c2335" stroke="'+c+'" stroke-width="2"/><g transform="translate(282 122) scale(3.15)" color="'+c+'">'+icon(p.slug || 'gpu-accelerated-computing').replace('<svg','<svg width="24" height="24"')+'</g>';
+      for(i=0;i<8;i++){var a=i*Math.PI/4,x=320+205*Math.cos(a),y=160+104*Math.sin(a);shapes+='<path d="M320 160 L'+x+' '+y+'" stroke="'+c+'" stroke-opacity=".55" stroke-dasharray="5 5"/><rect x="'+(x-29)+'" y="'+(y-22)+'" width="58" height="44" rx="8" fill="#2e343e" stroke="'+c+'"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>';}
+      shapes+='<rect x="250" y="90" width="140" height="140" rx="22" fill="#22272f" stroke="'+c+'" stroke-width="2"/><g transform="translate(282 122) scale(3.15)" color="'+c+'">'+icon(p.slug || 'gpu-accelerated-computing').replace('<svg','<svg width="24" height="24"')+'</g>';
     }
-    return '<svg class="infra-art" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Engineering '+esc(labels[n] || p.title || 'GPU technology')+' illustration"><rect width="640" height="340" rx="14" fill="#091a29"/><path d="M0 290H640 M0 310H640 M0 330H640" stroke="#234257"/><ellipse cx="320" cy="170" rx="280" ry="138" fill="none" stroke="'+c+'" stroke-opacity=".18"/>'+shapes+'<text x="24" y="28" fill="'+c+'" font-size="12" letter-spacing="2" font-family="monospace">WINCOMAI / '+esc((labels[n] || p.title || 'GPU technology').toUpperCase())+'</text></svg>';
+    return '<svg class="infra-art" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Engineering '+esc(labels[n] || p.title || 'GPU technology')+' illustration"><rect width="640" height="340" rx="14" fill="#1c2026"/><path d="M0 290H640 M0 310H640 M0 330H640" stroke="#3c4451"/><ellipse cx="320" cy="170" rx="280" ry="138" fill="none" stroke="'+c+'" stroke-opacity=".18"/>'+shapes+'<text x="24" y="28" fill="'+c+'" font-size="12" letter-spacing="2" font-family="monospace">WINCOMAI / '+esc((labels[n] || p.title || 'GPU technology').toUpperCase())+'</text></svg>';
   }
 
   function capCard(p, i, feature) {
@@ -640,17 +640,17 @@
         for (var j = i + 1; j < nodes.length; j++) {
           var b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
           if (d < L) {
-            ctx.strokeStyle = 'rgba(75,227,206,' + (0.16 * (1 - d / L)).toFixed(3) + ')'; ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(185,244,61,' + (0.16 * (1 - d / L)).toFixed(3) + ')'; ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
             if (!reduce && packets.length < 18 && Math.random() < 0.0009) packets.push({ a: a, b: b, t: 0 });
           }
         }
-        ctx.fillStyle = 'rgba(157,180,197,.55)'; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
+        ctx.fillStyle = 'rgba(196,205,214,.55)'; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
       }
       packets = packets.filter(function (p) {
         p.t += 0.018; if (p.t >= 1) return false;
         var x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
-        var g = ctx.createRadialGradient(x, y, 0, x, y, 8); g.addColorStop(0, 'rgba(75,227,206,.95)'); g.addColorStop(1, 'rgba(75,227,206,0)');
+        var g = ctx.createRadialGradient(x, y, 0, x, y, 8); g.addColorStop(0, 'rgba(185,244,61,.95)'); g.addColorStop(1, 'rgba(185,244,61,0)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 8, 0, 6.283); ctx.fill();
         return true;
       });
