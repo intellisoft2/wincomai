@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.17.1',
+    version: '4.18.0',
     build: '2026-12-05'
   };
 
@@ -47,6 +47,10 @@
 
   /* ---------------- Icons (24×24 stroke) ---------------- */
   var I = {
+    'data-center-development': '<path d="M3 21h18M6 21V9l6-4 6 4v12"/><path d="M10 21v-5h4v5M9 11h.01M15 11h.01M12 3v2"/>',
+    'equipment-procurement': '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+    'operations-maintenance': '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+    'gpu-technology-center': '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/>',
     'gpu-accelerated-computing': '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
     'data-center-engineering': '<rect x="3" y="3" width="18" height="6" rx="1.5"/><rect x="3" y="15" width="18" height="6" rx="1.5"/><path d="M7 6h.01M7 18h.01M11 6h6M11 18h6M12 9v6"/>',
     'high-performance-computing': '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
@@ -119,7 +123,7 @@
       '<button class="menu-btn" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>' +
       '<nav class="nav" id="nav" aria-label="Primary">' +
       items.map(function (it) { return '<a data-sec="' + it[0] + '" href="' + href({ page: it[0] }) + '">' + it[1] + '</a>'; }).join('') +
-      '<a href="' + href({page:'gpu-technology-center'}) + '">GPU Center</a>' + '<a data-sec="about" href="'+href({page:'about'})+'">About</a>' + '<a class="btn" href="' + href({ section: 'contact' }) + '">Let’s connect ' + icon('arrow') + '</a>' +
+      '<a data-sec="gpu" href="' + href({page:'gpu-technology-center'}) + '">GPU Center</a>' + '<a data-sec="about" href="'+href({page:'about'})+'">About</a>' + '<a class="btn" href="' + href({ section: 'contact' }) + '">Let’s connect ' + icon('arrow') + '</a>' +
       '</nav></div><div class="progress" id="progress"></div></header>';
   }
 
@@ -165,10 +169,15 @@
     return '<svg class="infra-art" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Engineering '+esc(labels[n] || p.title || 'GPU technology')+' illustration"><rect width="640" height="340" rx="14" fill="#1c2026"/><path d="M0 290H640 M0 310H640 M0 330H640" stroke="#3c4451"/><ellipse cx="320" cy="170" rx="280" ry="138" fill="none" stroke="'+c+'" stroke-opacity=".18"/>'+shapes+'<text x="24" y="28" fill="'+c+'" font-size="12" letter-spacing="2" font-family="monospace">WINCOMAI / '+esc((labels[n] || p.title || 'GPU technology').toUpperCase())+'</text></svg>';
   }
 
+  var gridPhotos = {};
   function capCard(p, i, feature) {
+    // Each grid starts at index 0: number cards 01, 02, 03… and never show the same photo twice in one grid.
+    if (i === 0) gridPhotos = {};
+    var ph = pagePhoto(p.slug);
+    if (ph && gridPhotos[ph]) ph = undefined; else if (ph) gridPhotos[ph] = 1;
     return '<a class="card reveal' + (feature ? ' feature' : '') + '" style="--rd:' + (i * 0.06).toFixed(2) + 's" href="' + href({ page: p.slug }) + '">' +
-      '<div class="top"><span class="icon">' + icon(p.slug) + '</span><span class="num">' + (p.n < 10 ? '0' : '') + p.n + '</span></div>' +
-      '<div class="card-art' + (pagePhoto(p.slug) ? ' card-photo' : '') + '">' + (pagePhoto(p.slug) ? projectPhoto(pagePhoto(p.slug)) : artwork(p, true)) + '</div><h3>' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p>' +
+      '<div class="top"><span class="icon">' + icon(p.slug) + '</span><span class="num">' + (i < 9 ? '0' : '') + (i + 1) + '</span></div>' +
+      '<div class="card-art' + (ph ? ' card-photo' : '') + '">' + (ph ? projectPhoto(ph) : artwork(p, true)) + '</div><h3>' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p>' +
       '<span class="more">Explore ' + icon('right') + '</span></a>';
   }
 
@@ -181,7 +190,7 @@
    * (WINCOM_ENV.photos), falling back to the public website copy. Missing photos fall back to artwork. */
   var PHOTOS_BUILT = root.WINCOM_PHOTOS_BUILT || ["px-racks-cables","px-corridor","px-racks-hall","px-patch-panel","px-fiber-panel","px-fiber-switch","px-substation","px-transformers","px-dubai-skyline","px-dubai-desert","px-capitol","px-capitol-panorama","px-circuit","px-solar","px-wind-solar","px-construction-site","px-pipes"];
   var PHOTO_META = root.WINCOM_PHOTO_META || {"px-racks-cables":{"alt":"Data center server room with network racks and cabling","caption":"Server racks and structured cabling"},"px-corridor":{"alt":"Data center corridor lined with server racks","caption":"Data center aisle with server racks"},"px-racks-hall":{"alt":"Data center hall with multiple rows of server racks","caption":"Rows of compute racks in a data hall"},"px-patch-panel":{"alt":"Network cables plugged into a patch panel","caption":"Network patch panel and cabling"},"px-fiber-panel":{"alt":"Fiber optic cables organized in a data center patch panel","caption":"Fiber optic patching"},"px-fiber-switch":{"alt":"Optical fiber cables connected to switch ports in a server room","caption":"Optical fiber connections at a network switch"},"px-substation":{"alt":"High-voltage electrical substation with steel structures and power lines","caption":"High-voltage utility substation"},"px-transformers":{"alt":"Electrical transformers at an outdoor power station","caption":"Power transformers at a utility station"},"px-dubai-skyline":{"alt":"Dubai skyline with the Burj Khalifa under a clear blue sky","caption":"Dubai, United Arab Emirates"},"px-dubai-desert":{"alt":"Dubai skyline seen across the desert","caption":"Dubai skyline from the desert"},"px-capitol":{"alt":"United States Capitol building in Washington, D.C.","caption":"United States Capitol, Washington, D.C."},"px-capitol-panorama":{"alt":"Panoramic view of the United States Capitol in Washington, D.C.","caption":"Washington, D.C."},"px-circuit":{"alt":"Close-up of microchips and components on a circuit board","caption":"Server-grade silicon and circuitry"},"px-solar":{"alt":"Aerial view of a large solar farm","caption":"Utility-scale solar generation"},"px-wind-solar":{"alt":"Renewable energy site with wind turbines and solar panels","caption":"Wind and solar renewable energy"},"px-construction-site":{"alt":"Aerial view of a steel-frame construction site with machinery","caption":"Steel-frame construction"},"px-pipes":{"alt":"Industrial pipe and valve system in a mechanical room","caption":"Mechanical pipework and valves"}};
-  var SITE_PHOTOS = {cooling:['Aerial view of closed-loop liquid cooling equipment and pipework',1456,1034,'Closed-loop liquid cooling infrastructure'],facility:['Aerial view of a data center building with rooftop mechanical equipment',2048,843,'Data center facility and rooftop mechanical systems'],construction:['Large data center campus under construction with site works and storage tanks',1278,716,'Large-scale data center campus construction']};
+  var SITE_PHOTOS = {cooling:['Aerial view of closed-loop liquid cooling equipment and pipework',1403,934,'Closed-loop liquid cooling infrastructure'],facility:['Aerial view of a data center building with rooftop mechanical equipment',2000,795,'Data center facility and rooftop mechanical systems'],construction:['Large data center campus under construction with site works and storage tanks',1236,696,'Large-scale data center campus construction']};
   function drivePhotos() { return (isGas() && env().photos) || {}; }
   function photoAvailable(key) {
     if (!key) return false;
@@ -239,15 +248,19 @@
       '<p class="lead reveal" style="--rd:.16s">Data center development, engineering and infrastructure integration for GPU-intensive AI, high-performance computing and enterprise workloads. From site and utility evaluation to commissioning and operational handover.</p>' +
       '<div class="actions reveal" style="--rd:.24s"><a class="btn" href="' + href({ section: 'contact' }) + '">Discuss your project ' + icon('arrow') + '</a><a class="btn-ghost" href="' + href({ page: 'delivery' }) + '">Explore delivery capabilities</a></div>' +
       '<div class="hero-meta reveal" style="--rd:.32s"><span class="chip"><i></i>FAIRFAX, VIRGINIA</span><span class="chip"><i></i>DUBAI, UAE</span></div></div>' +
-            '<figure class="hero-photo reveal">'+projectPhoto('facility',true)+'<figcaption>'+photoCaption('facility')+'</figcaption></figure>' +
+            '<div class="hero-visual reveal" style="--rd:.18s"><figure class="hero-photo">'+projectPhoto('facility',true)+'<figcaption>'+photoCaption('facility')+'</figcaption></figure>' +
+            '<div class="hero-chip c1"><span>Power paths</span><b>N+1 · 2N</b></div>' +
+            '<div class="hero-chip c2"><span>Accelerator profiles</span><b>' + GPU49.length + ' NVIDIA &amp; AMD</b></div>' +
+            '<div class="hero-chip c3"><span>Thermal</span><b>Liquid-cooling ready</b></div></div>' +
       '</div></section>' + deliveryShowcase() + photoGallery() +
 
       '<div class="marquee" aria-hidden="true"><div class="track">' + WORKLOADS.concat(WORKLOADS).map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div></div>' +
 
       '<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="stats reveal">' +
-      '<div class="stat"><b data-count="14">14</b><span>Capability tracks</span></div>' +
-      '<div class="stat"><b data-count="2">2</b><span>Regional hubs</span></div>' +
-      '<div class="stat"><b data-count="5">5</b><span>Layer reference stack</span></div>' +
+      (function () { var caps = PAGES.filter(function (q) { return q.group === 'infrastructure' || q.group === 'solutions'; }).length;
+        return '<div class="stat"><b data-count="' + caps + '">' + caps + '</b><span>Capability tracks</span></div>' +
+          '<div class="stat"><b data-count="' + GPU49.length + '">' + GPU49.length + '</b><span>Accelerator profiles</span></div>' +
+          '<div class="stat"><b data-count="2">2</b><span>Regional hubs</span></div>'; })() +
       '<div class="stat"><b data-count="' + SITE.founded + '" data-plain="1">' + SITE.founded + '</b><span>Founded</span></div>' +
       '</div></div></section>' +
 
@@ -420,9 +433,10 @@
     var g = GROUPS[p.group];
     var idx = PAGES.indexOf(p), prev = PAGES[(idx - 1 + PAGES.length) % PAGES.length], next = PAGES[(idx + 1) % PAGES.length];
     var kind = p.group === 'about' ? 'Region' : 'Capability';
+    if (isGpuPage(p.slug)) kind = 'GPU Center';
     return '<section class="d-hero"><div class="wrap"><div>' +
       '<nav class="crumbs" aria-label="Breadcrumb"><a href="' + href({ page: 'home' }) + '">Home</a><span>/</span><a href="' + href({ section: p.group }) + '">' + g.label + '</a><span>/</span><span aria-current="page">' + esc(p.short || p.title) + '</span></nav>' +
-      '<span class="eyebrow reveal"><span class="dot"></span>' + kind + ' ' + (p.n < 10 ? '0' : '') + p.n + ' / ' + g.label + '</span>' +
+      '<span class="eyebrow reveal"><span class="dot"></span>' + (kind === 'GPU Center' ? 'GPU Center / ' + (p.group === 'products' ? 'Accelerator profile' : 'Overview') : kind + ' ' + (p.n < 10 ? '0' : '') + p.n + ' / ' + g.label) + '</span>' +
       '<h1 class="reveal" style="--rd:.06s">' + esc(p.title) + '</h1>' +
       '<p class="lead reveal" style="--rd:.12s">' + esc(p.lead) + '</p>' +
       '<div class="tags reveal" style="--rd:.16s">' + p.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
@@ -500,7 +514,8 @@
     ['procurement-studio','Procurement studio','Build equipment schedules and track supplier quotations and purchase order drafts.']
   ];
   GPU_WORKSPACES.forEach(function(w){BY_SLUG[w[0]]={slug:w[0],title:w[1],overview:w[2],group:'technology',faqs:[]};});
-  function gpuNav(page){return '<nav class="gpu-workspace-nav" aria-label="GPU Center workspaces"><div class="wrap"><a href="'+href({page:'gpu-technology-center'})+'">GPU Center overview</a>'+GPU_WORKSPACES.map(function(w){return '<a '+(page===w[0]?'aria-current="page" ':'')+'href="'+href({page:w[0]})+'">'+esc(w[1])+'</a>';}).join('')+'</div></nav>';}
+  function isGpuPage(page) { return /^gpu-/.test(page) || (BY_SLUG[page] && BY_SLUG[page].group === 'products') || GPU_WORKSPACES.some(function (w) { return w[0] === page; }); }
+  function gpuNav(page){return '<nav class="gpu-workspace-nav" aria-label="GPU Center workspaces"><div class="wrap"><a '+(page==='gpu-technology-center'?'aria-current="page" ':'')+'href="'+href({page:'gpu-technology-center'})+'">GPU Center overview</a>'+GPU_WORKSPACES.map(function(w){return '<a '+(page===w[0]?'aria-current="page" ':'')+'href="'+href({page:w[0]})+'">'+esc(w[1])+'</a>';}).join('')+'</div></nav>';}
   function gpuHub(){return gpuNav('gpu-technology-center')+'<section class="sec" id="gpu-center"><div class="wrap"><span class="eyebrow">AI FACTORY / TECHNOLOGY CENTER</span><h1>GPU Technology Center</h1><p class="lead">Explore accelerator platforms and engineer your AI infrastructure from cluster sizing to campus delivery.</p><div class="grid g2">'+GPU_WORKSPACES.map(function(w){return '<article class="card" id="'+w[0]+'"><h3>'+esc(w[1])+'</h3><p>'+esc(w[2])+'</p><a class="btn-ghost" href="'+href({page:w[0]})+'">Open workspace →</a></article>';}).join('')+'</div></div></section>';}
   function gpuWorkspace(page){var w=GPU_WORKSPACES.find(function(x){return x[0]===page;});if(!w)return null;var html; if(page==='gpu-catalog'||page==='gpu-config'||page==='gpu-guidance'){var all=gpu49Html(),a=all.indexOf('<h3 id="gpu-catalog">'),b=all.indexOf('<h3 id="gpu-config">'),c=all.indexOf('<h3 id="gpu-guidance">');html='<section class="sec gpu49"><div class="wrap">'+(page==='gpu-catalog'?all.slice(a,b)+'</div></section>':page==='gpu-config'?all.slice(b,c)+'</div></section>':all.slice(c));}else{html=({'gpu-design':gpu410Html,'factory-twin':twinHtml,'campus-design':campusHtml,'procurement-studio':procurementHtml})[page]();}return gpuNav(page)+'<section class="sec gpu-workspace-intro"><div class="wrap"><span class="eyebrow">GPU CENTER / ENGINEERING</span><h1>'+esc(w[1])+'</h1><p class="lead">'+esc(w[2])+'</p></div></section>'+html;}
   var CORPORATE_PAGES = [
@@ -597,7 +612,7 @@
       document.querySelectorAll('#main > section[id], #app > section[id]').forEach(function (s) { spy.observe(s); });
       cleanups.push(function () { spy.disconnect(); });
     } else if (BY_SLUG[page]) {
-      var grp = BY_SLUG[page].group;
+      var grp = isGpuPage(page) ? 'gpu' : BY_SLUG[page].group;
       links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-sec') === grp); });
     }
 

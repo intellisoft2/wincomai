@@ -513,3 +513,71 @@ a.card:hover .card-photo img{transform:scale(1.04)}
 /* Corporate identity 4.16.1 */
 .brand{flex-shrink:0}.brand svg{flex-shrink:0}.brand-endorsement{display:block;font:500 10px/1.25 var(--body, sans-serif);letter-spacing:0;color:#c4cdd6;margin-top:5px}.brand small{letter-spacing:.26em}
 .gpu-workspace-nav{background:#252b32;border-bottom:1px solid #48545f;padding:16px 0}.gpu-workspace-nav .wrap{display:flex;flex-wrap:wrap;gap:10px}.gpu-workspace-nav a{padding:8px 12px;border:1px solid #48545f;border-radius:4px;color:#c4cdd6}.gpu-workspace-nav a:hover,.gpu-workspace-nav a[aria-current=page]{color:#101316;background:#b9f43d}.gpu-workspace-intro{padding-bottom:24px}.gpu-workspace-intro+.sec{padding-top:24px}
+
+/* ===================== 4.18 — elegant typography & refined visuals ===================== */
+:root{
+  --display:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --serif:"Instrument Serif",ui-serif,Georgia,"Times New Roman",serif;
+  --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+body{font-family:var(--body);font-feature-settings:"cv11","ss01","ss03";letter-spacing:-.006em;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,.brand,.big,.stat b,.kpi b,.pager strong,.layer strong,.faq summary{font-family:var(--display);font-stretch:92%}
+h1{font-weight:600;letter-spacing:-.032em;word-spacing:.04em;line-height:1}
+h2{font-weight:600;letter-spacing:-.03em;word-spacing:.03em;line-height:1.04}
+h3{font-weight:600;letter-spacing:-.022em}
+/* Accent words: an editorial serif italic against the engineered sans */
+h1 .grad,h2 .grad,.cta h2 .grad{font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;letter-spacing:-.012em;padding:0 .06em .04em 0;line-height:1}
+h1 .grad{font-size:1.08em}
+h2 .grad{font-size:1.1em}
+.lead{font-weight:400;letter-spacing:-.01em;line-height:1.6}
+.eyebrow{font-family:var(--mono);font-weight:500;letter-spacing:.16em}
+.micro,.tag,.chip{font-family:var(--mono);letter-spacing:.03em}
+.stat b,.big,.kpi b{font-variant-numeric:tabular-nums lining-nums;font-weight:600;letter-spacing:-.035em}
+.btn,.btn-ghost{font-family:var(--display);font-weight:600;letter-spacing:-.005em;font-stretch:96%}
+.nav a{font-family:var(--display);font-weight:500;font-stretch:96%;letter-spacing:-.005em}
+
+/* Hero showcase */
+.hero .wrap{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:56px}
+.hero-visual{position:relative;perspective:1400px}
+.hero-photo{position:relative;margin:0;border-radius:22px;padding:1px;border:0;background:linear-gradient(135deg,#b9f43d,#71d9ff 45%,#ffffff22 70%,#b9f43d55);box-shadow:0 40px 90px -30px #000c,0 0 0 1px #ffffff10,0 30px 120px -50px #b9f43d55;transform:rotateY(-6deg) rotateX(2deg);transition:transform .8s var(--ease)}
+.hero-visual:hover .hero-photo{transform:rotateY(-2deg) rotateX(0)}
+.hero-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:21px}
+.hero-photo figcaption{position:absolute;right:18px;bottom:16px;max-width:60%;padding:8px 12px;border-radius:8px;background:#0d1013cc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 11.5px/1.3 var(--mono);color:#d6dee6;border:1px solid #ffffff1a}
+.hero-chip{position:absolute;padding:12px 16px;border-radius:12px;background:#12161bd9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff1f;box-shadow:0 20px 50px -20px #000;animation:float 7s ease-in-out infinite}
+.hero-chip span{display:block;font:500 10.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9aa6b2}
+.hero-chip b{display:block;margin-top:5px;font:600 17px/1.15 var(--display);letter-spacing:-.02em;color:#f2f6f9}
+.hero-chip.c1{left:-34px;top:12%}
+.hero-chip.c2{right:-22px;top:46%;animation-delay:-2.4s}
+.hero-chip.c3{left:8%;bottom:-26px;animation-delay:-4.6s}
+.hero-chip.c1 b,.hero-chip.c3 b{color:#b9f43d}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.hero-photo{transform:none}.hero-chip.c1{left:10px}.hero-chip.c2{right:10px}}
+@media (max-width:640px){.hero-chip{display:none}}
+
+/* Photo frames: dark hairline instead of white edges */
+.card-photo,.delivery-card figure,.gallery-item,.d-art figure{border:1px solid #ffffff14;background:#0f1215}
+.card-photo img,.gallery-item img,.delivery-card figure img,.d-art .project-photo{border-radius:inherit}
+
+/* A grid that ends with a single card: show it as a full-width feature card */
+@media (min-width:961px){
+  .grid.g3>a.card:last-child:nth-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:44px;align-content:center}
+  .grid.g3>a.card:last-child:nth-child(3n+1) .card-art{grid-column:1;grid-row:1/span 5;margin:0;height:100%;min-height:260px}
+  .grid.g3>a.card:last-child:nth-child(3n+1)>:not(.card-art){grid-column:2}
+  .grid.g3>a.card:last-child:nth-child(3n+1) h3{font-size:30px}
+}
+
+/* GPU Center workspace tabs: one scrollable row */
+.gpu-workspace-nav{position:sticky;top:78px;z-index:30;padding:12px 0;background:#15191ef2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.gpu-workspace-nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.gpu-workspace-nav .wrap::-webkit-scrollbar{display:none}
+.gpu-workspace-nav a{flex:none;scroll-snap-align:start;font:500 14px/1 var(--display);padding:10px 14px;border-radius:999px;white-space:nowrap}
+.gpu-workspace-nav a[aria-current="page"],.gpu-workspace-nav a.active{background:#b9f43d;color:#101316;border-color:#b9f43d}
+
+/* Delivery card link stays on one line */
+.delivery-card .more,.delivery-copy .more{white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+
+/* 4.18 — detail-page photos share the hero frame; consistent card titles */
+.d-art figure{margin:0;border-radius:18px;padding:1px;border:0;background:linear-gradient(135deg,#b9f43d99,#71d9ff66 45%,#ffffff14 75%);box-shadow:0 34px 80px -34px #000c,0 24px 90px -50px #b9f43d44}
+.d-art figure img,.d-art .project-photo{border-radius:17px;display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.d-art figcaption{text-align:center;margin-top:12px;font:500 12px/1.4 var(--mono);color:#9aa6b2}
+.grid .card h3{font-size:21px;line-height:1.18}
