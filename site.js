@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.21.0',
+    version: '4.22.0',
     build: '2026-12-06'
   };
 
@@ -139,7 +139,7 @@
       '<div class="tags">' + telLink('tag', esc(SITE.phone)) + emailLink('tag') + ext(SITE.linkedin, 'LinkedIn', 'tag') + '</div></div>' +
       '<div><h4>Infrastructure</h4><ul>' + list('infrastructure') + '</ul></div>' +
       '<div><h4>Solutions</h4><ul>' + list('solutions') + '</ul></div>' +
-      '<div><h4>Company</h4><ul>' + list('about') +
+      '<div><h4>Company</h4><ul><li><a href="' + href({ page: 'prototypes' }) + '">Data center prototypes</a></li>' + list('about') +
       '<li><a href="'+(isGas()?SITE.domain+'/':'')+'capabilities.txt" download>Corporate capabilities brief</a></li><li><a href="'+(isGas()?SITE.domain+'/':'')+'capabilities.pdf">Corporate capabilities PDF</a></li><li><a href="' + href({ page: 'delivery' }) + '">Delivery capabilities</a></li><li><a href="' + href({ section: 'planner' }) + '">Capacity planner</a></li>' +
       '<li><a href="' + href({ section: 'contact' }) + '">Contact</a></li></ul></div>' +
       '</div><div class="foot-bottom"><span class="micro foot-legal"><span>© <span data-year>2026</span> WincomAI Datacenter. All rights reserved.</span><span class="build-stamp">Build v' + esc(SITE.version) + ' · ' + esc(SITE.build) + '</span></span>' +
@@ -240,7 +240,7 @@
     }
     var interestOpts = '<option value="">Select an area…</option>' +
       ['AI infrastructure', 'GPU capacity', 'Data center development', 'Partnership / investment'].map(function (o) { return '<option>' + o + '</option>'; }).join('') +
-      '<optgroup label="Capabilities">' + PAGES.filter(function (p) { return p.group !== 'about'; }).map(function (p) { return '<option value="' + esc(p.title) + '" data-slug="' + p.slug + '">' + esc(p.title) + '</option>'; }).join('') + '</optgroup><optgroup label="Regions">' + PAGES.filter(function (p) { return p.group === 'about'; }).map(function (p) { return '<option value="' + esc(p.title) + '" data-slug="' + p.slug + '">' + esc(p.title) + '</option>'; }).join('') + '</optgroup><option>Other</option>';
+      '<optgroup label="Capabilities">' + PAGES.filter(function (p) { return p.group !== 'about'; }).map(function (p) { return '<option value="' + esc(p.title) + '" data-slug="' + p.slug + '">' + esc(p.title) + '</option>'; }).join('') + '</optgroup><optgroup label="Prototypes">' + PROTOS.map(function (p) { return '<option value="' + esc('Prototype: ' + p.name + ' (' + p.code + ')') + '" data-slug="pr-' + p.id + '">' + esc(p.name + ' (' + p.code + ')') + '</option>'; }).join('') + '</optgroup><optgroup label="Regions">' + PAGES.filter(function (p) { return p.group === 'about'; }).map(function (p) { return '<option value="' + esc(p.title) + '" data-slug="' + p.slug + '">' + esc(p.title) + '</option>'; }).join('') + '</optgroup><option>Other</option>';
 
     return '<section class="hero" id="home"><canvas id="net" aria-hidden="true"></canvas><div class="wrap">' +
       '<div><span class="eyebrow reveal"><span class="dot"></span>The infrastructure of intelligence</span>' +
@@ -347,6 +347,7 @@
       '<div><div class="splitbar"><i class="it" id="barIt"></i><i class="ov" id="barOv"></i></div><div class="legend"><span><i style="background:var(--accent)"></i>IT load <b id="oIt"></b></span><span><i style="background:var(--accent-3)"></i>Facility overhead <b id="oOv"></b></span></div></div>' +
       '<div class="kpis"><div class="kpi"><span>Annual energy</span><b id="oEnergy">—</b></div><div class="kpi"><span>Annual energy cost</span><b id="oCost">—</b></div><div class="kpi"><span>Racks (approx.)</span><b id="oRacks">—</b></div><div class="kpi"><span>GPUs per rack</span><b id="oPerRack">—</b></div></div>' +
       '<div class="cooling">' + icon('snow') + '<div><b id="oCoolT">—</b><span id="oCoolD"></span></div></div>' +
+      '<p class="proto-match" id="oProto" aria-live="polite"></p>' +
       '<p class="micro" style="margin:0">Assumes continuous full load; excludes reserve and redundancy capacity. Cooling notes are typical considerations, not a design recommendation.</p>' +
       '<div><button class="btn" type="button" id="useEstimate">Discuss this configuration ' + icon('arrow') + '</button></div>' +
       '</div></div>';
@@ -445,7 +446,7 @@
       '</div></section>' +
 
       (slug === 'gpu-technology-center' ? gpuHub() : '') + deliveryDetail(p) + '<nav class="subnav" aria-label="On this page"><div class="wrap">' +
-      [['d-overview', 'Overview'], ['d-focus', 'Focus areas'], ['d-usecases', 'Use cases'], ['d-design', 'Design decisions'], ['d-roadmap', 'Roadmap'], ['d-deliverables', 'Deliverables'], ['d-faq', 'FAQ']].map(function (x) { return '<a href="#' + x[0] + '" data-sub="' + x[0] + '">' + x[1] + '</a>'; }).join('') +
+      [['d-overview', 'Overview'], ['d-focus', 'Focus areas'], ['d-usecases', 'Use cases']].concat(protosFor(slug).length ? [['d-prototypes', 'Prototypes']] : []).concat([['d-design', 'Design decisions'], ['d-roadmap', 'Roadmap'], ['d-deliverables', 'Deliverables'], ['d-faq', 'FAQ']]).map(function (x) { return '<a href="#' + x[0] + '" data-sub="' + x[0] + '">' + x[1] + '</a>'; }).join('') +
       '</div></nav>' +
 
       '<section class="sec" id="d-overview"><div class="wrap"><div class="overview">' +
@@ -468,16 +469,17 @@
         return '<article class="card usecase reveal" style="--rd:' + (i * 0.06) + 's"><span class="uc-n">' + String.fromCharCode(65 + i) + '</span><h3>' + esc(u[0]) + '</h3><p>' + esc(u[1]) + '</p></article>';
       }).join('') + '</div></div></section>' +
 
+      (protosFor(slug).length ? '<section class="sec band proto-strip" id="d-prototypes"><div class="wrap">' + sectionHead('D', 'Reference prototypes', 'See it in a <span class="grad">reference design.</span>', 'Interactive prototypes where ' + esc((p.short || p.title).toLowerCase()) + ' plays a central role. Explore their compute, power, cooling and network layers.') + '<div class="pcards n3">' + protosFor(slug).map(protoCard).join('') + '</div></div></section>' : '') +
       '<section class="sec" id="d-design"><div class="wrap">' +
-      sectionHead('D', 'Design decisions', 'Make the trade-offs <span class="grad">explicit.</span>', 'Illustrative evaluation criteria to agree before procurement or deployment.') +
+      sectionHead(protosFor(slug).length ? 'E' : 'D', 'Design decisions', 'Make the trade-offs <span class="grad">explicit.</span>', 'Illustrative evaluation criteria to agree before procurement or deployment.') +
       '<div class="decision-grid">' + p.decisions.map(function(d,i){return '<article class="decision"><span class="eyebrow">0'+(i+1)+' / DECISION</span><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p><strong>Validation evidence</strong><p>'+esc(d[2])+'</p></article>';}).join('')+'</div></div></section>' +
 
       '<section class="sec band" id="d-roadmap"><div class="wrap">' +
-      sectionHead('E', 'Project roadmap', 'Plan. Design. <span class="grad">Validate. Scale.</span>', 'How an engagement typically progresses. Final scope, availability and specifications are subject to project assessment.') +
+      sectionHead(protosFor(slug).length ? 'F' : 'E', 'Project roadmap', 'Plan. Design. <span class="grad">Validate. Scale.</span>', 'How an engagement typically progresses. Final scope, availability and specifications are subject to project assessment.') +
       '<div class="steps">' + STEPS.map(function (s, i) { return '<div class="step reveal" style="--rd:' + (i * 0.08) + 's"><h3>' + s.t + '</h3><p>' + esc(p.phases[i]) + '</p></div>'; }).join('') + '</div></div></section>' +
 
       '<section class="sec" id="d-deliverables"><div class="wrap"><div class="deliv">' +
-      '<div class="reveal"><span class="eyebrow">F / Deliverables</span><h2 style="margin:18px 0 28px">What you <span class="grad">receive.</span></h2><ul class="checks">' +
+      '<div class="reveal"><span class="eyebrow">' + (protosFor(slug).length ? 'G' : 'F') + ' / Deliverables</span><h2 style="margin:18px 0 28px">What you <span class="grad">receive.</span></h2><ul class="checks">' +
       p.deliverables.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul></div>' +
       '<aside class="deliv-card reveal" style="--rd:.08s"><span class="eyebrow">Start here</span><h3>Scope your ' + esc((p.short || p.title)) + ' project</h3><p>Share your workloads, timeline and constraints. We’ll respond with the right questions and a proposed planning path.</p>' +
       '<a class="btn" href="' + href({ section: 'contact', interest: p.slug }) + '">Request a consultation ' + icon('arrow') + '</a>' +
@@ -485,13 +487,13 @@
       '</div></div></section>' +
 
       '<section class="sec band" id="d-faq"><div class="wrap">' +
-      sectionHead('G', 'FAQ', 'Common <span class="grad">questions.</span>', '') +
+      sectionHead(protosFor(slug).length ? 'H' : 'G', 'FAQ', 'Common <span class="grad">questions.</span>', '') +
       '<div class="faq reveal">' + p.faqs.map(function (f, i) {
         return '<details' + (i === 0 ? ' open' : '') + '><summary>' + esc(f[0]) + '<i aria-hidden="true"></i></summary><p>' + esc(f[1]) + '</p></details>';
       }).join('') + '</div></div></section>' +
 
       '<section class="sec"><div class="wrap">' +
-      sectionHead('H', 'Related', 'Explore <span class="grad">related capabilities.</span>', '') +
+      sectionHead(protosFor(slug).length ? 'I' : 'H', 'Related', 'Explore <span class="grad">related capabilities.</span>', '') +
       '<div class="grid g3">' + p.related.map(function (s, i) { return capCard(BY_SLUG[s], i, false); }).join('') + '</div>' +
       '<div class="pager"><a href="' + href({ page: prev.slug }) + '"><small>← Previous</small><strong>' + esc(prev.title) + '</strong></a><a class="next" href="' + href({ page: next.slug }) + '"><small>Next →</small><strong>' + esc(next.title) + '</strong></a></div>' +
       '</div></section>' +
@@ -516,7 +518,7 @@
   GPU_WORKSPACES.forEach(function(w){BY_SLUG[w[0]]={slug:w[0],title:w[1],overview:w[2],group:'technology',faqs:[]};});
   function isGpuPage(page) { return /^gpu-/.test(page) || (BY_SLUG[page] && BY_SLUG[page].group === 'products') || GPU_WORKSPACES.some(function (w) { return w[0] === page; }); }
   function gpuNav(page){return '<nav class="gpu-workspace-nav" aria-label="GPU Center workspaces"><div class="wrap"><a '+(page==='gpu-technology-center'?'aria-current="page" ':'')+'href="'+href({page:'gpu-technology-center'})+'">GPU Center overview</a>'+GPU_WORKSPACES.map(function(w){return '<a '+(page===w[0]?'aria-current="page" ':'')+'href="'+href({page:w[0]})+'">'+esc(w[1])+'</a>';}).join('')+'</div></nav>';}
-  function gpuHub(){return gpuNav('gpu-technology-center')+'<section class="sec" id="gpu-center"><div class="wrap"><span class="eyebrow">AI FACTORY / TECHNOLOGY CENTER</span><h1>GPU Technology Center</h1><p class="lead">Explore accelerator platforms and engineer your AI infrastructure from cluster sizing to campus delivery.</p><div class="grid g2">'+GPU_WORKSPACES.map(function(w){return '<article class="card" id="'+w[0]+'"><h3>'+esc(w[1])+'</h3><p>'+esc(w[2])+'</p><a class="btn-ghost" href="'+href({page:w[0]})+'">Open workspace →</a></article>';}).join('')+'</div></div></section>';}
+  function gpuHub(){return gpuNav('gpu-technology-center')+'<section class="sec" id="gpu-center"><div class="wrap"><span class="eyebrow">AI FACTORY / TECHNOLOGY CENTER</span><h1>GPU Technology Center</h1><p class="lead">Explore accelerator platforms and engineer your AI infrastructure from cluster sizing to campus delivery.</p><div class="grid g2">'+GPU_WORKSPACES.map(function(w){return '<article class="card" id="'+w[0]+'"><h3>'+esc(w[1])+'</h3><p>'+esc(w[2])+'</p><a class="btn-ghost" href="'+href({page:w[0]})+'">Open workspace →</a></article>';}).join('')+'</div><a class="card proto-hub-card" href="'+href({page:'prototypes'})+'"><span class="eyebrow">Reference designs</span><h3>Data center prototypes</h3><p>See accelerators in context: '+PROTOS.length+' interactive facility prototypes, from a 120 kW tactical pod to a 50 MW AI campus, with power, cooling and network layers.</p><span class="more">Explore prototypes →</span></a></div></section>';}
   function gpuWorkspace(page){var w=GPU_WORKSPACES.find(function(x){return x[0]===page;});if(!w)return null;var html; if(page==='gpu-catalog'||page==='gpu-config'||page==='gpu-guidance'){var all=gpu49Html(),a=all.indexOf('<h3 id="gpu-catalog">'),b=all.indexOf('<h3 id="gpu-config">'),c=all.indexOf('<h3 id="gpu-guidance">');html='<section class="sec gpu49"><div class="wrap">'+(page==='gpu-catalog'?all.slice(a,b)+'</div></section>':page==='gpu-config'?all.slice(b,c)+'</div></section>':all.slice(c));}else{html=({'gpu-design':gpu410Html,'factory-twin':twinHtml,'campus-design':campusHtml,'procurement-studio':procurementHtml})[page]();}return gpuNav(page)+'<section class="sec gpu-workspace-intro"><div class="wrap"><span class="eyebrow">GPU CENTER / ENGINEERING</span><h1>'+esc(w[1])+'</h1><p class="lead">'+esc(w[2])+'</p></div></section>'+html;}
   /* ======================================================================
    * 4.20 — Data center prototypes: isometric reference designs drawn as SVG.
@@ -807,7 +809,7 @@
       PROTOS.map(function (p, i) {
         return '<section class="sec proto-panel" id="pr-' + p.id + '" role="tabpanel" aria-labelledby="tab-pr-' + p.id + '" data-tone="' + p.tone + '"' + (i ? ' hidden' : '') + '><div class="wrap">' +
           '<div class="proto-head"><div><span class="eyebrow">' + esc(p.code) + ' / ' + esc(p.tag) + '</span><h2>' + esc(p.name) + ' <span class="proto-status" data-status="' + esc(p.status) + '">' + esc(p.status) + '</span></h2><p>' + esc(p.summary) + '</p></div>' +
-          '<div class="actions">' + (p.inputs ? '<a class="btn" data-proto-twin="' + p.id + '" href="' + href({ page: 'factory-twin' }) + '">Open in digital twin ' + icon('arrow') + '</a>' : '') + '<a class="btn-ghost" href="' + href({ section: 'contact', interest: { campus: 'hyperscale-development', pod: 'scalable-capacity', tactical: 'secure-infrastructure', floating: 'scalable-capacity', orbital: 'research-hpc' }[p.id] || 'gpu-accelerated-computing' }) + '">Discuss this design</a></div></div>' +
+          '<div class="actions">' + (p.inputs ? '<a class="btn" data-proto-twin="' + p.id + '" href="' + href({ page: 'factory-twin' }) + '">Open in digital twin ' + icon('arrow') + '</a>' : '') + '<a class="btn-ghost" href="' + href({ section: 'contact', interest: 'pr-' + p.id }) + '">Discuss this design</a></div></div>' +
           protoStage(p, i, true) +
           '<div class="proto-notes"><div><h3>Design features</h3><ul>' + p.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div><div><h3>Typical fit</h3><p>' + esc(p.fit) + '</p><h3>Planning basis</h3><p>' + (p.basis ? esc(p.basis) : p.inputs.kw + ' kW per rack, ' + p.inputs.gpu + ' GPUs per rack, PUE ' + p.inputs.pue + ', ' + p.inputs.liquid + '% liquid heat capture, ' + PROTO_BASE.delta + ' °C loop rise, ' + PROTO_BASE.load + '% average load' + (p.halls > 1 ? ', ' + p.halls + ' halls' : '') + '. UPS and CDU counts are capacity-only, before redundancy.' + (p.note ? ' ' + esc(p.note) : '')) + '</p></div></div>' +
           '</div></section>';
@@ -851,6 +853,39 @@
       on(a, 'click', function () { var p = PROTOS.filter(function (x) { return x.id === a.getAttribute('data-proto-twin'); })[0]; try { sessionStorage.setItem('wincom-proto', JSON.stringify(p.inputs)); } catch (e) {} });
     });
   }
+  function protoLine(p) { var m = protoModel(p); return m ? (m.it < 1000 ? m.it + ' kW' : (m.it / 1000).toLocaleString('en-US', { maximumFractionDigits: m.it < 10000 ? 2 : 1 }) + ' MW') + ' IT · ' + m.gpus.toLocaleString('en-US') + ' GPUs' : p.line; }
+  function protoHref(id) { return href({ page: 'prototypes' }) + (isGas() ? '/' : '#') + 'pr-' + id; }
+  var PROTO_FOR = { 'gpu-accelerated-computing': ['hall', 'pod', 'campus'], 'data-center-engineering': ['hall', 'floating', 'campus'], 'high-performance-computing': ['hall', 'campus', 'pod'],
+    'energy-cooling': ['floating', 'hall', 'orbital'], 'secure-infrastructure': ['tactical', 'pod', 'hall'], 'scalable-capacity': ['pod', 'tactical', 'campus'],
+    'enterprise-ai': ['pod', 'hall', 'tactical'], 'ai-cloud-gpu-services': ['hall', 'campus', 'floating'], 'sovereign-ai': ['campus', 'pod', 'tactical'], 'research-hpc': ['hall', 'pod', 'orbital'],
+    'hyperscale-development': ['campus', 'hall', 'floating'], 'public-sector': ['tactical', 'pod', 'hall'], 'fairfax-virginia': ['pod', 'hall', 'tactical'], 'dubai-uae': ['campus', 'floating', 'hall'],
+    'data-center-development': ['campus', 'hall', 'floating'], 'equipment-procurement': ['pod', 'hall', 'tactical'], 'operations-maintenance': ['hall', 'pod', 'floating'], 'gpu-technology-center': ['hall', 'pod', 'campus'] };
+  function protosFor(slug) { var p = BY_SLUG[slug]; return PROTO_FOR[slug] || (p && p.group === 'products' ? ['hall', 'pod', 'campus'] : []); }
+  function protoCard(id, i) {
+    var p = PROTOS.filter(function (x) { return x.id === id; })[0]; if (!p) return '';
+    return '<a class="pcard reveal" data-tone="' + p.tone + '" style="--rd:' + (i * 0.06).toFixed(2) + 's" href="' + protoHref(p.id) + '"><span class="pcard-top"><small>' + esc(p.code) + '</small><em data-status="' + esc(p.status) + '">' + esc(p.status) + '</em></span><b>' + esc(p.name) + '</b><span class="pcard-size">' + esc(protoLine(p)) + '</span><span class="pcard-sum">' + esc(p.tag) + '</span><span class="more">View prototype ' + icon('right') + '</span></a>';
+  }
+  function protoStrip(ids, o) {
+    o = o || {};
+    return '<section class="sec' + (o.band ? ' band' : '') + ' proto-strip" id="' + (o.id || 'prototypes-related') + '"><div class="wrap">' +
+      sectionHead(o.no || '00', o.label || 'Reference prototypes', o.title || 'See it as a <span class="grad">reference design.</span>', o.intro || 'Interactive prototypes that show how this capability comes together in a real facility, with compute, power, cooling and network layers.') +
+      '<div class="pcards n' + ids.length + '">' + ids.map(protoCard).join('') + '</div>' +
+      '<p class="section-more reveal"><a class="btn-ghost" href="' + href({ page: 'prototypes' }) + '">Explore all ' + PROTOS.length + ' prototypes ' + icon('arrow') + '</a></p></div></section>';
+  }
+  function closestProto(itKw) {
+    var best = null, d = Infinity;
+    PROTOS.forEach(function (p) { var m = protoModel(p); if (!m) return; var x = Math.abs(Math.log(itKw / m.it)); if (x < d) { d = x; best = p; } });
+    var campus = protoModel(PROTOS[2]), halls = Math.ceil(itKw / campus.perHall.it);
+    var h = best && best.id === 'campus' && halls !== campus.halls ? halls : 0, it = h * campus.perHall.it;
+    return { proto: best, halls: h, line: h ? (it / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' MW IT · ' + (h * campus.perHall.gpus).toLocaleString('en-US') + ' GPUs' : best ? protoLine(best) : '' };
+  }
+  var CORP_PROTOS = {
+    infrastructure: [['pod', 'hall', 'campus', 'floating'], { title: 'Infrastructure, <span class="grad">packaged as products.</span>', intro: 'Four reference facilities that combine these infrastructure capabilities, from a 1 MW modular pod to a 50 MW campus.' }],
+    solutions: [['pod', 'hall', 'campus', 'tactical', 'floating', 'orbital'], { label: 'Deployment models', title: 'Choose a starting <span class="grad">form factor.</span>', intro: 'Every solution maps to a deployment model. Start from the prototype closest to your workload, site and timeline, from deployable today to frontier concepts.' }],
+    technology: [['hall', 'campus', 'orbital'], { title: 'Architecture you can <span class="grad">walk through.</span>', intro: 'Explore how the integrated architecture appears in a rack-scale hall, a multi-hall campus and an orbital compute concept.' }],
+    delivery: [['pod', 'hall', 'campus', 'tactical'], { label: 'Productized delivery', title: 'Standard designs, <span class="grad">faster delivery.</span>', intro: 'Each prototype is a repeatable package (basis of design, equipment schedule and commissioning plan) adapted to your site instead of starting from a blank page.' }],
+    resources: [['pod', 'hall', 'tactical'], { title: 'Start from a prototype, <span class="grad">then model it.</span>', intro: 'Open a reference prototype, then load it into the digital twin to change density, cooling and power assumptions.' }]
+  };
   BY_SLUG.prototypes = { slug: 'prototypes', title: 'Data Center Prototypes', overview: 'Interactive reference designs for a modular AI pod, an AI factory hall, a hyperscale campus, and tactical, floating and orbital concepts, with compute, power, cooling and network layers.', group: 'prototypes', faqs: [] };
   var CORPORATE_PAGES = [
     ['infrastructure','Infrastructure','Data center facilities, power, cooling and compute infrastructure.',['infrastructure','gallery']],
@@ -864,7 +899,8 @@
   function corporatePage(page){
     var w=CORPORATE_PAGES.find(function(x){return x[0]===page;});if(!w)return null;
     var sections=homeSections().split(/(?=<section class="(?:sec\b|hero\b))/).filter(function(h){return h.indexOf("<section")===0;});
-    return renumber('<section class="sec corp-hero" style="padding-bottom:0"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="'+href({page:'home'})+'">Home</a><span>/</span><span aria-current="page">'+esc(w[1])+'</span></nav><h1>'+esc(w[1])+'</h1><p class="lead">'+esc(w[2])+'</p></div></section>'+w[3].map(function(id){return sections.find(function(h){return new RegExp('^<section[^>]*\\bid="'+id+'"').test(h);})||'';}).join(''));
+    var cp = CORP_PROTOS[page], strip = cp ? protoStrip(cp[0], Object.assign({ id: 'prototypes-related', band: page === 'solutions' || page === 'delivery' }, cp[1])) : '';
+    return renumber('<section class="sec corp-hero" style="padding-bottom:0"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="'+href({page:'home'})+'">Home</a><span>/</span><span aria-current="page">'+esc(w[1])+'</span></nav><h1>'+esc(w[1])+'</h1><p class="lead">'+esc(w[2])+'</p></div></section>'+w[3].map(function(id){return (id==='contact'?strip:'')+(sections.find(function(h){return new RegExp('^<section[^>]*\\bid="'+id+'"').test(h);})||'');}).join('')+(w[3].indexOf('contact')<0?strip:''));
   }
 
   /* Sequential "01 / …" eyebrows for whatever sections a page shows (delivery workstream labels excluded). */
@@ -1212,7 +1248,7 @@
       document.querySelectorAll('[data-gpu]').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-gpu') === +gpu.value); });
       var g = +gpu.value, ok = gpu.value !== '' && Number.isInteger(g) && g >= 1 && g <= 1000000;
       gpu.setAttribute('aria-invalid', !ok);
-      if (!ok) { $('oPower').textContent = 'Enter 1 – 1,000,000 GPUs'; $('useEstimate').disabled = true; ['oIt','oOv','oEnergy','oCost','oRacks','oPerRack','oCoolT','oCoolD'].forEach(function(id){ $(id).textContent = '—'; }); $('barIt').style.width = '0%'; $('barOv').style.width = '0%'; estimate = ''; return; }
+      if (!ok) { $('oPower').textContent = 'Enter 1 – 1,000,000 GPUs'; $('useEstimate').disabled = true; ['oIt','oOv','oEnergy','oCost','oRacks','oPerRack','oCoolT','oCoolD'].forEach(function(id){ $(id).textContent = '—'; }); if ($('oProto')) $('oProto').textContent = ''; $('barIt').style.width = '0%'; $('barOv').style.width = '0%'; estimate = ''; return; }
       var w = +$('watts').value, o = +$('overhead').value, pue = +$('pue').value, dens = +$('density').value, price = +$('price').value;
       var it = g * w / 1000 * (1 + o / 100), fac = it * pue, ov = fac - it, mwh = fac * 8760 / 1000, cost = fac * 8760 * price;
       var racks = Math.max(1, Math.ceil(it / dens)), perRack = g / racks;
@@ -1228,6 +1264,8 @@
         dens <= 80 ? ['Direct-to-chip liquid cooling', 'High-density GPU racks in this range usually call for liquid cooling evaluation.'] :
         ['Liquid cooling at extreme density', 'Direct-to-chip with facility water loops or immersion approaches warrant detailed engineering.'];
       $('oCoolT').textContent = cool[0]; $('oCoolD').textContent = ' ' + cool[1];
+      var cm = closestProto(it), op = $('oProto');
+      if (op && cm.proto) op.innerHTML = '<span>Closest reference prototype</span><a href="' + protoHref(cm.proto.id) + '"><b>' + esc(cm.proto.name) + (cm.halls ? ', scaled to ' + cm.halls + ' halls' : '') + '</b> · ' + esc(cm.proto.code) + ' · ' + esc(cm.line) + ' →</a>';
       estimate = 'Planner estimate: ' + fmt(g, 0) + ' GPUs × ' + w + ' W, +' + o + '% IT, PUE ' + pue.toFixed(2) + ', ' + dens + ' kW/rack → ' + P.join(' ') + ' facility, ~' + fmt(racks, 0) + ' racks, ' + $('oEnergy').textContent + '/yr.';
       $('useEstimate').disabled = false;
     }
@@ -1366,7 +1404,7 @@
     }
   }
 
-  var api = { PROTOS:PROTOS, protoModel:protoModel, protoSpecs:protoSpecs, protoScene:protoScene, procurementModel:procurementModel, procurementCsv:procurementCsv, campusModel:campusModel, twinModel:twinModel, gpu410Model:gpu410Model, gpuSlug:gpuSlug, gpu49Model:gpu49Model, GPU49:GPU49, cleanLifecycle: cleanLifecycle, portfolioModel: portfolioModel, projectModel: projectModel, advancedModels: advancedModels, tcoModel: tcoModel, architectureModel: architectureModel, SITE: SITE, PAGES: PAGES, GPU_WORKSPACES: GPU_WORKSPACES, CORPORATE_PAGES: CORPORATE_PAGES, header: header, footer: footer, renderMain: renderMain, meta: meta, LOGO: LOGO, esc: esc };
+  var api = { protoLine:protoLine, protosFor:protosFor, closestProto:closestProto, PROTOS:PROTOS, protoModel:protoModel, protoSpecs:protoSpecs, protoScene:protoScene, procurementModel:procurementModel, procurementCsv:procurementCsv, campusModel:campusModel, twinModel:twinModel, gpu410Model:gpu410Model, gpuSlug:gpuSlug, gpu49Model:gpu49Model, GPU49:GPU49, cleanLifecycle: cleanLifecycle, portfolioModel: portfolioModel, projectModel: projectModel, advancedModels: advancedModels, tcoModel: tcoModel, architectureModel: architectureModel, SITE: SITE, PAGES: PAGES, GPU_WORKSPACES: GPU_WORKSPACES, CORPORATE_PAGES: CORPORATE_PAGES, header: header, footer: footer, renderMain: renderMain, meta: meta, LOGO: LOGO, esc: esc };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.WincomSite = api;
