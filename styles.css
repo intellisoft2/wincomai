@@ -856,3 +856,20 @@ a.card[data-tone] .more{color:var(--tone)}
 .proto-hub-card h3{margin:10px 0 6px}.proto-hub-card .more{color:var(--ice)}
 @media (max-width:1080px){.pcards,.pcards.n4{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.pcards,.pcards.n4{grid-template-columns:1fr}}
+
+/* ======================================================================
+   4.23 — Geist display type: one crisp technical family, slightly smaller headings
+   ====================================================================== */
+:root{--display:"Geist","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4,.brand,.big,.stat b,.kpi b,.pager strong,.layer strong,.faq summary,.nav a{font-stretch:100%}
+h1{font-size:clamp(40px,5.8vw,84px);font-weight:600;letter-spacing:-.045em;word-spacing:0;line-height:1.03}
+.hero h1{letter-spacing:-.05em}
+.d-hero h1{font-size:clamp(38px,4.9vw,72px)}
+h2{font-size:clamp(30px,3.85vw,52px);font-weight:600;letter-spacing:-.04em;word-spacing:0;line-height:1.06}
+.sec-head h2{letter-spacing:-.04em}
+.cta h2{font-size:clamp(28px,3.3vw,46px)}
+h3{letter-spacing:-.02em}
+h1 .grad,h2 .grad,.cta h2 .grad{font-family:inherit;font-style:normal;font-weight:inherit;font-stretch:inherit;letter-spacing:inherit;font-size:1em;line-height:inherit;padding:0 0 .06em}
+.nav a{letter-spacing:-.005em}
+h1{letter-spacing:-.038em}.hero h1{font-size:clamp(34px,3.55vw,54px);letter-spacing:-.04em;line-height:1.04}
+h2,.sec-head h2{letter-spacing:-.032em}
