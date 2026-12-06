@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.17.0',
+    version: '4.17.1',
     build: '2026-12-05'
   };
 
@@ -112,14 +112,14 @@
 
   /* ---------------- Shared chrome ---------------- */
   function header() {
-    var items = [['infrastructure', 'Infrastructure'], ['solutions', 'Solutions'], ['technology', 'Technology'], ['showcase', 'Delivery'], ['engineering', 'Resources']];
+    var items = [['infrastructure', 'Infrastructure'], ['solutions', 'Solutions'], ['technology', 'Technology'], ['delivery', 'Delivery'], ['resources', 'Resources']];
     return '<a class="skip" href="#main">Skip to content</a>' +
       '<header class="site-header" id="top"><div class="wrap">' +
       '<a class="brand" href="' + href({ page: 'home' }) + '" aria-label="WincomAI Datacenter home">' + LOGO + '<span>WINCOM<b>AI</b><small>DATACENTER</small><span class="brand-endorsement">An Intellisoft Technologies company</span></span></a>' +
       '<button class="menu-btn" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>' +
       '<nav class="nav" id="nav" aria-label="Primary">' +
-      items.map(function (it) { return '<a data-sec="' + it[0] + '" href="' + href({ section: it[0] }) + '">' + it[1] + '</a>'; }).join('') +
-      '<a href="' + href({page:'gpu-technology-center'}) + '">GPU Center</a>' + '<a data-sec="about" href="'+href({section:'about'})+'">About</a>' + '<a class="btn" href="' + href({ section: 'contact' }) + '">Let’s connect ' + icon('arrow') + '</a>' +
+      items.map(function (it) { return '<a data-sec="' + it[0] + '" href="' + href({ page: it[0] }) + '">' + it[1] + '</a>'; }).join('') +
+      '<a href="' + href({page:'gpu-technology-center'}) + '">GPU Center</a>' + '<a data-sec="about" href="'+href({page:'about'})+'">About</a>' + '<a class="btn" href="' + href({ section: 'contact' }) + '">Let’s connect ' + icon('arrow') + '</a>' +
       '</nav></div><div class="progress" id="progress"></div></header>';
   }
 
@@ -136,7 +136,7 @@
       '<div><h4>Infrastructure</h4><ul>' + list('infrastructure') + '</ul></div>' +
       '<div><h4>Solutions</h4><ul>' + list('solutions') + '</ul></div>' +
       '<div><h4>Company</h4><ul>' + list('about') +
-      '<li><a href="'+(isGas()?SITE.domain+'/':'')+'capabilities.txt" download>Corporate capabilities brief</a></li><li><a href="'+(isGas()?SITE.domain+'/':'')+'capabilities.pdf">Corporate capabilities PDF</a></li><li><a href="' + href({ section: 'showcase' }) + '">Delivery capabilities</a></li><li><a href="' + href({ section: 'planner' }) + '">Capacity planner</a></li>' +
+      '<li><a href="'+(isGas()?SITE.domain+'/':'')+'capabilities.txt" download>Corporate capabilities brief</a></li><li><a href="'+(isGas()?SITE.domain+'/':'')+'capabilities.pdf">Corporate capabilities PDF</a></li><li><a href="' + href({ page: 'delivery' }) + '">Delivery capabilities</a></li><li><a href="' + href({ section: 'planner' }) + '">Capacity planner</a></li>' +
       '<li><a href="' + href({ section: 'contact' }) + '">Contact</a></li></ul></div>' +
       '</div><div class="foot-bottom"><span class="micro foot-legal"><span>© <span data-year>2026</span> WincomAI Datacenter. All rights reserved.</span><span class="build-stamp">Build v' + esc(SITE.version) + ' · ' + esc(SITE.build) + '</span></span>' +
       '<span class="micro">NVIDIA is a trademark of its respective owner; no affiliation is implied. Technical content is planning guidance, not confirmed deployed capacity.</span></div></div></footer>' +
@@ -237,7 +237,7 @@
       '<div><span class="eyebrow reveal"><span class="dot"></span>The infrastructure of intelligence</span>' +
       '<h1 class="reveal" style="--rd:.08s"><span class="line">Building AI data centers</span><span class="line grad">for demanding workloads.</span></h1>' +
       '<p class="lead reveal" style="--rd:.16s">Data center development, engineering and infrastructure integration for GPU-intensive AI, high-performance computing and enterprise workloads. From site and utility evaluation to commissioning and operational handover.</p>' +
-      '<div class="actions reveal" style="--rd:.24s"><a class="btn" href="' + href({ section: 'contact' }) + '">Discuss your project ' + icon('arrow') + '</a><a class="btn-ghost" href="' + href({ section: 'showcase' }) + '">Explore delivery capabilities</a></div>' +
+      '<div class="actions reveal" style="--rd:.24s"><a class="btn" href="' + href({ section: 'contact' }) + '">Discuss your project ' + icon('arrow') + '</a><a class="btn-ghost" href="' + href({ page: 'delivery' }) + '">Explore delivery capabilities</a></div>' +
       '<div class="hero-meta reveal" style="--rd:.32s"><span class="chip"><i></i>FAIRFAX, VIRGINIA</span><span class="chip"><i></i>DUBAI, UAE</span></div></div>' +
             '<figure class="hero-photo reveal">'+projectPhoto('facility',true)+'<figcaption>'+photoCaption('facility')+'</figcaption></figure>' +
       '</div></section>' + deliveryShowcase() + photoGallery() +
@@ -503,10 +503,24 @@
   function gpuNav(page){return '<nav class="gpu-workspace-nav" aria-label="GPU Center workspaces"><div class="wrap"><a href="'+href({page:'gpu-technology-center'})+'">GPU Center overview</a>'+GPU_WORKSPACES.map(function(w){return '<a '+(page===w[0]?'aria-current="page" ':'')+'href="'+href({page:w[0]})+'">'+esc(w[1])+'</a>';}).join('')+'</div></nav>';}
   function gpuHub(){return gpuNav('gpu-technology-center')+'<section class="sec" id="gpu-center"><div class="wrap"><span class="eyebrow">AI FACTORY / TECHNOLOGY CENTER</span><h1>GPU Technology Center</h1><p class="lead">Explore accelerator platforms and engineer your AI infrastructure from cluster sizing to campus delivery.</p><div class="grid g2">'+GPU_WORKSPACES.map(function(w){return '<article class="card" id="'+w[0]+'"><h3>'+esc(w[1])+'</h3><p>'+esc(w[2])+'</p><a class="btn-ghost" href="'+href({page:w[0]})+'">Open workspace →</a></article>';}).join('')+'</div></div></section>';}
   function gpuWorkspace(page){var w=GPU_WORKSPACES.find(function(x){return x[0]===page;});if(!w)return null;var html; if(page==='gpu-catalog'||page==='gpu-config'||page==='gpu-guidance'){var all=gpu49Html(),a=all.indexOf('<h3 id="gpu-catalog">'),b=all.indexOf('<h3 id="gpu-config">'),c=all.indexOf('<h3 id="gpu-guidance">');html='<section class="sec gpu49"><div class="wrap">'+(page==='gpu-catalog'?all.slice(a,b)+'</div></section>':page==='gpu-config'?all.slice(b,c)+'</div></section>':all.slice(c));}else{html=({'gpu-design':gpu410Html,'factory-twin':twinHtml,'campus-design':campusHtml,'procurement-studio':procurementHtml})[page]();}return gpuNav(page)+'<section class="sec gpu-workspace-intro"><div class="wrap"><span class="eyebrow">GPU CENTER / ENGINEERING</span><h1>'+esc(w[1])+'</h1><p class="lead">'+esc(w[2])+'</p></div></section>'+html;}
+  var CORPORATE_PAGES = [
+    ['infrastructure','Infrastructure','Data center facilities, power, cooling and compute infrastructure.',['infrastructure','gallery']],
+    ['solutions','Solutions','AI infrastructure deployment models and customer workloads.',['solutions']],
+    ['technology','Technology','Integrated architecture and interactive capacity planning.',['technology','planner','contact']],
+    ['delivery','Delivery','Data center development, construction and operational handover.',['showcase','process']],
+    ['resources','Resources','Engineering tools, project planning and infrastructure analysis.',['engineering','contact']],
+    ['about','About','WincomAI Datacenter, regional offices and collaboration.',['about','partners']]
+  ];
+  CORPORATE_PAGES.forEach(function(w){BY_SLUG[w[0]]={slug:w[0],title:w[1],overview:w[2],group:w[0],faqs:[]};});
+  function corporatePage(page){
+    var w=CORPORATE_PAGES.find(function(x){return x[0]===page;});if(!w)return null;
+    var sections=home().split(/(?=<section class="(?:sec\b|hero\b))/).filter(function(h){return h.indexOf("<section")===0;});
+    return '<section class="sec" style="padding-bottom:0"><div class="wrap"><a href="'+href({page:'home'})+'">Home</a> / '+esc(w[1])+'<h1>'+esc(w[1])+'</h1><p class="lead">'+esc(w[2])+'</p></div></section>'+w[3].map(function(id){return sections.find(function(h){return new RegExp('^<section[^>]*\\bid="'+id+'"').test(h);})||'';}).join('');
+  }
   function renderMain(page) {
     if (page === 'home') return home();
     if (page === '404') return notFound();
-    return gpuWorkspace(page) || detail(page);
+    return corporatePage(page) || gpuWorkspace(page) || detail(page);
   }
 
   function meta(page) {
@@ -602,6 +616,8 @@
     if (page === 'campus-design') initCampus();
     if (page === 'procurement-studio') initProcurement();
     if (page === 'home') { initCanvas(); initCounters(); initLayers(); initPlanner(); initForm(); initEngineering(); }
+    if (page === 'technology') { initLayers(); initPlanner(); initForm(); }
+    if (page === 'resources') { initForm(); initEngineering(); }
   }
 
   function initCounters() {
@@ -931,7 +947,7 @@
     }
   }
 
-  var api = { procurementModel:procurementModel, procurementCsv:procurementCsv, campusModel:campusModel, twinModel:twinModel, gpu410Model:gpu410Model, gpuSlug:gpuSlug, gpu49Model:gpu49Model, GPU49:GPU49, cleanLifecycle: cleanLifecycle, portfolioModel: portfolioModel, projectModel: projectModel, advancedModels: advancedModels, tcoModel: tcoModel, architectureModel: architectureModel, SITE: SITE, PAGES: PAGES, GPU_WORKSPACES: GPU_WORKSPACES, header: header, footer: footer, renderMain: renderMain, meta: meta, LOGO: LOGO, esc: esc };
+  var api = { procurementModel:procurementModel, procurementCsv:procurementCsv, campusModel:campusModel, twinModel:twinModel, gpu410Model:gpu410Model, gpuSlug:gpuSlug, gpu49Model:gpu49Model, GPU49:GPU49, cleanLifecycle: cleanLifecycle, portfolioModel: portfolioModel, projectModel: projectModel, advancedModels: advancedModels, tcoModel: tcoModel, architectureModel: architectureModel, SITE: SITE, PAGES: PAGES, GPU_WORKSPACES: GPU_WORKSPACES, CORPORATE_PAGES: CORPORATE_PAGES, header: header, footer: footer, renderMain: renderMain, meta: meta, LOGO: LOGO, esc: esc };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.WincomSite = api;
