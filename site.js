@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.19.0',
+    version: '4.20.0',
     build: '2026-12-06'
   };
 
@@ -116,7 +116,7 @@
 
   /* ---------------- Shared chrome ---------------- */
   function header() {
-    var items = [['infrastructure', 'Infrastructure'], ['solutions', 'Solutions'], ['technology', 'Technology'], ['delivery', 'Delivery'], ['resources', 'Resources']];
+    var items = [['infrastructure', 'Infrastructure'], ['solutions', 'Solutions'], ['technology', 'Technology'], ['prototypes', 'Prototypes'], ['delivery', 'Delivery'], ['resources', 'Resources']];
     return '<a class="skip" href="#main">Skip to content</a>' +
       '<header class="site-header" id="top"><div class="wrap">' +
       '<a class="brand" href="' + href({ page: 'home' }) + '" aria-label="WincomAI Datacenter home">' + LOGO + '<span>WINCOM<b>AI</b><small>DATACENTER</small><span class="brand-endorsement">An Intellisoft Technologies company</span></span></a>' +
@@ -390,7 +390,7 @@
     on(result,'dragstart',function(e){var b=e.target.closest('[data-twin]');if(b)e.dataTransfer.setData('text/plain',b.dataset.twin);});on(result,'dragover',function(e){if(e.target.closest('[data-twin]'))e.preventDefault();});on(result,'drop',function(e){var b=e.target.closest('[data-twin]');if(b){e.preventDefault();var a=e.dataTransfer.getData('text/plain');if(/^\d+$/.test(a))swap(Number(a),Number(b.dataset.twin));}});
     function snapshot(){return {version:1,inputs:inputs,order:order,assessment:model,status:'Preliminary planning only'};}
     function download(name,data,type){var u=URL.createObjectURL(new Blob([data],{type:type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);}
-    on(f,'submit',function(e){e.preventDefault();calc();});on(f,'input',function(){model=null;result.textContent='Update factory to recalculate.';});on($('twin-save'),'click',function(){if(calc())try{localStorage.setItem('wincom-twin-v1',JSON.stringify(snapshot()));status.textContent='Saved on this browser.';}catch(e){status.textContent='Local storage unavailable.';}});on($('twin-load'),'click',function(){try{var s=JSON.parse(localStorage.getItem('wincom-twin-v1')||'null');if(!s||s.version!==1)throw Error('No saved design.');var m=twinModel(s.inputs);if(!Array.isArray(s.order)||s.order.length!==m.racks||new Set(s.order).size!==m.racks||s.order.some(function(i){return !Number.isInteger(i)||i<1||i>m.racks;}))throw Error('Invalid saved layout.');Object.keys(s.inputs).forEach(function(k){if(f.elements.namedItem(k))f.elements.namedItem(k).value=s.inputs[k];});order=s.order;calc();status.textContent='Design restored.';}catch(e){status.textContent=e.message;}});on($('twin-export'),'click',function(){if(calc())download('wincom-factory-twin.json',JSON.stringify(snapshot(),null,2),'application/json');});on($('twin-csv'),'click',function(){if(calc())download('wincom-equipment.csv','Item,Quantity,Unit\nCompute racks,'+model.racks+',each\nAccelerators,'+model.gpus+',each\nUPS modules,'+model.upsUnits+',each\nCDUs,'+model.cduUnits+',each\nCompute allowance,'+model.capex+',USD\n','text/csv');});on($('twin-print'),'click',function(){if(calc()){document.body.classList.add('twin-print');try{window.print();}finally{document.body.classList.remove('twin-print');}}});calc();}
+    on(f,'submit',function(e){e.preventDefault();calc();});on(f,'input',function(){model=null;result.textContent='Update factory to recalculate.';});on($('twin-save'),'click',function(){if(calc())try{localStorage.setItem('wincom-twin-v1',JSON.stringify(snapshot()));status.textContent='Saved on this browser.';}catch(e){status.textContent='Local storage unavailable.';}});on($('twin-load'),'click',function(){try{var s=JSON.parse(localStorage.getItem('wincom-twin-v1')||'null');if(!s||s.version!==1)throw Error('No saved design.');var m=twinModel(s.inputs);if(!Array.isArray(s.order)||s.order.length!==m.racks||new Set(s.order).size!==m.racks||s.order.some(function(i){return !Number.isInteger(i)||i<1||i>m.racks;}))throw Error('Invalid saved layout.');Object.keys(s.inputs).forEach(function(k){if(f.elements.namedItem(k))f.elements.namedItem(k).value=s.inputs[k];});order=s.order;calc();status.textContent='Design restored.';}catch(e){status.textContent=e.message;}});on($('twin-export'),'click',function(){if(calc())download('wincom-factory-twin.json',JSON.stringify(snapshot(),null,2),'application/json');});on($('twin-csv'),'click',function(){if(calc())download('wincom-equipment.csv','Item,Quantity,Unit\nCompute racks,'+model.racks+',each\nAccelerators,'+model.gpus+',each\nUPS modules,'+model.upsUnits+',each\nCDUs,'+model.cduUnits+',each\nCompute allowance,'+model.capex+',USD\n','text/csv');});on($('twin-print'),'click',function(){if(calc()){document.body.classList.add('twin-print');try{window.print();}finally{document.body.classList.remove('twin-print');}}});try{var pin=JSON.parse(sessionStorage.getItem('wincom-proto')||'null');if(pin){sessionStorage.removeItem('wincom-proto');Object.keys(pin).forEach(function(n){var el=f.elements.namedItem(n);if(el)el.value=pin[n];});}}catch(e){}calc();if(pin)status.textContent='Prototype loaded into the digital twin.';}
 
   function gpu410Model(x){
     function n(k,min,max){var v=Number(x[k]);if(x[k]===''||x[k]==null||!Number.isInteger(v)||v<min||v>max)throw Error('Check '+k+' ('+min+'–'+max+').');return v;}
@@ -518,6 +518,239 @@
   function gpuNav(page){return '<nav class="gpu-workspace-nav" aria-label="GPU Center workspaces"><div class="wrap"><a '+(page==='gpu-technology-center'?'aria-current="page" ':'')+'href="'+href({page:'gpu-technology-center'})+'">GPU Center overview</a>'+GPU_WORKSPACES.map(function(w){return '<a '+(page===w[0]?'aria-current="page" ':'')+'href="'+href({page:w[0]})+'">'+esc(w[1])+'</a>';}).join('')+'</div></nav>';}
   function gpuHub(){return gpuNav('gpu-technology-center')+'<section class="sec" id="gpu-center"><div class="wrap"><span class="eyebrow">AI FACTORY / TECHNOLOGY CENTER</span><h1>GPU Technology Center</h1><p class="lead">Explore accelerator platforms and engineer your AI infrastructure from cluster sizing to campus delivery.</p><div class="grid g2">'+GPU_WORKSPACES.map(function(w){return '<article class="card" id="'+w[0]+'"><h3>'+esc(w[1])+'</h3><p>'+esc(w[2])+'</p><a class="btn-ghost" href="'+href({page:w[0]})+'">Open workspace →</a></article>';}).join('')+'</div></div></section>';}
   function gpuWorkspace(page){var w=GPU_WORKSPACES.find(function(x){return x[0]===page;});if(!w)return null;var html; if(page==='gpu-catalog'||page==='gpu-config'||page==='gpu-guidance'){var all=gpu49Html(),a=all.indexOf('<h3 id="gpu-catalog">'),b=all.indexOf('<h3 id="gpu-config">'),c=all.indexOf('<h3 id="gpu-guidance">');html='<section class="sec gpu49"><div class="wrap">'+(page==='gpu-catalog'?all.slice(a,b)+'</div></section>':page==='gpu-config'?all.slice(b,c)+'</div></section>':all.slice(c));}else{html=({'gpu-design':gpu410Html,'factory-twin':twinHtml,'campus-design':campusHtml,'procurement-studio':procurementHtml})[page]();}return gpuNav(page)+'<section class="sec gpu-workspace-intro"><div class="wrap"><span class="eyebrow">GPU CENTER / ENGINEERING</span><h1>'+esc(w[1])+'</h1><p class="lead">'+esc(w[2])+'</p></div></section>'+html;}
+  /* ======================================================================
+   * 4.20 — Data center prototypes: isometric reference designs drawn as SVG.
+   * Pure string renderers (Node pre-render + browser). Numbers come from twinModel().
+   * ====================================================================== */
+  var PROTO_BASE = { delta: 10, rate: 0.1, load: 75, cost: 0, price: 0, bill: 0, opex: 0 };
+  var PROTOS = [
+    { id: 'pod', code: 'WAI-PR-01', name: 'Modular AI Pod', tag: 'Prefabricated · enterprise and edge', tone: 'lime',
+      summary: 'Factory-built compute, power and cooling modules on a prepared pad, for organizations that need private AI capacity quickly.',
+      halls: 1, inputs: { racks: 12, cols: 6, kw: 80, pue: 1.25, liquid: 75, ups: 500, cdu: 400, gpu: 32 },
+      facts: ['Two prefabricated compute modules, six racks each', 'Direct-to-chip liquid cooling with rear-door heat exchangers', 'Skid-mounted UPS, switchgear and standby generator', 'Expands module by module on the same pad'],
+      fit: 'Enterprise AI, inference at the edge, secure on-premises training' },
+    { id: 'hall', code: 'WAI-PR-02', name: 'AI Factory Hall', tag: 'Rack-scale liquid-cooled hall', tone: 'ice',
+      summary: 'A single high-density hall built around 72-GPU rack-scale systems, with a CDU gallery, dedicated power room and heat-rejection yard.',
+      halls: 1, inputs: { racks: 64, cols: 8, kw: 132, pue: 1.2, liquid: 85, ups: 1500, cdu: 1500, gpu: 72 },
+      facts: ['Eight rows of eight rack-scale systems in contained aisles', 'CDU gallery on the secondary liquid loop', 'Power room with UPS lineup and medium-voltage switchgear', 'Dry coolers and chillers in an adjacent mechanical yard'],
+      fit: 'GPU cloud, foundation-model training, national research compute' },
+    { id: 'campus', code: 'WAI-PR-03', name: 'Hyperscale AI Campus', tag: 'Multi-hall, utility-scale', tone: 'violet',
+      summary: 'Four identical AI factory halls on one site, sharing a utility substation, central cooling plant and diverse fiber routes, delivered in phases.',
+      halls: 4, inputs: { racks: 96, cols: 12, kw: 132, pue: 1.2, liquid: 85, ups: 2500, cdu: 1500, gpu: 72 },
+      facts: ['Four halls built in phases against utility capacity', 'On-site substation with redundant utility feeds', 'Central plant with shared heat rejection', 'Two diverse fiber entries into a campus network core'],
+      fit: 'Hyperscale and sovereign AI programs, multi-tenant GPU campuses' }
+  ];
+  function protoModel(p) {
+    var x = {}; Object.keys(PROTO_BASE).forEach(function (k) { x[k] = PROTO_BASE[k]; }); Object.keys(p.inputs).forEach(function (k) { x[k] = p.inputs[k]; });
+    var m = twinModel(x), h = p.halls;
+    return { halls: h, racks: m.racks * h, kw: m.racks ? x.kw : 0, gpus: m.gpus * h, it: m.it * h, facility: m.facility * h, liquid: m.liquidHeat * h, flow: m.flow * h, ups: m.upsUnits * h, cdu: m.cduUnits * h, energy: m.energy * h, perHall: m };
+  }
+  function protoSpecs(p) {
+    var m = protoModel(p), mw = function (kw) { return (kw / 1000).toLocaleString('en-US', { maximumFractionDigits: kw < 10000 ? 2 : 1 }); };
+    return [['IT load', mw(m.it) + ' MW'], ['Facility load', mw(m.facility) + ' MW'], ['GPU positions', m.gpus.toLocaleString('en-US')], ['Compute racks', m.racks.toLocaleString('en-US')],
+      ['Rack density', m.kw + ' kW'], ['Liquid heat capture', mw(m.liquid) + ' MW'], ['Coolant flow', Math.round(m.flow / 60).toLocaleString('en-US') + ' L/s'], ['UPS modules (N)', m.ups.toLocaleString('en-US')],
+      ['CDUs (N)', m.cdu.toLocaleString('en-US')], ['Annual energy', (m.energy / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' GWh']];
+  }
+
+  /* Isometric scene builder. x → right-down, y → left-down, z → up. */
+  function isoScene(S) {
+    var items = [], top = [], minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+    function P(x, y, z) { var a = (x - y) * 0.866 * S, b = (x + y) * 0.5 * S - z * S; if (a < minX) minX = a; if (a > maxX) maxX = a; if (b < minY) minY = b; if (b > maxY) maxY = b; return a.toFixed(1) + ' ' + b.toFixed(1); }
+    function poly(pts, cls) { return '<path class="' + cls + '" d="M' + pts.map(function (q) { return P(q[0], q[1], q[2]); }).join('L') + 'Z"/>'; }
+    var api = {
+      slab: function (x, y, w, d, cls) { items.push({ k: -1e6 + items.length, s: poly([[x, y, 0], [x + w, y, 0], [x + w, y + d, 0], [x, y + d, 0]], cls || 'slab') }); },
+      box: function (o) {
+        var x = o.x, y = o.y, z = o.z || 0, w = o.w, d = o.d, h = o.h, s = '<g class="k-' + o.kind + '" data-l="' + o.layer + '">' +
+          poly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], 'l') +
+          poly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], 'r') +
+          poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], 't');
+        var i;
+        if (o.units > 1) { s += '<path class="sep" d="'; for (i = 1; i < o.units; i++) { var sx = x + w * i / o.units; s += 'M' + P(sx, y + d, z + h * 0.06) + 'L' + P(sx, y + d, z + h * 0.94); } s += '"/>'; }
+        if (o.leds) { for (i = 0; i < o.units; i++) { var lx = x + w * (i + 0.5) / o.units, q = P(lx, y + d, z + h * 0.72).split(' '), q2 = P(lx, y + d, z + h * 0.45).split(' '); s += '<circle class="led d' + (i % 4) + '" cx="' + q[0] + '" cy="' + q[1] + '" r="' + (S * 0.13).toFixed(1) + '"/><circle class="led d' + ((i + 2) % 4) + '" cx="' + q2[0] + '" cy="' + q2[1] + '" r="' + (S * 0.13).toFixed(1) + '"/>'; } }
+        if (o.fans) { for (i = 0; i < o.fans; i++) { var fq = P(x + w * (i + 0.5) / o.fans, y + d / 2, z + h).split(' '); s += '<ellipse class="fan" cx="' + fq[0] + '" cy="' + fq[1] + '" rx="' + (Math.min(w / o.fans, d) * 0.36 * S).toFixed(1) + '" ry="' + (Math.min(w / o.fans, d) * 0.21 * S).toFixed(1) + '"/>'; } }
+        items.push({ k: (o.key != null ? o.key : x + w / 2 + y + d / 2 + z * 0.5), s: s + '</g>' });
+      },
+      shell: function (x, y, w, d, h, roofLift) {
+        items.push({ k: -5e5 + items.length, s: poly([[x, y, 0], [x + w, y, 0], [x + w, y + d, 0], [x, y + d, 0]], 'floor') + '<path class="wall" d="M' + P(x, y + d, 0) + 'L' + P(x, y, 0) + 'L' + P(x + w, y, 0) + 'M' + P(x, y, 0) + 'L' + P(x, y, h) + 'M' + P(x, y + d, 0) + 'L' + P(x, y + d, h) + 'M' + P(x + w, y, 0) + 'L' + P(x + w, y, h) + 'M' + P(x, y + d, h) + 'L' + P(x, y, h) + 'L' + P(x + w, y, h) + '"/>' });
+        top.push('<path class="wall" d="M' + P(x + w, y + d, 0) + 'L' + P(x + w, y + d, h) + 'M' + P(x, y + d, 0) + 'L' + P(x + w, y + d, 0) + 'L' + P(x + w, y, 0) + 'M' + P(x, y + d, h) + 'L' + P(x + w, y + d, h) + 'L' + P(x + w, y, h) + '"/>');
+        top.push('<g class="roof" style="--dz:' + (roofLift * S) + 'px">' + poly([[x, y, h + roofLift], [x + w, y, h + roofLift], [x + w, y + d, h + roofLift], [x, y + d, h + roofLift]], 'rf') + '</g>');
+      },
+      flow: function (layer, pts, cls) { top.push('<path class="fl ' + (cls || layer) + '" data-l="' + layer + '" d="M' + pts.map(function (q) { return P(q[0], q[1], q[2]); }).join('L') + '"/>'); },
+      spot: function (n, x, y, z, layer) { var q = P(x, y, z).split(' '); top.push('<g class="hs" data-l="' + layer + '" data-hs="' + n + '"><circle cx="' + q[0] + '" cy="' + q[1] + '" r="8.5"/><text x="' + q[0] + '" y="' + (Number(q[1]) + 3.6).toFixed(1) + '">' + n + '</text></g>'); },
+      render: function (label) {
+        items.sort(function (a, b) { return a.k - b.k; });
+        var pad = S * 2.5, vb = [minX - pad, minY - pad, maxX - minX + pad * 2, maxY - minY + pad * 2].map(function (v) { return v.toFixed(0); }).join(' ');
+        return '<svg class="pv" viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(label) + '">' + items.map(function (i) { return i.s; }).join('') + top.join('') + '</svg>';
+      }
+    };
+    return api;
+  }
+  function rackRows(sc, x0, y0, rows, perRow, pitch, deep) {
+    for (var r = 0; r < rows; r++) sc.box({ kind: 'rack', layer: 'compute', x: x0, y: y0 + r * pitch, w: perRow * 1.2, d: deep || 1.2, h: 2.4, units: perRow, leds: true });
+  }
+  function equipRow(sc, kind, layer, n, x, y, w, d, h, gap, fans) {
+    for (var i = 0; i < n; i++) sc.box({ kind: kind, layer: layer, x: x + i * (w + gap), y: y, w: w, d: d, h: h, fans: fans });
+  }
+  /* Hotspots: [label, layer, detail, x, y, z] */
+  var PROTO_SPOTS = {
+    pod: [['Compute modules', 'compute', 'Two prefabricated modules, six liquid-cooled racks each, with in-row CDUs and contained hot aisles.', 8.5, 4.2, 3.4],
+      ['Power skid', 'power', 'Utility transformer, switchgear and skid-mounted UPS sized to the module load, with room for an N+1 module.', 23, 3.3, 2.8],
+      ['Standby generator', 'power', 'Diesel or HVO standby generation with automatic transfer; sized to the critical load.', 22.5, 9.8, 3],
+      ['Heat rejection', 'cooling', 'Adiabatic dry coolers reject liquid-loop heat; fans step with load to hold supply temperature.', 23.5, 15.2, 2.2],
+      ['Network and security', 'network', 'Fiber entry, firewall and fabric spine in a secured cabinet, with diverse carrier paths.', 9.5, 16.1, 2.8]],
+    hall: [['Compute hall', 'compute', '64 rack-scale systems in eight contained rows; 72 GPUs per rack on an NVLink-class domain.', 12, 12, 3],
+      ['CDU gallery', 'cooling', 'Coolant distribution units isolate the facility water loop from the technology cooling loop.', 21.5, 9, 2.6],
+      ['Power room', 'power', 'UPS lineup, battery strings and low-voltage switchgear feeding rack busway.', 31, 6, 2.8],
+      ['Substation and generators', 'power', 'Medium-voltage intake, step-down transformers and standby generators.', 50, 14, 3.2],
+      ['Mechanical yard', 'cooling', 'Dry coolers and trim chillers reject heat from the facility water loop.', 22, -9.5, 2.4],
+      ['Meet-me room', 'network', 'Diverse fiber entries terminate here before the spine-leaf and InfiniBand or Ethernet fabric.', 2.5, 25.5, 3]],
+    campus: [['Phase 1 hall (cutaway)', 'compute', '96 rack-scale systems per hall; this hall is drawn with its roof lifted.', 50, 35, 3],
+      ['Halls 2–4', 'compute', 'Identical halls built in phases as utility capacity and demand are confirmed.', 15, 10, 8],
+      ['Utility substation', 'power', 'High-voltage intake with redundant feeds and main transformers serving every hall.', -12, 22, 4],
+      ['Central cooling plant', 'cooling', 'Shared heat rejection and pumping for the facility water loop across all halls.', 74, 8, 3.6],
+      ['Diverse fiber entries', 'network', 'Two physically separate fiber routes feed a campus network core.', 30, 50, 1.5]]
+  };
+  function protoScene(id) {
+    var sc, i;
+    if (id === 'pod') {
+      sc = isoScene(15);
+      sc.slab(-1, -1, 33, 20);
+      [2, 9].forEach(function (y) { sc.shell(2, y, 13, 4.4, 3.2, 1.6); rackRows(sc, 3, y + 1.6, 1, 6, 0); sc.box({ kind: 'cdu', layer: 'cooling', x: 11.6, y: y + 1.4, w: 1.6, d: 1.6, h: 2.4 }); });
+      sc.box({ kind: 'pwr', layer: 'power', x: 27, y: 2, w: 3, d: 3, h: 2.4 });
+      sc.box({ kind: 'pwr', layer: 'power', x: 22, y: 2.4, w: 3.6, d: 2.2, h: 2.4, units: 3 });
+      sc.box({ kind: 'pwr', layer: 'power', x: 17, y: 2.4, w: 4, d: 2.2, h: 2.4, units: 2 });
+      sc.box({ kind: 'gen', layer: 'power', x: 19, y: 8.6, w: 6.5, d: 2.6, h: 2.6 });
+      equipRow(sc, 'cool', 'cooling', 2, 18, 14, 5, 2.6, 1.8, 1, 3);
+      sc.box({ kind: 'net', layer: 'network', x: 8, y: 14.6, w: 3, d: 1.6, h: 2.4, units: 2 });
+      sc.flow('power', [[28.5, 3.5, 2.4], [28.5, 3.5, 4], [16, 3.5, 4], [16, 4.2, 4], [15, 4.2, 3.2]]);
+      sc.flow('power', [[16, 4.2, 4], [16, 11.2, 4], [15, 11.2, 3.2]]);
+      sc.flow('power', [[22.2, 8.6, 2.6], [22.2, 5, 4]]);
+      sc.flow('cooling', [[20.5, 14, 1.8], [20.5, 14, 3.9], [16.4, 14, 3.9], [16.4, 6.2, 3.9], [13.2, 6.2, 3.6]], 'cs');
+      sc.flow('cooling', [[16.4, 13.2, 3.9], [13.2, 13.2, 3.6]], 'cs');
+      sc.flow('cooling', [[26.5, 14, 1.8], [26.5, 14, 4.4], [17.2, 14, 4.4], [17.2, 7, 4.4], [13.2, 7, 3.8]], 'cr');
+      sc.flow('network', [[9.5, 14.6, 2.4], [9.5, 13.4, 2.8], [9.5, 6.4, 2.8]]);
+      sc.flow('network', [[4, 19, 0.1], [8, 15.6, 0.1]]);
+    } else if (id === 'hall') {
+      sc = isoScene(10);
+      sc.slab(-8, -14, 66, 49);
+      sc.shell(0, 0, 44, 28, 7, 5);
+      rackRows(sc, 4, 3, 8, 8, 2.9);
+      var m = protoModel(PROTOS[1]).perHall;
+      for (i = 0; i < Math.min(m.cduUnits, 8); i++) sc.box({ kind: 'cdu', layer: 'cooling', x: 19.5, y: 3 + i * 2.9, w: 1.8, d: 1.8, h: 2.2 });
+      for (i = 0; i < Math.min(m.upsUnits, 8); i++) sc.box({ kind: 'pwr', layer: 'power', x: 26 + (i % 4) * 3.2, y: 3 + Math.floor(i / 4) * 4.5, w: 2.4, d: 1.4, h: 2.4, units: 2 });
+      sc.box({ kind: 'pwr', layer: 'power', x: 26, y: 13, w: 12.4, d: 1.4, h: 2.4, units: 8 });
+      sc.box({ kind: 'bat', layer: 'power', x: 26, y: 17.5, w: 12.4, d: 4, h: 2, units: 6 });
+      sc.box({ kind: 'net', layer: 'network', x: 1, y: 23, w: 3, d: 4, h: 2.4, units: 3 });
+      equipRow(sc, 'cool', 'cooling', 5, 4, -11, 6, 3, 2, 1.4, 3);
+      equipRow(sc, 'pwr', 'power', 2, 48, 1, 4, 4, 3, 2);
+      for (i = 0; i < 4; i++) sc.box({ kind: 'gen', layer: 'power', x: 48, y: 11 + i * 4.2, w: 6, d: 2.6, h: 2.6, key: 66 + i * 4 });
+      sc.flow('power', [[50, 3, 3], [50, 3, 8], [32, 3, 8], [32, 4, 5.5]]);
+      sc.flow('power', [[32, 14, 5.5], [32, 14, 8], [16, 14, 8], [16, 3, 8], [16, 3, 3.2]]);
+      sc.flow('power', [[51, 12, 2.6], [51, 7, 8]]);
+      sc.flow('cooling', [[7, -8, 2], [7, -1, 6.4], [20.4, -1, 6.4], [20.4, 3, 2.2]], 'cs');
+      sc.flow('cooling', [[20.4, 3, 6.4], [20.4, 23.4, 6.4]], 'cs');
+      sc.flow('cooling', [[18.5, 4, 6], [18.5, 24, 6]], 'cr');
+      sc.flow('cooling', [[29, -8, 2], [29, -1.6, 6], [22.4, -1.6, 6], [22.4, 3.9, 2.2]], 'cr');
+      sc.flow('network', [[-7, 25, 0.1], [1, 25, 0.1]]);
+      sc.flow('network', [[2.5, 23, 2.4], [2.5, 23, 6.6], [2.5, 3.5, 6.6], [4, 3.5, 6.6]]);
+      sc.flow('network', [[2.5, 20.9, 6.6], [12, 20.9, 6.6], [12, 3.6, 6.6]]);
+    } else {
+      sc = isoScene(6);
+      sc.slab(-20, -8, 104, 64);
+      sc.slab(-20, 24, 104, 3, 'road'); sc.slab(32, -8, 3, 64, 'road');
+      [[0, 0], [38, 0], [0, 30]].forEach(function (o) {
+        sc.box({ kind: 'bldg', layer: 'compute', x: o[0], y: o[1], w: 30, d: 20, h: 7, units: 6 });
+        for (i = 0; i < 5; i++) sc.box({ kind: 'cool', layer: 'cooling', x: o[0] + 2 + i * 5.4, y: o[1] + 3, w: 4.4, d: 3, h: 1.4, z: 7, fans: 2, key: o[0] + o[1] + 25.1 + i * 0.01 });
+      });
+      sc.shell(38, 30, 30, 20, 7, 6);
+      rackRows(sc, 41, 32.5, 8, 12, 2.1, 1.1);
+      sc.box({ kind: 'cdu', layer: 'cooling', x: 57, y: 32.5, w: 2, d: 15, h: 2.2, units: 6 });
+      sc.box({ kind: 'pwr', layer: 'power', x: 61, y: 32.5, w: 5, d: 15, h: 2.4, units: 6 });
+      equipRow(sc, 'pwr', 'power', 3, -16, 4, 4, 4, 3.4, 2);
+      sc.box({ kind: 'pwr', layer: 'power', x: -16, y: 12, w: 16 * 0.9, d: 6, h: 2.4, units: 4, key: -2 });
+      sc.box({ kind: 'cool', layer: 'cooling', x: 72, y: 2, w: 9, d: 14, h: 3.4, units: 3, fans: 3 });
+      sc.box({ kind: 'net', layer: 'network', x: 26, y: 47, w: 5, d: 4, h: 2.4, units: 2, key: 82 });
+      sc.flow('power', [[-10, 6, 3.4], [-10, 6, 9], [15, 6, 9], [15, 6, 7]]);
+      sc.flow('power', [[0, 9, 9], [36, 9, 9], [36, 10, 9], [53, 10, 9], [53, 10, 7]]);
+      sc.flow('power', [[-4, 9, 9], [-4, 37, 9], [0, 37, 7]]);
+      sc.flow('power', [[36, 10, 9], [36, 40, 9], [53, 40, 9]]);
+      sc.flow('cooling', [[72, 9, 3.4], [70, 9, 9.5], [70, 28, 9.5], [64, 28, 9.5], [58, 33, 6]], 'cs');
+      sc.flow('cooling', [[70, 9, 9.5], [68, 6, 9.5], [68, 6, 7]], 'cs');
+      sc.flow('cooling', [[72, 12, 3.4], [71, 12, 10.5], [71, 27, 10.5], [32, 27, 10.5], [15, 27, 10.5], [15, 30, 7]], 'cr');
+      sc.flow('network', [[18, 56, 0.1], [28, 51, 0.1]]);
+      sc.flow('network', [[84, 56, 0.1], [36, 56, 0.1], [31, 51, 0.1]]);
+      sc.flow('network', [[28.5, 47, 2.4], [28.5, 47, 9.6], [28.5, 25.5, 9.6], [15, 25.5, 9.6], [15, 20, 7]]);
+      sc.flow('network', [[28.5, 25.5, 9.6], [53, 25.5, 9.6], [53, 20, 7]]);
+      sc.flow('network', [[28.5, 40, 9.6], [38, 40, 7]]);
+      sc.flow('network', [[28.5, 40, 9.6], [15, 40, 9.6], [15, 30, 9.6]]);
+    }
+    (PROTO_SPOTS[id] || []).forEach(function (s, n) { sc.spot(n + 1, s[3], s[4], s[5], s[1]); });
+    var p = PROTOS.filter(function (x) { return x.id === id; })[0];
+    return sc.render(p.name + ' isometric prototype: compute, power, cooling and network layers');
+  }
+  var PROTO_LAYERS = [['all', 'All systems'], ['compute', 'Compute'], ['power', 'Power'], ['cooling', 'Cooling'], ['network', 'Network']];
+  function protoStage(p, idx, interactive) {
+    var specs = protoSpecs(p), spots = PROTO_SPOTS[p.id];
+    return '<div class="proto-stage" data-show="all" data-roof="open">' +
+      '<div class="proto-plate"><span>' + esc(p.code) + '</span><span>Rev ' + esc(SITE.version) + '</span><span>Concept · not to scale</span></div>' +
+      (interactive ? '<div class="proto-tools"><div class="proto-layers" role="group" aria-label="Show system layer">' + PROTO_LAYERS.map(function (l, i) { return '<button type="button" data-layer="' + l[0] + '" aria-pressed="' + (i === 0) + '"' + (l[0] !== 'all' ? ' data-tone="' + { compute: 'lime', power: 'amber', cooling: 'ice', network: 'violet' }[l[0]] + '"' : '') + '>' + l[1] + '</button>'; }).join('') + '</div><button type="button" class="proto-roof-btn" aria-pressed="true">Roof lifted</button></div>' : '') +
+      '<figure class="proto-figure">' + protoScene(p.id) + '</figure>' +
+      (interactive ? '<div class="proto-side"><ol class="proto-spots">' + spots.map(function (s, n) { return '<li><button type="button" data-spot="' + (n + 1) + '" data-l="' + s[1] + '"><b>' + (n + 1) + '</b><span>' + esc(s[0]) + '</span></button></li>'; }).join('') + '</ol><p class="proto-detail" aria-live="polite"><b>' + esc(spots[0][0]) + '</b>' + esc(spots[0][2]) + '</p></div>' : '') +
+      '</div>' +
+      (interactive ? '<dl class="proto-specs">' + specs.map(function (s) { return '<div><dt>' + s[0] + '</dt><dd>' + s[1] + '</dd></div>'; }).join('') + '</dl>' : '');
+  }
+  function prototypesPage() {
+    return '<section class="sec corp-hero proto-hero" style="padding-bottom:0"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="' + href({ page: 'home' }) + '">Home</a><span>/</span><span aria-current="page">Prototypes</span></nav>' +
+      '<span class="eyebrow">Reference designs</span><h1>Data center <span class="grad">prototypes.</span></h1>' +
+      '<p class="lead">Three reference facilities that show how compute, power, cooling and networks fit together at different scales. Turn system layers on and off, lift the roof, and explore each building block. Every figure is calculated from the same model as the digital twin.</p>' +
+      '<div class="proto-tabs" role="tablist" aria-label="Prototypes">' + PROTOS.map(function (p, i) { var m = protoModel(p); return '<button type="button" role="tab" id="tab-pr-' + p.id + '" aria-controls="pr-' + p.id + '" aria-selected="' + (i === 0) + '" data-tone="' + p.tone + '"><small>' + esc(p.code) + '</small><b>' + esc(p.name) + '</b><span>' + (m.it / 1000).toLocaleString('en-US', { maximumFractionDigits: m.it < 10000 ? 2 : 1 }) + ' MW IT · ' + m.gpus.toLocaleString('en-US') + ' GPUs</span></button>'; }).join('') + '</div></div></section>' +
+      PROTOS.map(function (p, i) {
+        return '<section class="sec proto-panel" id="pr-' + p.id + '" role="tabpanel" aria-labelledby="tab-pr-' + p.id + '" data-tone="' + p.tone + '"' + (i ? ' hidden' : '') + '><div class="wrap">' +
+          '<div class="proto-head"><div><span class="eyebrow">' + esc(p.code) + ' / ' + esc(p.tag) + '</span><h2>' + esc(p.name) + '</h2><p>' + esc(p.summary) + '</p></div>' +
+          '<div class="actions"><a class="btn" data-proto-twin="' + p.id + '" href="' + href({ page: 'factory-twin' }) + '">Open in digital twin ' + icon('arrow') + '</a><a class="btn-ghost" href="' + href({ section: 'contact', interest: p.id === 'campus' ? 'hyperscale-development' : p.id === 'pod' ? 'scalable-capacity' : 'gpu-accelerated-computing' }) + '">Discuss this design</a></div></div>' +
+          protoStage(p, i, true) +
+          '<div class="proto-notes"><div><h3>Design features</h3><ul>' + p.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div><div><h3>Typical fit</h3><p>' + esc(p.fit) + '</p><h3>Planning basis</h3><p>' + p.inputs.kw + ' kW per rack, ' + p.inputs.gpu + ' GPUs per rack, PUE ' + p.inputs.pue + ', ' + p.inputs.liquid + '% liquid heat capture, ' + PROTO_BASE.delta + ' °C loop rise, ' + PROTO_BASE.load + '% average load' + (p.halls > 1 ? ', ' + p.halls + ' halls' : '') + '. UPS and CDU counts are capacity-only, before redundancy.</p></div></div>' +
+          '</div></section>';
+      }).join('') +
+      '<section class="sec"><div class="wrap"><p class="micro proto-disclaimer">Conceptual reference prototypes for planning conversations. They are not built WincomAI facilities, certified engineering designs or confirmed capacity. Final designs depend on site, utility, climate, equipment selection and code requirements.</p></div></section>';
+  }
+  function protoSpotlight() {
+    var p = PROTOS[1];
+    return '<section class="sec band proto-spot" id="prototypes-overview"><div class="wrap"><div class="proto-spot-grid">' +
+      '<div class="reveal"><span class="eyebrow">00 / Data center prototypes</span><h2>See the facility <span class="grad">before it is built.</span></h2>' +
+      '<p>Interactive reference designs for a modular AI pod, a rack-scale AI factory hall and a multi-hall hyperscale campus — with power, cooling and network layers you can explore.</p>' +
+      '<div class="proto-mini">' + PROTOS.map(function (q) { var m = protoModel(q); return '<a data-tone="' + q.tone + '" href="' + href({ page: 'prototypes' }) + (isGas() ? '/' : '#') + 'pr-' + q.id + '"><b>' + esc(q.name) + '</b><span>' + (m.it / 1000).toLocaleString('en-US', { maximumFractionDigits: m.it < 10000 ? 2 : 1 }) + ' MW · ' + m.gpus.toLocaleString('en-US') + ' GPUs</span>' + icon('right') + '</a>'; }).join('') + '</div>' +
+      '<a class="btn" href="' + href({ page: 'prototypes' }) + '">Explore the prototypes ' + icon('arrow') + '</a></div>' +
+      '<a class="proto-spot-fig reveal" href="' + href({ page: 'prototypes' }) + (isGas() ? '/' : '#') + 'pr-hall" aria-label="Open the AI Factory Hall prototype">' + protoStage(p, 1, false) + '</a>' +
+      '</div></div></section>';
+  }
+  function initProtos() {
+    var tabs = document.querySelectorAll('.proto-tabs [role=tab]');
+    if (!tabs.length) return;
+    function select(id, focus) {
+      tabs.forEach(function (t) { var on_ = t.getAttribute('aria-controls') === 'pr-' + id; t.setAttribute('aria-selected', on_); t.tabIndex = on_ ? 0 : -1; if (on_ && focus) t.focus(); });
+      document.querySelectorAll('.proto-panel').forEach(function (p) { p.hidden = p.id !== 'pr-' + id; });
+    }
+    tabs.forEach(function (t, i) {
+      on(t, 'click', function () { select(t.getAttribute('aria-controls').slice(3)); });
+      on(t, 'keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); var n = tabs[(i + d + tabs.length) % tabs.length]; select(n.getAttribute('aria-controls').slice(3), true); });
+    });
+    var want = (location.hash.match(/pr-(pod|hall|campus)/) || [])[1]; if (want) { select(want); setTimeout(function () { var el = $('pr-' + want); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }, 60); }
+    document.querySelectorAll('.proto-panel').forEach(function (panel) {
+      var stage = panel.querySelector('.proto-stage'), detail = panel.querySelector('.proto-detail'), spots = PROTO_SPOTS[panel.id.slice(3)];
+      function show(layer) { stage.setAttribute('data-show', layer); panel.querySelectorAll('[data-layer]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-layer') === layer); }); }
+      function spot(n) { var s = spots[n - 1]; if (!s) return; detail.innerHTML = '<b>' + esc(s[0]) + '</b>' + esc(s[2]); panel.querySelectorAll('[data-spot]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-spot') === String(n)); }); panel.querySelectorAll('.hs').forEach(function (h) { h.classList.toggle('on', h.getAttribute('data-hs') === String(n)); }); show(s[1]); }
+      panel.querySelectorAll('[data-layer]').forEach(function (b) { on(b, 'click', function () { show(b.getAttribute('data-layer')); }); });
+      panel.querySelectorAll('[data-spot]').forEach(function (b) { on(b, 'click', function () { spot(Number(b.getAttribute('data-spot'))); }); });
+      on(panel.querySelector('svg.pv'), 'click', function (e) { var h = e.target.closest && e.target.closest('.hs'); if (h) spot(Number(h.getAttribute('data-hs'))); });
+      var roof = panel.querySelector('.proto-roof-btn');
+      on(roof, 'click', function () { var open = stage.getAttribute('data-roof') !== 'open'; stage.setAttribute('data-roof', open ? 'open' : 'closed'); roof.setAttribute('aria-pressed', open); roof.textContent = open ? 'Roof lifted' : 'Roof closed'; });
+    });
+    document.querySelectorAll('[data-proto-twin]').forEach(function (a) {
+      on(a, 'click', function () { var p = PROTOS.filter(function (x) { return x.id === a.getAttribute('data-proto-twin'); })[0]; try { sessionStorage.setItem('wincom-proto', JSON.stringify(p.inputs)); } catch (e) {} });
+    });
+  }
+  BY_SLUG.prototypes = { slug: 'prototypes', title: 'Data Center Prototypes', overview: 'Interactive reference designs for a modular AI pod, a rack-scale AI factory hall and a hyperscale AI campus, with compute, power, cooling and network layers.', group: 'prototypes', faqs: [] };
   var CORPORATE_PAGES = [
     ['infrastructure','Infrastructure','Data center facilities, power, cooling and compute infrastructure.',['infrastructure','gallery']],
     ['solutions','Solutions','AI infrastructure deployment models and customer workloads.',['solutions']],
@@ -598,11 +831,12 @@
         var k = p.slug === 'dubai-uae' ? 'px-dubai-desert' : 'px-capitol-panorama';
         return '<a class="region-tile reveal' + (photoAvailable(k) ? '' : ' is-art') + '" data-tone="' + (p.slug === 'dubai-uae' ? 'ice' : 'lime') + '" href="' + href({ page: p.slug }) + '">' + (photoAvailable(k) ? projectPhoto(k) : artwork(p)) + '<span><small>' + esc(p.region || '') + '</small><b>' + esc(p.short || p.title) + '</b></span></a>';
       }).join('') + '</div></div></div></section>';
-    return renumber(hero + stats + capabilities + gpu + delivery + marquee + planner + process + resources + about + contact);
+    return renumber(hero + stats + capabilities + gpu + protoSpotlight() + delivery + marquee + planner + process + resources + about + contact);
   }
   function renderMain(page) {
     if (page === 'home') return home();
     if (page === '404') return notFound();
+    if (page === 'prototypes') return prototypesPage();
     return corporatePage(page) || gpuWorkspace(page) || detail(page);
   }
 
@@ -698,6 +932,7 @@
     if (page === 'factory-twin') initTwin();
     if (page === 'campus-design') initCampus();
     if (page === 'procurement-studio') initProcurement();
+    if (page === 'prototypes') initProtos();
     if (page === 'home') { initCanvas(); initCounters(); initLayers(); initPlanner(); initForm(); initEngineering(); }
     if (page === 'technology') { initLayers(); initPlanner(); initForm(); }
     if (page === 'resources') { initForm(); initEngineering(); }
@@ -1030,7 +1265,7 @@
     }
   }
 
-  var api = { procurementModel:procurementModel, procurementCsv:procurementCsv, campusModel:campusModel, twinModel:twinModel, gpu410Model:gpu410Model, gpuSlug:gpuSlug, gpu49Model:gpu49Model, GPU49:GPU49, cleanLifecycle: cleanLifecycle, portfolioModel: portfolioModel, projectModel: projectModel, advancedModels: advancedModels, tcoModel: tcoModel, architectureModel: architectureModel, SITE: SITE, PAGES: PAGES, GPU_WORKSPACES: GPU_WORKSPACES, CORPORATE_PAGES: CORPORATE_PAGES, header: header, footer: footer, renderMain: renderMain, meta: meta, LOGO: LOGO, esc: esc };
+  var api = { PROTOS:PROTOS, protoModel:protoModel, protoSpecs:protoSpecs, protoScene:protoScene, procurementModel:procurementModel, procurementCsv:procurementCsv, campusModel:campusModel, twinModel:twinModel, gpu410Model:gpu410Model, gpuSlug:gpuSlug, gpu49Model:gpu49Model, GPU49:GPU49, cleanLifecycle: cleanLifecycle, portfolioModel: portfolioModel, projectModel: projectModel, advancedModels: advancedModels, tcoModel: tcoModel, architectureModel: architectureModel, SITE: SITE, PAGES: PAGES, GPU_WORKSPACES: GPU_WORKSPACES, CORPORATE_PAGES: CORPORATE_PAGES, header: header, footer: footer, renderMain: renderMain, meta: meta, LOGO: LOGO, esc: esc };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.WincomSite = api;
