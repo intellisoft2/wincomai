@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.16.2',
+    version: '4.17.0',
     build: '2026-12-05'
   };
 
@@ -112,14 +112,14 @@
 
   /* ---------------- Shared chrome ---------------- */
   function header() {
-    var items = [['infrastructure', 'Infrastructure'], ['solutions', 'Solutions'], ['technology', 'Technology'], ['showcase', 'Delivery'], ['engineering', 'Resources'], ['about', 'About']];
+    var items = [['infrastructure', 'Infrastructure'], ['solutions', 'Solutions'], ['technology', 'Technology'], ['showcase', 'Delivery'], ['engineering', 'Resources']];
     return '<a class="skip" href="#main">Skip to content</a>' +
       '<header class="site-header" id="top"><div class="wrap">' +
       '<a class="brand" href="' + href({ page: 'home' }) + '" aria-label="WincomAI Datacenter home">' + LOGO + '<span>WINCOM<b>AI</b><small>DATACENTER</small><span class="brand-endorsement">An Intellisoft Technologies company</span></span></a>' +
       '<button class="menu-btn" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>' +
       '<nav class="nav" id="nav" aria-label="Primary">' +
       items.map(function (it) { return '<a data-sec="' + it[0] + '" href="' + href({ section: it[0] }) + '">' + it[1] + '</a>'; }).join('') +
-      '<a href="' + href({page:'gpu-technology-center'}) + '">GPU Center</a>' + '<a class="btn" href="' + href({ section: 'contact' }) + '">Let’s connect ' + icon('arrow') + '</a>' +
+      '<a href="' + href({page:'gpu-technology-center'}) + '">GPU Center</a>' + '<a data-sec="about" href="'+href({section:'about'})+'">About</a>' + '<a class="btn" href="' + href({ section: 'contact' }) + '">Let’s connect ' + icon('arrow') + '</a>' +
       '</nav></div><div class="progress" id="progress"></div></header>';
   }
 
@@ -430,7 +430,7 @@
       '<figure class="d-art reveal">' + (pagePhoto(slug)?projectPhoto(pagePhoto(slug),true)+'<figcaption>'+photoCaption(pagePhoto(slug))+'</figcaption>':artwork(p)+'<figcaption>Engineering illustration / '+esc(p.title)+'</figcaption>') + '</figure>' +
       '</div></section>' +
 
-      (slug === 'gpu-technology-center' ? gpu49Html()+gpu410Html()+twinHtml()+campusHtml()+procurementHtml() : '') + deliveryDetail(p) + '<nav class="subnav" aria-label="On this page"><div class="wrap">' +
+      (slug === 'gpu-technology-center' ? gpuHub() : '') + deliveryDetail(p) + '<nav class="subnav" aria-label="On this page"><div class="wrap">' +
       [['d-overview', 'Overview'], ['d-focus', 'Focus areas'], ['d-usecases', 'Use cases'], ['d-design', 'Design decisions'], ['d-roadmap', 'Roadmap'], ['d-deliverables', 'Deliverables'], ['d-faq', 'FAQ']].map(function (x) { return '<a href="#' + x[0] + '" data-sub="' + x[0] + '">' + x[1] + '</a>'; }).join('') +
       '</div></nav>' +
 
@@ -490,10 +490,23 @@
     return '<section class="nf"><div class="wrap"><div class="code grad">404</div><h2>This rack is empty.</h2><p>The page you were looking for doesn’t exist or has moved.</p><div class="actions" style="justify-content:center;display:flex;gap:12px;margin-top:28px"><a class="btn" href="' + href({ page: 'home' }) + '">Back to home ' + icon('arrow') + '</a><a class="btn-ghost" href="' + href({ section: 'contact' }) + '">Contact us</a></div></div></section>';
   }
 
+  var GPU_WORKSPACES = [
+    ['gpu-catalog','Accelerator catalog','Compare NVIDIA and AMD reference accelerators and open individual product profiles.'],
+    ['gpu-config','Cluster configurator','Size compute, memory, storage, power and preliminary equipment quantities.'],
+    ['gpu-guidance','Engineering guidance','Review architecture, software, cooling, networking and acceptance requirements.'],
+    ['gpu-design','AI factory design','Compare accelerator metrics and plan independent fabric rails and rack arrangements.'],
+    ['factory-twin','Digital twin','Arrange racks and evaluate power, cooling and operating economics.'],
+    ['campus-design','Campus designer','Model multiple halls, rack capacity and UPS redundancy.'],
+    ['procurement-studio','Procurement studio','Build equipment schedules and track supplier quotations and purchase order drafts.']
+  ];
+  GPU_WORKSPACES.forEach(function(w){BY_SLUG[w[0]]={slug:w[0],title:w[1],overview:w[2],group:'technology',faqs:[]};});
+  function gpuNav(page){return '<nav class="gpu-workspace-nav" aria-label="GPU Center workspaces"><div class="wrap"><a href="'+href({page:'gpu-technology-center'})+'">GPU Center overview</a>'+GPU_WORKSPACES.map(function(w){return '<a '+(page===w[0]?'aria-current="page" ':'')+'href="'+href({page:w[0]})+'">'+esc(w[1])+'</a>';}).join('')+'</div></nav>';}
+  function gpuHub(){return gpuNav('gpu-technology-center')+'<section class="sec" id="gpu-center"><div class="wrap"><span class="eyebrow">AI FACTORY / TECHNOLOGY CENTER</span><h1>GPU Technology Center</h1><p class="lead">Explore accelerator platforms and engineer your AI infrastructure from cluster sizing to campus delivery.</p><div class="grid g2">'+GPU_WORKSPACES.map(function(w){return '<article class="card" id="'+w[0]+'"><h3>'+esc(w[1])+'</h3><p>'+esc(w[2])+'</p><a class="btn-ghost" href="'+href({page:w[0]})+'">Open workspace →</a></article>';}).join('')+'</div></div></section>';}
+  function gpuWorkspace(page){var w=GPU_WORKSPACES.find(function(x){return x[0]===page;});if(!w)return null;var html; if(page==='gpu-catalog'||page==='gpu-config'||page==='gpu-guidance'){var all=gpu49Html(),a=all.indexOf('<h3 id="gpu-catalog">'),b=all.indexOf('<h3 id="gpu-config">'),c=all.indexOf('<h3 id="gpu-guidance">');html='<section class="sec gpu49"><div class="wrap">'+(page==='gpu-catalog'?all.slice(a,b)+'</div></section>':page==='gpu-config'?all.slice(b,c)+'</div></section>':all.slice(c));}else{html=({'gpu-design':gpu410Html,'factory-twin':twinHtml,'campus-design':campusHtml,'procurement-studio':procurementHtml})[page]();}return gpuNav(page)+'<section class="sec gpu-workspace-intro"><div class="wrap"><span class="eyebrow">GPU CENTER / ENGINEERING</span><h1>'+esc(w[1])+'</h1><p class="lead">'+esc(w[2])+'</p></div></section>'+html;}
   function renderMain(page) {
     if (page === 'home') return home();
     if (page === '404') return notFound();
-    return detail(page);
+    return gpuWorkspace(page) || detail(page);
   }
 
   function meta(page) {
@@ -582,7 +595,12 @@
       subs.forEach(function (a) { var t = $(a.getAttribute('data-sub')); if (t) sio.observe(t); });
       cleanups.push(function () { sio.disconnect(); });
     }
-    if (page === 'gpu-technology-center') {initGpu49();initGpu410();initTwin();initCampus();initProcurement();}
+    if (page === 'gpu-catalog') on($('gpu49vendor'),'change',function(e){document.querySelectorAll('[data-vendor]').forEach(function(r){r.hidden=e.target.value!=='All'&&r.dataset.vendor!==e.target.value;});});
+    if (page === 'gpu-config') initGpu49();
+    if (page === 'gpu-design') initGpu410();
+    if (page === 'factory-twin') initTwin();
+    if (page === 'campus-design') initCampus();
+    if (page === 'procurement-studio') initProcurement();
     if (page === 'home') { initCanvas(); initCounters(); initLayers(); initPlanner(); initForm(); initEngineering(); }
   }
 
@@ -913,7 +931,7 @@
     }
   }
 
-  var api = { procurementModel:procurementModel, procurementCsv:procurementCsv, campusModel:campusModel, twinModel:twinModel, gpu410Model:gpu410Model, gpuSlug:gpuSlug, gpu49Model:gpu49Model, GPU49:GPU49, cleanLifecycle: cleanLifecycle, portfolioModel: portfolioModel, projectModel: projectModel, advancedModels: advancedModels, tcoModel: tcoModel, architectureModel: architectureModel, SITE: SITE, PAGES: PAGES, header: header, footer: footer, renderMain: renderMain, meta: meta, LOGO: LOGO, esc: esc };
+  var api = { procurementModel:procurementModel, procurementCsv:procurementCsv, campusModel:campusModel, twinModel:twinModel, gpu410Model:gpu410Model, gpuSlug:gpuSlug, gpu49Model:gpu49Model, GPU49:GPU49, cleanLifecycle: cleanLifecycle, portfolioModel: portfolioModel, projectModel: projectModel, advancedModels: advancedModels, tcoModel: tcoModel, architectureModel: architectureModel, SITE: SITE, PAGES: PAGES, GPU_WORKSPACES: GPU_WORKSPACES, header: header, footer: footer, renderMain: renderMain, meta: meta, LOGO: LOGO, esc: esc };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.WincomSite = api;

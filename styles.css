@@ -512,3 +512,4 @@ a.card:hover .card-photo img{transform:scale(1.04)}
 
 /* Corporate identity 4.16.1 */
 .brand{flex-shrink:0}.brand svg{flex-shrink:0}.brand-endorsement{display:block;font:500 10px/1.25 var(--body, sans-serif);letter-spacing:0;color:#c4cdd6;margin-top:5px}.brand small{letter-spacing:.26em}
+.gpu-workspace-nav{background:#252b32;border-bottom:1px solid #48545f;padding:16px 0}.gpu-workspace-nav .wrap{display:flex;flex-wrap:wrap;gap:10px}.gpu-workspace-nav a{padding:8px 12px;border:1px solid #48545f;border-radius:4px;color:#c4cdd6}.gpu-workspace-nav a:hover,.gpu-workspace-nav a[aria-current=page]{color:#101316;background:#b9f43d}.gpu-workspace-intro{padding-bottom:24px}.gpu-workspace-intro+.sec{padding-top:24px}
