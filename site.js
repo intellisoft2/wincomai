@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.30.0',
+    version: '4.31.0',
     build: '2026-12-07'
   };
 
@@ -816,7 +816,7 @@
           '<div class="proto-notes"><div><h3>Design features</h3><ul>' + p.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div><div><h3>Typical fit</h3><p>' + esc(p.fit) + '</p><h3>Planning basis</h3><p>' + (p.basis ? esc(p.basis) : p.inputs.kw + ' kW per rack, ' + p.inputs.gpu + ' GPUs per rack, PUE ' + p.inputs.pue + ', ' + p.inputs.liquid + '% liquid heat capture, ' + PROTO_BASE.delta + ' °C loop rise, ' + PROTO_BASE.load + '% average load' + (p.halls > 1 ? ', ' + p.halls + ' halls' : '') + '. UPS and CDU counts are capacity-only, before redundancy.' + (p.note ? ' ' + esc(p.note) : '')) + '</p></div></div>' +
           '</div></section>';
       }).join('') +
-      '<section class="sec"><div class="wrap"><p class="micro proto-disclaimer">Conceptual reference prototypes for planning conversations. They are not built WincomAI facilities, certified engineering designs or confirmed capacity. Final designs depend on site, utility, climate, equipment selection and code requirements.</p></div></section>';
+      '';
   }
   function protoSpotlight() {
     var p = PROTOS[1];
