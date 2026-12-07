@@ -912,13 +912,22 @@ h2,.sec-head h2{letter-spacing:-.032em}
 .orbital-status span{padding:6px 10px;border-radius:999px;border:1px solid #a78bfa77;color:#cbbaff;background:#a78bfa18;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
 .orbital-visual{position:relative;display:block;aspect-ratio:4/5;max-height:720px;width:100%;border-radius:26px;overflow:hidden;border:1px solid #a78bfa55;background:#000;
   box-shadow:0 0 0 1px #ffffff0d inset,0 40px 120px -30px #a78bfa66,0 0 80px -20px #71d9ff44}
-.orbital-visual .project-photo{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;animation:orbitDrift 22s ease-in-out infinite alternate}
-.orbital-visual .project-photo+.project-photo{animation:orbitDrift 22s ease-in-out infinite alternate,orbitFade 16s ease-in-out infinite}
+.orbital-slide{position:absolute;inset:0;opacity:0;animation:orbitShow 36s linear infinite;animation-delay:calc(var(--i) * 6s)}
+.orbital-slide:first-child{opacity:1}
+.orbital-slide .project-photo{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;animation:orbitDrift 12s ease-in-out infinite alternate}
+.orbital-slide[data-k=orbconst] .project-photo{object-position:74% 50%}
+.orbital-slide[data-k=orbhelios] .project-photo{object-position:50% 50%}
 .orbital-tag{position:absolute;left:18px;bottom:18px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:9px 12px;border-radius:8px;background:#06080cc7;border:1px solid #a78bfa55;color:#e7e0ff}
 .orbital-visual::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 -120px 120px -60px #06080ccc;pointer-events:none}
 .orbital-visual:hover{border-color:#a78bfa99}
 @keyframes orbitDrift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.5%,-1%,0)}}
-@keyframes orbitFade{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.orbital-visual .project-photo{animation:none}.orbital-visual .project-photo+.project-photo{opacity:0}}
+@keyframes orbitShow{0%{opacity:0}3%,16.67%{opacity:1}20%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.orbital-slide,.orbital-slide .project-photo{animation:none}.orbital-slide+.orbital-slide{opacity:0}}
 @media (max-width:900px){.orbital-grid{grid-template-columns:1fr}.orbital-visual{aspect-ratio:4/5;max-height:560px}.orbital-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:480px){.orbital-facts{grid-template-columns:1fr}}
+
+/* 4.34 — orbital rendering strip on the prototype tab */
+.proto-strip-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:-6px 0 18px}
+.psg-item{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:12px;border:1px solid #ffffff17;background:#0b0e12}
+.psg-item .project-photo{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;transition:transform .5s var(--ease)}
+.psg-item:hover .project-photo{transform:scale(1.06)}.psg-item:hover{border-color:#a78bfa88}
