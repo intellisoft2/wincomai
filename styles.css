@@ -931,3 +931,9 @@ h2,.sec-head h2{letter-spacing:-.032em}
 .psg-item{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:12px;border:1px solid #ffffff17;background:#0b0e12}
 .psg-item .project-photo{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;transition:transform .5s var(--ease)}
 .psg-item:hover .project-photo{transform:scale(1.06)}.psg-item:hover{border-color:#a78bfa88}
+
+/* v4.35 Technology page photo stack */
+.tech-mosaic .home-mosaic-item.tall{grid-row:span 2}
+.tech-mosaic .home-mosaic-cap span{color:var(--lime);text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+@media (max-width:900px){.tech-mosaic .home-mosaic-item.wide{grid-row:span 2;min-height:0}}
+@media (max-width:540px){.tech-mosaic{grid-auto-rows:240px}.tech-mosaic .home-mosaic-item.wide,.tech-mosaic .home-mosaic-item.tall{grid-row:span 1;grid-column:auto}.tech-mosaic .home-mosaic-item.tall{grid-row:span 2}}
