@@ -876,5 +876,22 @@ h2,.sec-head h2{letter-spacing:-.032em}
 /* 4.24 — concept renderings on the prototypes page */
 .proto-render{position:relative;margin:0 0 18px;border-radius:22px;overflow:hidden;border:1px solid #ffffff1f;background:#11171d}
 .proto-render img{display:block;width:100%;height:clamp(240px,38vw,520px);object-fit:cover}
-.proto-render-tag{position:absolute;left:16px;top:16px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:8px 11px;border-radius:8px;background:#0d1115cc;color:var(--text);backdrop-filter:blur(6px)}
 .proto-render figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 14px;font:500 12.5px/1.4 var(--mono);color:#e6ebf0;background:linear-gradient(transparent,#0d1115e6)}
+/* 4.29 — homepage photography */
+.home-mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(170px,16vw,250px);gap:14px}
+.home-mosaic-item{position:relative;display:block;overflow:hidden;border-radius:18px;border:1px solid #ffffff17;background:#141a20;color:var(--text)}
+.home-mosaic-item.wide{grid-column:span 2;grid-row:span 2}
+.home-mosaic-item .project-photo{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;transition:transform .7s var(--ease)}
+.home-mosaic-item:hover .project-photo{transform:scale(1.04)}
+.home-mosaic-cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:3px;padding:44px 18px 14px;background:linear-gradient(transparent,#0d1115f0)}
+.home-mosaic-cap b{font:600 16px/1.2 var(--display);letter-spacing:-.01em}
+.home-mosaic-cap span{font:500 12px/1.35 var(--mono);color:#cdd5dc}
+.home-mosaic-item.wide .home-mosaic-cap b{font-size:21px}
+.home-mosaic-item:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.deliv-tile{padding-top:0}
+.deliv-photo{display:block;margin:0 -24px 22px;height:150px;overflow:hidden;border-bottom:1px solid #ffffff14}
+.deliv-photo .project-photo{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;transition:transform .7s var(--ease)}
+.deliv-tile:hover .deliv-photo .project-photo{transform:scale(1.05)}
+.deliv-tile:not(:has(.deliv-photo)){padding-top:28px}
+@media (max-width:900px){.home-mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.home-mosaic-item.wide{grid-column:span 2;grid-row:span 1;min-height:240px}}
+@media (max-width:540px){.home-mosaic{grid-template-columns:1fr;grid-auto-rows:200px}.home-mosaic-item.wide{grid-column:auto}}
