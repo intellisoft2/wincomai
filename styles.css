@@ -873,3 +873,8 @@ h1 .grad,h2 .grad,.cta h2 .grad{font-family:inherit;font-style:normal;font-weigh
 .nav a{letter-spacing:-.005em}
 h1{letter-spacing:-.038em}.hero h1{font-size:clamp(34px,3.55vw,54px);letter-spacing:-.04em;line-height:1.04}
 h2,.sec-head h2{letter-spacing:-.032em}
+/* 4.24 — concept renderings on the prototypes page */
+.proto-render{position:relative;margin:0 0 18px;border-radius:22px;overflow:hidden;border:1px solid #ffffff1f;background:#11171d}
+.proto-render img{display:block;width:100%;height:clamp(240px,38vw,520px);object-fit:cover}
+.proto-render-tag{position:absolute;left:16px;top:16px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:8px 11px;border-radius:8px;background:#0d1115cc;color:var(--text);backdrop-filter:blur(6px)}
+.proto-render figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 14px;font:500 12.5px/1.4 var(--mono);color:#e6ebf0;background:linear-gradient(transparent,#0d1115e6)}

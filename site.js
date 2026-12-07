@@ -18,8 +18,8 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.23.0',
-    build: '2026-12-06'
+    version: '4.24.0',
+    build: '2026-12-07'
   };
 
   var GROUPS = {
@@ -190,7 +190,7 @@
    * (WINCOM_ENV.photos), falling back to the public website copy. Missing photos fall back to artwork. */
   var PHOTOS_BUILT = root.WINCOM_PHOTOS_BUILT || ["px-racks-cables","px-corridor","px-racks-hall","px-patch-panel","px-fiber-panel","px-fiber-switch","px-substation","px-transformers","px-dubai-skyline","px-dubai-desert","px-capitol","px-capitol-panorama","px-circuit","px-solar","px-wind-solar","px-construction-site","px-pipes"];
   var PHOTO_META = root.WINCOM_PHOTO_META || {"px-racks-cables":{"alt":"Data center server room with network racks and cabling","caption":"Server racks and structured cabling"},"px-corridor":{"alt":"Data center corridor lined with server racks","caption":"Data center aisle with server racks"},"px-racks-hall":{"alt":"Data center hall with multiple rows of server racks","caption":"Rows of compute racks in a data hall"},"px-patch-panel":{"alt":"Network cables plugged into a patch panel","caption":"Network patch panel and cabling"},"px-fiber-panel":{"alt":"Fiber optic cables organized in a data center patch panel","caption":"Fiber optic patching"},"px-fiber-switch":{"alt":"Optical fiber cables connected to switch ports in a server room","caption":"Optical fiber connections at a network switch"},"px-substation":{"alt":"High-voltage electrical substation with steel structures and power lines","caption":"High-voltage utility substation"},"px-transformers":{"alt":"Electrical transformers at an outdoor power station","caption":"Power transformers at a utility station"},"px-dubai-skyline":{"alt":"Dubai skyline with the Burj Khalifa under a clear blue sky","caption":"Dubai, United Arab Emirates"},"px-dubai-desert":{"alt":"Dubai skyline seen across the desert","caption":"Dubai skyline from the desert"},"px-capitol":{"alt":"United States Capitol building in Washington, D.C.","caption":"United States Capitol, Washington, D.C."},"px-capitol-panorama":{"alt":"Panoramic view of the United States Capitol in Washington, D.C.","caption":"Washington, D.C."},"px-circuit":{"alt":"Close-up of microchips and components on a circuit board","caption":"Server-grade silicon and circuitry"},"px-solar":{"alt":"Aerial view of a large solar farm","caption":"Utility-scale solar generation"},"px-wind-solar":{"alt":"Renewable energy site with wind turbines and solar panels","caption":"Wind and solar renewable energy"},"px-construction-site":{"alt":"Aerial view of a steel-frame construction site with machinery","caption":"Steel-frame construction"},"px-pipes":{"alt":"Industrial pipe and valve system in a mechanical room","caption":"Mechanical pipework and valves"}};
-  var SITE_PHOTOS = {cooling:['Aerial view of closed-loop liquid cooling equipment and pipework',1403,934,'Closed-loop liquid cooling infrastructure'],facility:['Aerial view of a data center building with rooftop mechanical equipment',2000,795,'Data center facility and rooftop mechanical systems'],construction:['Large data center campus under construction with site works and storage tanks',1236,696,'Large-scale data center campus construction']};
+  var SITE_PHOTOS = {cooling:['Aerial view of closed-loop liquid cooling equipment and pipework',1403,934,'Closed-loop liquid cooling infrastructure'],facility:['Aerial view of a data center building with rooftop mechanical equipment',2000,795,'Data center facility and rooftop mechanical systems'],construction:['Large data center campus under construction with site works and storage tanks',1236,696,'Large-scale data center campus construction'],podsite:['Concept rendering of a modular AI pod site in a desert valley, with stacked compute modules, dry coolers, a substation and solar canopies',1600,1067,'Concept rendering: Modular AI Pod site'],aicampus:['Concept rendering of a multi-hall AI campus at dusk, with data halls, a utility substation, a cooling plant and solar canopies',1600,1067,'Concept rendering: Hyperscale AI Campus']};
   function drivePhotos() { return (isGas() && env().photos) || {}; }
   function photoAvailable(key) {
     if (!key) return false;
@@ -528,7 +528,7 @@
   var PROTOS = [
     { id: 'pod', code: 'WAI-PR-01', name: 'Modular AI Pod', tag: 'Prefabricated · enterprise and edge', tone: 'lime',
       summary: 'Factory-built compute, power and cooling modules on a prepared pad, for organizations that need private AI capacity quickly.',
-      halls: 1, inputs: { racks: 12, cols: 6, kw: 80, pue: 1.25, liquid: 75, ups: 500, cdu: 400, gpu: 32 },
+      photo: 'podsite', halls: 1, inputs: { racks: 12, cols: 6, kw: 80, pue: 1.25, liquid: 75, ups: 500, cdu: 400, gpu: 32 },
       facts: ['Two prefabricated compute modules, six racks each', 'Direct-to-chip liquid cooling with rear-door heat exchangers', 'Skid-mounted UPS, switchgear and standby generator', 'Expands module by module on the same pad'],
       fit: 'Enterprise AI, inference at the edge, secure on-premises training' },
     { id: 'hall', code: 'WAI-PR-02', name: 'AI Factory Hall', tag: 'Rack-scale liquid-cooled hall', tone: 'ice',
@@ -538,7 +538,7 @@
       fit: 'GPU cloud, foundation-model training, national research compute' },
     { id: 'campus', code: 'WAI-PR-03', name: 'Hyperscale AI Campus', tag: 'Multi-hall, utility-scale', tone: 'violet',
       summary: 'Four identical AI factory halls on one site, sharing a utility substation, central cooling plant and diverse fiber routes, delivered in phases.',
-      halls: 4, inputs: { racks: 96, cols: 12, kw: 132, pue: 1.2, liquid: 85, ups: 2500, cdu: 1500, gpu: 72 },
+      photo: 'aicampus', halls: 4, inputs: { racks: 96, cols: 12, kw: 132, pue: 1.2, liquid: 85, ups: 2500, cdu: 1500, gpu: 72 },
       facts: ['Four halls built in phases against utility capacity', 'On-site substation with redundant utility feeds', 'Central plant with shared heat rejection', 'Two diverse fiber entries into a campus network core'],
       fit: 'Hyperscale and sovereign AI programs, multi-tenant GPU campuses' },
     { id: 'tactical', code: 'WAI-PR-04', name: 'Tactical Mobile Pod', tag: 'Containerized · transportable', tone: 'amber', status: 'Deployable now', frontier: true,
@@ -810,6 +810,7 @@
         return '<section class="sec proto-panel" id="pr-' + p.id + '" role="tabpanel" aria-labelledby="tab-pr-' + p.id + '" data-tone="' + p.tone + '"' + (i ? ' hidden' : '') + '><div class="wrap">' +
           '<div class="proto-head"><div><span class="eyebrow">' + esc(p.code) + ' / ' + esc(p.tag) + '</span><h2>' + esc(p.name) + ' <span class="proto-status" data-status="' + esc(p.status) + '">' + esc(p.status) + '</span></h2><p>' + esc(p.summary) + '</p></div>' +
           '<div class="actions">' + (p.inputs ? '<a class="btn" data-proto-twin="' + p.id + '" href="' + href({ page: 'factory-twin' }) + '">Open in digital twin ' + icon('arrow') + '</a>' : '') + '<a class="btn-ghost" href="' + href({ section: 'contact', interest: 'pr-' + p.id }) + '">Discuss this design</a></div></div>' +
+          (p.photo && photoAvailable(p.photo) ? '<figure class="proto-render">' + projectPhoto(p.photo, i === 0) + '<span class="proto-render-tag">Concept rendering</span><figcaption>' + photoCaption(p.photo) + '. Explore the interactive model below.</figcaption></figure>' : '') +
           protoStage(p, i, true) +
           '<div class="proto-notes"><div><h3>Design features</h3><ul>' + p.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div><div><h3>Typical fit</h3><p>' + esc(p.fit) + '</p><h3>Planning basis</h3><p>' + (p.basis ? esc(p.basis) : p.inputs.kw + ' kW per rack, ' + p.inputs.gpu + ' GPUs per rack, PUE ' + p.inputs.pue + ', ' + p.inputs.liquid + '% liquid heat capture, ' + PROTO_BASE.delta + ' °C loop rise, ' + PROTO_BASE.load + '% average load' + (p.halls > 1 ? ', ' + p.halls + ' halls' : '') + '. UPS and CDU counts are capacity-only, before redundancy.' + (p.note ? ' ' + esc(p.note) : '')) + '</p></div></div>' +
           '</div></section>';
