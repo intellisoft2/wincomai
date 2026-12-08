@@ -158,7 +158,7 @@ A two-trailer AI compute node (compute container, power trailer, cooling skid an
 WAI-PR-05 Floating Data Center [Proven niche], 5.28 MW IT · 2,880 GPUs
 An AI data hall built on a moored barge, cooled by the water beneath it and fed by shore power and fiber, for ports and waterfront cities short on land and grid-ready sites.
 
-WAI-PR-06 Orbital Compute Node [Concept · 2030s], ~40 kW node · 32 GPUs
-A solar-powered compute satellite with radiative cooling, linked by optical and RF links to a ground station and edge pod. A research concept for processing space data in orbit and, longer term, energy-constrained AI workloads.
+WAI-PR-06 Orbital Compute Node [In development · target 2030], 32 GPUs per satellite · ~40 kW of solar power
+A satellite that runs GPUs on solar power, sheds its heat into space and sends results to a ground station over laser and radio links. WincomAI is preparing it now for first delivery in 2030, starting with processing satellite data in orbit and scaling to larger AI workloads as launch costs fall.
 
 Services subject to agreed scope and qualified delivery partners.

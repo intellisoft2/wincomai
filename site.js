@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.41.0',
+    version: '4.43.0',
     build: '2026-12-07'
   };
 
@@ -553,13 +553,13 @@
       facts: ['Barge-mounted AI data hall with contained rack rows', 'Closed-loop heat exchangers rejecting heat to seawater or river water', 'Shore power substation and standby generation on the quay', 'Built in a shipyard in parallel with port works; relocatable'],
       fit: 'Port cities, island economies, Gulf and coastal sites with limited land',
       note: 'Discharge temperature limits and marine permits govern the design.' },
-    { id: 'orbital', code: 'WAI-PR-06', name: 'Orbital Compute Node', tag: 'Space segment + ground station', tone: 'violet', status: 'Concept · 2030s', frontier: true,
-      summary: 'A solar-powered compute satellite with radiative cooling, linked by optical and RF links to a ground station and edge pod. A research concept for processing space data in orbit and, longer term, energy-constrained AI workloads.',
+    { id: 'orbital', code: 'WAI-PR-06', name: 'Orbital Compute Node', tag: 'Satellite with a ground station link', tone: 'violet', status: 'In development · target 2030', frontier: true,
+      summary: 'A satellite that runs GPUs on solar power, sheds its heat into space and sends results to a ground station over laser and radio links. WincomAI is preparing it now for first delivery in 2030, starting with processing satellite data in orbit and scaling to larger AI workloads as launch costs fall.',
       facts: ['Solar arrays in a sun-synchronous orbit for near-continuous power', 'Radiator panels reject heat to space, with no water or air cooling', 'Optical inter-satellite links and an RF/optical ground link', 'Ground station with an edge pod for downlink processing and operations'],
       fit: 'Earth-observation and satellite data processing first; larger AI workloads only if launch costs fall substantially',
-      photo: 'orbconst', gallery: ['orbitalnode', 'orbital2', 'orbital3', 'orbnight', 'orbatlas', 'orbclose', 'orbhelios'], line: '~40 kW node · 32 GPUs',
-      specs: [['Node power', '~40 kW solar'], ['GPUs per node', '32'], ['Heat rejection', 'Radiative'], ['Ground edge pod', '0.16 MW IT'], ['Readiness', 'Research concept']],
-      basis: 'Concept sizing only: a ~40 kW compute node with 32 GPUs and a 160 kW ground edge pod (8 racks at 20 kW). Viability depends on launch cost, radiation tolerance, thermal limits and on-orbit servicing. Not a near-term commercial offer.' }
+      photo: 'orbconst', gallery: ['orbitalnode', 'orbital2', 'orbital3', 'orbnight', 'orbatlas', 'orbclose', 'orbhelios'], line: '32 GPUs per satellite · ~40 kW of solar power',
+      specs: [['Node power', '~40 kW solar'], ['GPUs per node', '32'], ['Heat rejection', 'Radiative'], ['Ground edge pod', '0.16 MW IT'], ['Readiness', 'In development · target 2030']],
+      basis: 'Concept sizing only: a ~40 kW compute node with 32 GPUs and a 160 kW ground edge pod (8 racks at 20 kW). Delivery depends on launch cost, radiation tolerance, thermal limits and on-orbit servicing; specifications will be confirmed as the program matures.' }
   ];
   PROTOS.forEach(function (p) { if (!p.status) p.status = p.id === 'campus' ? 'Phased program' : 'Deployable now'; });
   function protoModel(p) {
@@ -967,8 +967,8 @@
     var orbital = photoAvailable('orbital2') && photoAvailable('orbital3') ? '<section class="sec orbital-spot orbital-top" id="orbital-spotlight"><div class="wrap"><div class="orbital-grid">' +
       '<div class="orbital-copy reveal"><span class="eyebrow">00 / Frontier prototype</span>' +
       '<h2>AI compute, <span class="grad">beyond the grid.</span></h2>' +
-      '<p class="lead">A solar-powered GPU node in low Earth orbit: radiative cooling with no water, laser links to the ground, and compute that runs on sunlight around the clock.</p>' +
-      '<div class="orbital-facts"><div><b>~40 kW</b><span>solar power per node</span></div><div><b>32</b><span>GPUs per node</span></div><div><b>0 L</b><span>water: radiative cooling</span></div></div>' +
+      '<p class="lead">A GPU data center in low Earth orbit. Sunlight powers it, space cools it without a drop of water, and laser links bring the results back to Earth.</p>' +
+      '<div class="orbital-facts"><div><b>~40 kW</b><span>solar power per satellite</span></div><div><b>32</b><span>GPUs per satellite</span></div><div><b>0 L</b><span>water used for cooling</span></div></div>' +
       '<div class="actions"><a class="btn" href="' + protoHref('orbital') + '">Explore the Orbital Compute Node ' + icon('arrow') + '</a><a class="btn-ghost" href="' + href({ page: 'prototypes' }) + '">See all ' + PROTOS.length + ' prototypes</a></div>' +
       '<p class="orbital-status"><span data-status="' + esc(orb.status) + '">' + esc(orb.status) + '</span>' + esc(orb.code) + ' · one of six WincomAI reference designs</p></div>' +
       '<a class="orbital-visual reveal" href="' + protoHref('orbital') + '" aria-label="Open the Orbital Compute Node prototype">' + ORBITAL_SHOW.filter(photoAvailable).map(function (k, i) { return '<span class="orbital-slide" style="--i:' + i + '" data-k="' + k + '">' + projectPhoto(k, i === 0) + '</span>'; }).join('') + '<span class="orbital-tag">OCN-01 · Low Earth orbit</span></a>' +
