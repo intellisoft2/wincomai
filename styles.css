@@ -1026,3 +1026,4 @@ h2,.sec-head h2{letter-spacing:-.032em}
 .proto-viewer .psg-item:hover{opacity:1}
 @media (max-width:640px){.pv-nav{width:38px;height:38px}.pv-open{display:none}}
 @media (max-width:480px){.proto-render .img-copy{display:none}}
+.pv .svg-copy{fill:#ffffff70;font-family:var(--mono,monospace);letter-spacing:.02em}

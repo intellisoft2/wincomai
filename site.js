@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.44.0',
+    version: '4.45.0',
     build: '2026-12-07'
   };
 
@@ -166,7 +166,7 @@
       for(i=0;i<8;i++){var a=i*Math.PI/4,x=320+205*Math.cos(a),y=160+104*Math.sin(a);shapes+='<path d="M320 160 L'+x+' '+y+'" stroke="'+c+'" stroke-opacity=".55" stroke-dasharray="5 5"/><rect x="'+(x-29)+'" y="'+(y-22)+'" width="58" height="44" rx="8" fill="#2e343e" stroke="'+c+'"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>';}
       shapes+='<rect x="250" y="90" width="140" height="140" rx="22" fill="#22272f" stroke="'+c+'" stroke-width="2"/><g transform="translate(282 122) scale(3.15)" color="'+c+'">'+icon(p.slug || 'gpu-accelerated-computing').replace('<svg','<svg width="24" height="24"')+'</g>';
     }
-    return '<svg class="infra-art" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Engineering '+esc(labels[n] || p.title || 'GPU technology')+' illustration"><rect width="640" height="340" rx="14" fill="#1c2026"/><path d="M0 290H640 M0 310H640 M0 330H640" stroke="#3c4451"/><ellipse cx="320" cy="170" rx="280" ry="138" fill="none" stroke="'+c+'" stroke-opacity=".18"/>'+shapes+'<text x="24" y="28" fill="'+c+'" font-size="12" letter-spacing="2" font-family="monospace">WINCOMAI / '+esc((labels[n] || p.title || 'GPU technology').toUpperCase())+'</text></svg>';
+    return '<svg class="infra-art" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Engineering '+esc(labels[n] || p.title || 'GPU technology')+' illustration"><rect width="640" height="340" rx="14" fill="#1c2026"/><path d="M0 290H640 M0 310H640 M0 330H640" stroke="#3c4451"/><ellipse cx="320" cy="170" rx="280" ry="138" fill="none" stroke="'+c+'" stroke-opacity=".18"/>'+shapes+'<text x="24" y="28" fill="'+c+'" font-size="12" letter-spacing="2" font-family="monospace">WINCOMAI / '+esc((labels[n] || p.title || 'GPU technology').toUpperCase())+'</text><text x="616" y="326" text-anchor="end" font-size="10" font-family="sans-serif" fill="#ffffff66">© 2026 WincomAI Datacenter. All rights reserved.</text></svg>';
   }
 
   var gridPhotos = {};
@@ -610,7 +610,7 @@
       render: function (label) {
         items.sort(function (a, b) { return a.k - b.k; });
         var pad = S * 2.5, vb = [minX - pad, minY - pad, maxX - minX + pad * 2, maxY - minY + pad * 2].map(function (v) { return v.toFixed(0); }).join(' ');
-        return '<svg class="pv" viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(label) + '">' + items.map(function (i) { return i.s; }).join('') + top.join('') + '</svg>';
+        return '<svg class="pv" viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(label) + '">' + items.map(function (i) { return i.s; }).join('') + top.join('') + '<text class="svg-copy" x="' + (maxX + pad * .6).toFixed(0) + '" y="' + (maxY + pad * .75).toFixed(0) + '" text-anchor="end" font-size="' + (S * .62).toFixed(1) + '">© 2026 WincomAI Datacenter. All rights reserved.</text></svg>';
       }
     };
     return api;
@@ -831,7 +831,7 @@
   }
   /* v4.44: prototype banner with previous/next navigation and thumbnails. */
   function protoViewer(p, eager) {
-    var keys = [p.photo].concat((p.gallery || []).filter(function (k) { return k !== p.photo; })).filter(photoAvailable), copy = p.id === 'orbital' ? '<span class="img-copy">© 2026 WincomAI Datacenter. All rights reserved.</span>' : '';
+    var keys = [p.photo].concat((p.gallery || []).filter(function (k) { return k !== p.photo; })).filter(photoAvailable), copy = '<span class="img-copy">© 2026 WincomAI Datacenter. All rights reserved.</span>';
     if (keys.length < 2) return '<figure class="proto-render">' + projectPhoto(p.photo, eager) + copy + '</figure>';
     var web = function (k) { return esc((isGas() ? SITE.domain + '/' : '') + photoWebPath(k)); };
     return '<div class="proto-viewer" data-viewer="' + p.id + '" tabindex="0" aria-roledescription="carousel" aria-label="' + esc(p.name) + ' renderings"><figure class="proto-render is-carousel">' +
