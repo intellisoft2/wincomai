@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.40.0',
+    version: '4.41.0',
     build: '2026-12-07'
   };
 
@@ -964,7 +964,7 @@
       '</div></div></section>';
     var ORBITAL_SHOW = ['orbital2', 'orbnight', 'orbconst', 'orbatlas', 'orbclose', 'orbhelios'];
     var orb = PROTOS.filter(function (q) { return q.id === 'orbital'; })[0];
-    var orbital = photoAvailable('orbital2') && photoAvailable('orbital3') ? '<section class="sec orbital-spot" id="orbital-spotlight"><div class="wrap"><div class="orbital-grid">' +
+    var orbital = photoAvailable('orbital2') && photoAvailable('orbital3') ? '<section class="sec orbital-spot orbital-top" id="orbital-spotlight"><div class="wrap"><div class="orbital-grid">' +
       '<div class="orbital-copy reveal"><span class="eyebrow">00 / Frontier prototype</span>' +
       '<h2>AI compute, <span class="grad">beyond the grid.</span></h2>' +
       '<p class="lead">A solar-powered GPU node in low Earth orbit: radiative cooling with no water, laser links to the ground, and compute that runs on sunlight around the clock.</p>' +
@@ -1004,7 +1004,7 @@
         var k = p.slug === 'dubai-uae' ? 'px-dubai-desert' : 'px-capitol-panorama';
         return '<a class="region-tile reveal' + (photoAvailable(k) ? '' : ' is-art') + '" data-tone="' + (p.slug === 'dubai-uae' ? 'ice' : 'lime') + '" href="' + href({ page: p.slug }) + '">' + (photoAvailable(k) ? projectPhoto(k) : artwork(p)) + '<span><small>' + esc(p.region || '') + '</small><b>' + esc(p.short || p.title) + '</b></span></a>';
       }).join('') + '</div></div></div></section>';
-    return renumber(hero + stats + orbital + capabilities + mosaic + gpu + protoSpotlight() + delivery + marquee + planner + process + resources + about + contact);
+    return renumber(orbital + hero + stats + protoSpotlight() + capabilities + mosaic + gpu + delivery + marquee + planner + process + resources + about + contact);
   }
   function renderMain(page) {
     if (page === 'home') return home();

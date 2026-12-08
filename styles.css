@@ -912,7 +912,7 @@ h2,.sec-head h2{letter-spacing:-.032em}
 .orbital-status span{padding:6px 10px;border-radius:999px;border:1px solid #a78bfa77;color:#cbbaff;background:#a78bfa18;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
 .orbital-visual{position:relative;display:block;aspect-ratio:4/5;max-height:720px;width:100%;border-radius:26px;overflow:hidden;border:1px solid #a78bfa55;background:#000;
   box-shadow:0 0 0 1px #ffffff0d inset,0 40px 120px -30px #a78bfa66,0 0 80px -20px #71d9ff44}
-.orbital-slide{position:absolute;inset:0;opacity:0;animation:orbitShow 36s linear infinite;animation-delay:calc(var(--i) * 6s)}
+.orbital-slide{position:absolute;inset:0;opacity:0;animation:orbitShow 36s linear infinite;animation-delay:calc(var(--i) * 6s - 1.08s)}
 .orbital-slide:first-child{opacity:1}
 .orbital-slide .project-photo{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;animation:orbitDrift 12s ease-in-out infinite alternate}
 .orbital-slide[data-k=orbconst] .project-photo{object-position:64% 100%}
@@ -999,3 +999,12 @@ h2,.sec-head h2{letter-spacing:-.032em}
 .studio-panel .advanced-metrics{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .rw-paper p,.rw-paper td,.rw-paper h4,.rw-paper li{color:#1a1f26}.rw-paper > p:first-of-type{color:#3c4653}.rw-paper .micro{color:#55606e}
 @media (max-width:540px){.rw-kpis{grid-template-columns:1fr 1fr}.rw-kpis strong{font-size:17px}}
+
+/* v4.41 Frontier prototype opens the homepage */
+.orbital-top{min-height:calc(100svh - 78px);display:grid;align-content:center;padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(40px,5vw,72px)}
+.orbital-top .orbital-visual{max-height:min(720px,calc(100svh - 150px))}
+.orbital-top h2{font-size:clamp(40px,5vw,72px)}
+@media (max-width:900px){.orbital-top{min-height:0}}
+.orbital-top+.hero{min-height:0;padding:clamp(56px,7vw,104px) 0 clamp(40px,5vw,72px)}
+@media (max-width:900px){.orbital-top .orbital-grid{display:flex;flex-direction:column}.orbital-top .orbital-visual{order:-1;aspect-ratio:4/3;max-height:none}.orbital-top{padding-top:18px}}
+@media (max-width:480px){.orbital-top .orbital-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0}.orbital-top .orbital-facts div{padding:12px 10px}.orbital-top .orbital-facts b{font-size:20px}.orbital-top .orbital-facts span{font-size:11.5px}.orbital-top h2{font-size:36px}}
