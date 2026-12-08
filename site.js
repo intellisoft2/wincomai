@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.43.0',
+    version: '4.44.0',
     build: '2026-12-07'
   };
 
@@ -559,7 +559,7 @@
       fit: 'Earth-observation and satellite data processing first; larger AI workloads only if launch costs fall substantially',
       photo: 'orbconst', gallery: ['orbitalnode', 'orbital2', 'orbital3', 'orbnight', 'orbatlas', 'orbclose', 'orbhelios'], line: '32 GPUs per satellite · ~40 kW of solar power',
       specs: [['Node power', '~40 kW solar'], ['GPUs per node', '32'], ['Heat rejection', 'Radiative'], ['Ground edge pod', '0.16 MW IT'], ['Readiness', 'In development · target 2030']],
-      basis: 'Concept sizing only: a ~40 kW compute node with 32 GPUs and a 160 kW ground edge pod (8 racks at 20 kW). Delivery depends on launch cost, radiation tolerance, thermal limits and on-orbit servicing; specifications will be confirmed as the program matures.' }
+      basis: 'Each satellite carries 32 GPUs on about 40 kW of solar power, paired with a 160 kW ground edge pod (8 racks at 20 kW) that receives and serves the results. Final specifications will be set through launch, radiation and thermal qualification on the path to 2030 delivery.' }
   ];
   PROTOS.forEach(function (p) { if (!p.status) p.status = p.id === 'campus' ? 'Phased program' : 'Deployable now'; });
   function protoModel(p) {
@@ -811,8 +811,7 @@
         return '<section class="sec proto-panel" id="pr-' + p.id + '" role="tabpanel" aria-labelledby="tab-pr-' + p.id + '" data-tone="' + p.tone + '"' + (i ? ' hidden' : '') + '><div class="wrap">' +
           '<div class="proto-head"><div><span class="eyebrow">' + esc(p.code) + ' / ' + esc(p.tag) + '</span><h2>' + esc(p.name) + ' <span class="proto-status" data-status="' + esc(p.status) + '">' + esc(p.status) + '</span></h2><p>' + esc(p.summary) + '</p></div>' +
           '<div class="actions">' + (p.inputs ? '<a class="btn" data-proto-twin="' + p.id + '" href="' + href({ page: 'factory-twin' }) + '">Open in digital twin ' + icon('arrow') + '</a>' : '') + '<a class="btn-ghost" href="' + href({ section: 'contact', interest: 'pr-' + p.id }) + '">Discuss this design</a></div></div>' +
-          (p.photo && photoAvailable(p.photo) ? '<figure class="proto-render">' + projectPhoto(p.photo, i === 0) + (p.id === 'orbital' ? '<span class="img-copy">© 2026 WincomAI Datacenter. All rights reserved.</span>' : '') + '</figure>' : '') +
-          (p.gallery ? '<div class="proto-strip-gallery" aria-label="' + esc(p.name) + ' renderings">' + p.gallery.filter(photoAvailable).map(function (k) { return '<a class="psg-item" target="_blank" rel="noopener" href="' + esc((isGas() ? SITE.domain + '/' : '') + photoWebPath(k)) + '" aria-label="Open rendering: ' + photoCaption(k) + '">' + projectPhoto(k) + '</a>'; }).join('') + '</div>' : '') +
+          (p.photo && photoAvailable(p.photo) ? protoViewer(p, i === 0) : '') +
           protoStage(p, i, true) +
           '<div class="proto-notes"><div><h3>Design features</h3><ul>' + p.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div><div><h3>Typical fit</h3><p>' + esc(p.fit) + '</p><h3>Planning basis</h3><p>' + (p.basis ? esc(p.basis) : p.inputs.kw + ' kW per rack, ' + p.inputs.gpu + ' GPUs per rack, PUE ' + p.inputs.pue + ', ' + p.inputs.liquid + '% liquid heat capture, ' + PROTO_BASE.delta + ' °C loop rise, ' + PROTO_BASE.load + '% average load' + (p.halls > 1 ? ', ' + p.halls + ' halls' : '') + '. UPS and CDU counts are capacity-only, before redundancy.' + (p.note ? ' ' + esc(p.note) : '')) + '</p></div></div>' +
           '</div></section>';
@@ -830,9 +829,35 @@
       '<a class="proto-spot-fig reveal" href="' + href({ page: 'prototypes' }) + (isGas() ? '/' : '#') + 'pr-hall" aria-label="Open the AI Factory Hall prototype">' + protoStage(p, 1, false) + '</a>' +
       '</div></div></section>';
   }
+  /* v4.44: prototype banner with previous/next navigation and thumbnails. */
+  function protoViewer(p, eager) {
+    var keys = [p.photo].concat((p.gallery || []).filter(function (k) { return k !== p.photo; })).filter(photoAvailable), copy = p.id === 'orbital' ? '<span class="img-copy">© 2026 WincomAI Datacenter. All rights reserved.</span>' : '';
+    if (keys.length < 2) return '<figure class="proto-render">' + projectPhoto(p.photo, eager) + copy + '</figure>';
+    var web = function (k) { return esc((isGas() ? SITE.domain + '/' : '') + photoWebPath(k)); };
+    return '<div class="proto-viewer" data-viewer="' + p.id + '" tabindex="0" aria-roledescription="carousel" aria-label="' + esc(p.name) + ' renderings"><figure class="proto-render is-carousel">' +
+      keys.map(function (k, n) { return '<span class="pv-slide' + (n ? ' contain' : '') + '" data-n="' + n + '"' + (n ? ' hidden' : '') + ' role="group" aria-roledescription="slide" aria-label="' + (n + 1) + ' of ' + keys.length + ': ' + photoCaption(k) + '">' + projectPhoto(k, eager && !n) + '</span>'; }).join('') + copy +
+      '<button type="button" class="pv-nav prev" data-pv="-1" aria-label="Previous rendering">' + icon('right') + '</button><button type="button" class="pv-nav next" data-pv="1" aria-label="Next rendering">' + icon('right') + '</button>' +
+      '<span class="pv-count" aria-live="polite">1 / ' + keys.length + '</span><a class="pv-open" target="_blank" rel="noopener" href="' + web(keys[0]) + '">Open full size ' + icon('arrow') + '</a></figure>' +
+      '<div class="proto-strip-gallery" role="group" aria-label="Choose a rendering">' + keys.map(function (k, n) { return '<button type="button" class="psg-item" data-pv-go="' + n + '" data-src="' + web(k) + '" aria-pressed="' + (n === 0) + '" aria-label="Show rendering ' + (n + 1) + ': ' + photoCaption(k) + '">' + projectPhoto(k) + '</button>'; }).join('') + '</div></div>';
+  }
+  function initViewers() {
+    document.querySelectorAll('[data-viewer]').forEach(function (v) {
+      var slides = v.querySelectorAll('.pv-slide'), thumbs = v.querySelectorAll('[data-pv-go]'), n = 0, x0 = null;
+      function go(k) { n = (k + slides.length) % slides.length; slides.forEach(function (s, i) { s.hidden = i !== n; });
+        thumbs.forEach(function (t, i) { t.setAttribute('aria-pressed', String(i === n)); });
+        v.querySelector('.pv-count').textContent = (n + 1) + ' / ' + slides.length; v.querySelector('.pv-open').href = thumbs[n].getAttribute('data-src'); v.classList.toggle('not-cover', n > 0);
+        var t = thumbs[n]; if (t && t.scrollIntoView && t.parentNode.scrollWidth > t.parentNode.clientWidth) t.parentNode.scrollTo({ left: t.offsetLeft - t.parentNode.clientWidth / 2 + t.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' }); }
+      v.querySelectorAll('[data-pv]').forEach(function (b) { on(b, 'click', function () { go(n + Number(b.getAttribute('data-pv'))); }); });
+      thumbs.forEach(function (t) { on(t, 'click', function () { go(Number(t.getAttribute('data-pv-go'))); }); });
+      on(v, 'keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); go(n + (e.key === 'ArrowRight' ? 1 : -1)); } });
+      on(v, 'touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      on(v, 'touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(n + (dx < 0 ? 1 : -1)); });
+    });
+  }
   function initProtos() {
     var tabs = document.querySelectorAll('.proto-tabs [role=tab]');
     if (!tabs.length) return;
+    initViewers();
     function select(id, focus) {
       tabs.forEach(function (t) { var on_ = t.getAttribute('aria-controls') === 'pr-' + id; t.setAttribute('aria-selected', on_); t.tabIndex = on_ ? 0 : -1; if (on_ && focus) t.focus(); });
       document.querySelectorAll('.proto-panel').forEach(function (p) { p.hidden = p.id !== 'pr-' + id; });
