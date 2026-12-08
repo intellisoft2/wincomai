@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.35.0',
+    version: '4.36.0',
     build: '2026-12-07'
   };
 
@@ -811,7 +811,7 @@
         return '<section class="sec proto-panel" id="pr-' + p.id + '" role="tabpanel" aria-labelledby="tab-pr-' + p.id + '" data-tone="' + p.tone + '"' + (i ? ' hidden' : '') + '><div class="wrap">' +
           '<div class="proto-head"><div><span class="eyebrow">' + esc(p.code) + ' / ' + esc(p.tag) + '</span><h2>' + esc(p.name) + ' <span class="proto-status" data-status="' + esc(p.status) + '">' + esc(p.status) + '</span></h2><p>' + esc(p.summary) + '</p></div>' +
           '<div class="actions">' + (p.inputs ? '<a class="btn" data-proto-twin="' + p.id + '" href="' + href({ page: 'factory-twin' }) + '">Open in digital twin ' + icon('arrow') + '</a>' : '') + '<a class="btn-ghost" href="' + href({ section: 'contact', interest: 'pr-' + p.id }) + '">Discuss this design</a></div></div>' +
-          (p.photo && photoAvailable(p.photo) ? '<figure class="proto-render">' + projectPhoto(p.photo, i === 0) + '</figure>' : '') +
+          (p.photo && photoAvailable(p.photo) ? '<figure class="proto-render">' + projectPhoto(p.photo, i === 0) + (p.id === 'orbital' ? '<span class="img-copy">© 2026 WincomAI Datacenter. All rights reserved.</span>' : '') + '</figure>' : '') +
           (p.gallery ? '<div class="proto-strip-gallery" aria-label="' + esc(p.name) + ' renderings">' + p.gallery.filter(photoAvailable).map(function (k) { return '<a class="psg-item" target="_blank" rel="noopener" href="' + esc((isGas() ? SITE.domain + '/' : '') + photoWebPath(k)) + '" aria-label="Open rendering: ' + photoCaption(k) + '">' + projectPhoto(k) + '</a>'; }).join('') + '</div>' : '') +
           protoStage(p, i, true) +
           '<div class="proto-notes"><div><h3>Design features</h3><ul>' + p.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div><div><h3>Typical fit</h3><p>' + esc(p.fit) + '</p><h3>Planning basis</h3><p>' + (p.basis ? esc(p.basis) : p.inputs.kw + ' kW per rack, ' + p.inputs.gpu + ' GPUs per rack, PUE ' + p.inputs.pue + ', ' + p.inputs.liquid + '% liquid heat capture, ' + PROTO_BASE.delta + ' °C loop rise, ' + PROTO_BASE.load + '% average load' + (p.halls > 1 ? ', ' + p.halls + ' halls' : '') + '. UPS and CDU counts are capacity-only, before redundancy.' + (p.note ? ' ' + esc(p.note) : '')) + '</p></div></div>' +

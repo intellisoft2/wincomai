@@ -915,12 +915,12 @@ h2,.sec-head h2{letter-spacing:-.032em}
 .orbital-slide{position:absolute;inset:0;opacity:0;animation:orbitShow 36s linear infinite;animation-delay:calc(var(--i) * 6s)}
 .orbital-slide:first-child{opacity:1}
 .orbital-slide .project-photo{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;animation:orbitDrift 12s ease-in-out infinite alternate}
-.orbital-slide[data-k=orbconst] .project-photo{object-position:74% 50%}
-.orbital-slide[data-k=orbhelios] .project-photo{object-position:50% 50%}
-.orbital-tag{position:absolute;left:18px;bottom:18px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:9px 12px;border-radius:8px;background:#06080cc7;border:1px solid #a78bfa55;color:#e7e0ff}
+.orbital-slide[data-k=orbconst] .project-photo{object-position:64% 100%}
+.orbital-slide[data-k=orbhelios] .project-photo{object-position:50% 100%}
+.orbital-tag{position:absolute;left:18px;top:18px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:9px 12px;border-radius:8px;background:#06080cc7;border:1px solid #a78bfa55;color:#e7e0ff}
 .orbital-visual::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 -120px 120px -60px #06080ccc;pointer-events:none}
 .orbital-visual:hover{border-color:#a78bfa99}
-@keyframes orbitDrift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.5%,-1%,0)}}
+@keyframes orbitDrift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.5%,0,0)}}
 @keyframes orbitShow{0%{opacity:0}3%,16.67%{opacity:1}20%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.orbital-slide,.orbital-slide .project-photo{animation:none}.orbital-slide+.orbital-slide{opacity:0}}
 @media (max-width:900px){.orbital-grid{grid-template-columns:1fr}.orbital-visual{aspect-ratio:4/5;max-height:560px}.orbital-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -937,3 +937,7 @@ h2,.sec-head h2{letter-spacing:-.032em}
 .tech-mosaic .home-mosaic-cap span{color:var(--lime);text-transform:uppercase;letter-spacing:.08em;font-size:11px}
 @media (max-width:900px){.tech-mosaic .home-mosaic-item.wide{grid-row:span 2;min-height:0}}
 @media (max-width:540px){.tech-mosaic{grid-auto-rows:240px}.tech-mosaic .home-mosaic-item.wide,.tech-mosaic .home-mosaic-item.tall{grid-row:span 1;grid-column:auto}.tech-mosaic .home-mosaic-item.tall{grid-row:span 2}}
+/* v4.36 keep the burned-in copyright line visible where orbital renderings are cropped */
+#pr-orbital .psg-item .project-photo{object-position:50% 100%}
+.img-copy{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:500 13px/1.3 var(--body,Inter,sans-serif);color:#ffffffd0;text-shadow:0 1px 6px #000c;pointer-events:none}
+.orbital-slide .project-photo{transform-origin:50% 100%;object-position:50% 100%}
