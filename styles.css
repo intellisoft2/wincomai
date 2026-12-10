@@ -1074,3 +1074,16 @@ h2,.sec-head h2{letter-spacing:-.032em}
 .gpu-ws{margin-top:clamp(28px,3vw,44px)}
 .gpu-ws .proto-hub-card{display:flex;margin:0;background:linear-gradient(180deg,#22272e,#1b1f25);border-color:var(--line)}.gpu-ws .proto-hub-card h3{margin:0 0 12px}
 .gpu-ws .proto-hub-card p{margin-top:0}
+
+/* v4.50 Engineering resources cards in the Infrastructure card style */
+.studio-grid.studio-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.studio-grid .studio-card.rcard{display:flex;flex-direction:column;gap:0;min-height:0;padding:28px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,#22272e,#1b1f25);overflow:hidden}
+.studio-grid .studio-card.rcard>*{transform:none}
+.studio-grid .studio-card.rcard .card-photo{margin:0 0 22px;border-radius:14px;overflow:hidden;aspect-ratio:16/9}
+.studio-grid .studio-card.rcard h3{margin:0 0 10px;font:600 clamp(19px,1.5vw,23px)/1.25 var(--display)}
+.studio-grid .studio-card.rcard p{margin:0 0 22px;color:#bac2cf;line-height:1.55}
+.studio-grid .studio-card.rcard:hover{border-color:var(--tone,var(--accent));transform:translateY(-3px)}
+.studio-grid .studio-card.rcard:hover .card-photo img{transform:scale(1.05)}
+.studio-grid .studio-card.rcard.selected{border-color:var(--tone,#b9f43d);box-shadow:0 0 0 1px var(--tone,#b9f43d),0 14px 40px #0006}
+@media (max-width:1100px){.studio-grid.studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.studio-grid.studio-grid{grid-template-columns:1fr}.studio-grid .studio-card.rcard{padding:22px}}
