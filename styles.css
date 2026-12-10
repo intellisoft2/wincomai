@@ -1071,3 +1071,6 @@ h2,.sec-head h2{letter-spacing:-.032em}
 .gpu-cards .card h3{font-size:clamp(18px,1.4vw,21px)}.gpu-cards .card p{font-size:14.5px}
 @media (max-width:1180px){.grid.g4.gpu-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.grid.g4.gpu-cards{grid-template-columns:1fr}}
+.gpu-ws{margin-top:clamp(28px,3vw,44px)}
+.gpu-ws .proto-hub-card{display:flex;margin:0;background:linear-gradient(180deg,#22272e,#1b1f25);border-color:var(--line)}.gpu-ws .proto-hub-card h3{margin:0 0 12px}
+.gpu-ws .proto-hub-card p{margin-top:0}
