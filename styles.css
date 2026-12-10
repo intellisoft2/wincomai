@@ -1065,3 +1065,9 @@ h2,.sec-head h2{letter-spacing:-.032em}
 @media (max-width:1180px){.stack-index small{display:none}.stack-index a{grid-template-columns:30px 1fr 16px}}
 @media (max-width:1180px) and (min-width:621px){.stack-card:nth-child(n+4) .project-photo{object-position:50% 100%}}
 @media (max-width:620px){.stack-card:last-child .project-photo{object-position:50% 100%}}
+
+/* v4.48 GPU Technology Center photo cards */
+.grid.g4.gpu-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gpu-cards .card h3{font-size:clamp(18px,1.4vw,21px)}.gpu-cards .card p{font-size:14.5px}
+@media (max-width:1180px){.grid.g4.gpu-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid.g4.gpu-cards{grid-template-columns:1fr}}
