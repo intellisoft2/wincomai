@@ -18,7 +18,7 @@
     email: 'wincom@intellisoft-tech.com',
     linkedin: 'https://www.linkedin.com/company/wincom-datacenter/',
     founded: 1998,
-    version: '4.51.0',
+    version: '4.52.0',
     build: '2026-12-11'
   };
 
@@ -216,14 +216,15 @@
     if (!k && /^gpu-(nvidia|amd)-/.test(slug)) { var g = GPU49.find(function (x) { return gpuSlug(x) === slug; }); k = g && ACC_PHOTO[g[0]]; }
     return photoAvailable(k) ? k : undefined;
   }
+  var GALLERY_CARD = {'noc':['Operations center','operations-maintenance'],'cdu':['Coolant distribution','energy-cooling'],'gpuops':['GPU field service','gpu-accelerated-computing'],'coldaisle':['Liquid-cooled cold aisle','high-performance-computing'],'hgx':['8-GPU server assembly','ai-cloud-gpu-services'],'upsroom':['UPS and power distribution','data-center-engineering'],'dcbuilding':['Facility and substation','data-center-development'],'genyard':['Standby generation','hyperscale-development'],'manifold':['Rack cooling manifolds','gpu-technology-center'],'fitout':['Data hall fit-out','scalable-capacity'],'thermal':['Thermal inspection','energy-cooling'],'chillers':['Heat rejection plant','energy-cooling'],'gate':['Secure campus entry','secure-infrastructure'],'mmr':['Meet-me room','sovereign-ai'],'fiber':['Fiber and switching','gpu-accelerated-computing'],'dock':['Receiving and inspection','equipment-procurement'],'aisleops':['Data hall operations','enterprise-ai'],'sxm':['Accelerator inspection','gpu-technology-center']};
   function photoGallery() {
     var keys = ['noc', 'cdu', 'gpuops', 'coldaisle', 'hgx', 'upsroom', 'dcbuilding', 'genyard', 'manifold', 'fitout', 'thermal', 'chillers', 'gate', 'mmr', 'fiber', 'dock', 'aisleops', 'sxm', 'gpuaisle', 'facility', 'construction', 'cooling', 'px-racks-hall', 'px-substation', 'px-solar', 'px-pipes', 'px-construction-site', 'px-fiber-switch', 'px-wind-solar', 'px-transformers', 'px-circuit'].filter(photoAvailable);
     if (keys.length < 3) return '';
     keys = keys.slice(0, Math.min(18, keys.length - keys.length % 3));  // at most 18 (six full rows); supplied photos come first  // the wide first item fills 4 cells: a multiple of 3 always ends on a full row
     return '<section class="sec photo-gallery" id="gallery" aria-label="Infrastructure photography"><div class="wrap">' +
       '<div class="sec-head reveal"><div><span class="eyebrow">Infrastructure in focus</span><h2>Power, cooling, compute <span class="grad">and connectivity.</span></h2></div><p>Explore the physical infrastructure behind AI computing, from campus development and mechanical systems to network connectivity.</p></div>' +
-      '<div class="gallery-grid">' + keys.map(function (k, i) {
-        return '<figure class="gallery-item reveal' + (i === 0 ? ' wide' : '') + '" style="--rd:' + (i * 0.05).toFixed(2) + 's">' + '<a class="gallery-open" target="_blank" rel="noopener" aria-label="Open infrastructure photograph in new tab" href="'+esc((isGas()?SITE.domain+'/':'')+photoWebPath(k))+'">'+projectPhoto(k)+'</a>' + '<figcaption>' + photoCaption(k) + '</figcaption></figure>';
+      '<div class="grid g3 gallery-cards">' + keys.map(function (k, i) { var c = GALLERY_CARD[k] || [photoCaption(k), 'data-center-engineering'];
+        return '<a class="card reveal gallery-card" data-tone="' + tone(c[1]) + '" style="--rd:' + ((i % 6) * 0.05).toFixed(2) + 's" href="' + href({ page: c[1] }) + '"><div class="top"><span class="icon">' + icon(c[1]) + '</span><span class="num">' + String(i + 1).padStart(2, '0') + '</span></div><div class="card-art card-photo">' + projectPhoto(k) + '</div><h3>' + esc(c[0]) + '</h3><p>' + photoCaption(k) + '.</p><span class="more">Explore ' + icon('right') + '</span></a>';
       }).join('') + '</div></div></section>';
   }
   function deliveryShowcase() {
